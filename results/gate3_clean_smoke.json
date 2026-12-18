@@ -1,0 +1,1106 @@
+{
+  "scene_clean": {
+    "vit_fcg_jepa_v3": {
+      "train_sec": 171.047,
+      "total_sec": 193.0,
+      "params": 1154944,
+      "obj_dim": 22,
+      "vcrl": {
+        "vcrl_params": 28288,
+        "vcrl_state_dim": 64,
+        "vcrl_goal_dim": 22,
+        "vcrl_train_sec": 3.66,
+        "vcrl_loss": 2.8576
+      },
+      "probes": {
+        "probe_suite_sha256": "55a7f1fcb350df9655d471c8f634ae26c3aa59190dd8231dacef10cb4f93dd9a",
+        "mean_fg_attn_mass": 0.3186,
+        "unseen_arm_xyz_r2": 0.9742,
+        "unseen_arm_grip_r2": 0.6912,
+        "unseen_cube0_dormant_r2": 0.198,
+        "unseen_button0_dormant_r2": 0.5812,
+        "unseen_button1_dormant_r2": -0.0162,
+        "unseen_drawer_dormant_r2": -0.4939,
+        "unseen_window_dormant_r2": -0.4879,
+        "obj_dim": 22,
+        "unseen_arm_in_zobj_r2": -0.0837,
+        "unseen_grip_in_zobj_r2": -0.0524,
+        "unseen_cube0_in_zobj_r2": 0.2448,
+        "unseen_button0_in_zobj_r2": 0.5445,
+        "unseen_button1_in_zobj_r2": -0.0478,
+        "unseen_drawer_in_zobj_r2": -0.1749,
+        "unseen_window_in_zobj_r2": -0.1152
+      },
+      "mpc": {
+        "env_name": "scene",
+        "distractor": "none",
+        "planner": "vcrl_visual_goal_cem_mpc",
+        "n_tasks": 20,
+        "sr_final": 0.0,
+        "sr_ever": 0.05,
+        "mean_obj_progress": 0.0,
+        "mean_final_err": 0.3654,
+        "ms_per_plan": 5.082,
+        "by_task_type": {
+          "button": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.2,
+            "obj_progress": 0.0
+          },
+          "cube": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          },
+          "drawer": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          },
+          "window": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          }
+        },
+        "episodes": [
+          {
+            "task_idx": 0,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1231,
+            "final_err": 0.1231,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 1,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1536,
+            "final_err": 0.1536,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 2,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.2,
+            "final_err": 0.2,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 3,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 4,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1101,
+            "final_err": 0.1101,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 5,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 6,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1923,
+            "final_err": 0.1923,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 7,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 8,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1134,
+            "final_err": 0.1134,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 9,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1592,
+            "final_err": 0.1592,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 10,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1927,
+            "final_err": 0.1927,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 11,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 12,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0954,
+            "final_err": 0.0954,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 13,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 14,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1927,
+            "final_err": 0.1927,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 15,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 16,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0989,
+            "final_err": 0.0989,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 17,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 18,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1967,
+            "final_err": 0.1967,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 19,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 1.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          }
+        ]
+      }
+    },
+    "sigreg": {
+      "train_sec": 51.022,
+      "total_sec": 73.0,
+      "params": 1154944,
+      "obj_dim": 0,
+      "vcrl": {
+        "vcrl_params": 33664,
+        "vcrl_state_dim": 64,
+        "vcrl_goal_dim": 64,
+        "vcrl_train_sec": 3.65,
+        "vcrl_loss": 2.8099
+      },
+      "probes": {
+        "probe_suite_sha256": "55a7f1fcb350df9655d471c8f634ae26c3aa59190dd8231dacef10cb4f93dd9a",
+        "mean_fg_attn_mass": 0.994,
+        "unseen_arm_xyz_r2": 0.0721,
+        "unseen_arm_grip_r2": -0.698,
+        "unseen_cube0_dormant_r2": -1.3867,
+        "unseen_button0_dormant_r2": 0.8966,
+        "unseen_button1_dormant_r2": 0.8466,
+        "unseen_drawer_dormant_r2": 0.9617,
+        "unseen_window_dormant_r2": -0.6839
+      },
+      "mpc": {
+        "env_name": "scene",
+        "distractor": "none",
+        "planner": "vcrl_visual_goal_cem_mpc",
+        "n_tasks": 20,
+        "sr_final": 0.0,
+        "sr_ever": 0.0,
+        "mean_obj_progress": 0.0098,
+        "mean_final_err": 0.3635,
+        "ms_per_plan": 4.995,
+        "by_task_type": {
+          "button": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          },
+          "cube": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          },
+          "drawer": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": -0.0011
+          },
+          "window": {
+            "n": 5,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0403
+          }
+        },
+        "episodes": [
+          {
+            "task_idx": 0,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1231,
+            "final_err": 0.1231,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 1,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1536,
+            "final_err": 0.1536,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 2,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.2,
+            "final_err": 0.2,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 3,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 4,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1101,
+            "final_err": 0.1101,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 5,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 6,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1923,
+            "final_err": 0.1923,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 7,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 8,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1134,
+            "final_err": 0.1134,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 9,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1592,
+            "final_err": 0.16,
+            "obj_progress": -0.0053,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 10,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1927,
+            "final_err": 0.1813,
+            "obj_progress": 0.0594,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 11,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 12,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0954,
+            "final_err": 0.0954,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 13,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 14,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1927,
+            "final_err": 0.1653,
+            "obj_progress": 0.1422,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 15,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 16,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0989,
+            "final_err": 0.0989,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 17,
+            "task_type": "drawer",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.16,
+            "final_err": 0.16,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 18,
+            "task_type": "window",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1967,
+            "final_err": 0.1967,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 19,
+            "task_type": "button",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 1.0,
+            "final_err": 1.0,
+            "obj_progress": 0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          }
+        ]
+      }
+    }
+  },
+  "cube_single_clean": {
+    "vit_fcg_jepa_v3": {
+      "train_sec": 158.514,
+      "total_sec": 173.6,
+      "params": 1154944,
+      "obj_dim": 5,
+      "vcrl": {
+        "vcrl_params": 26112,
+        "vcrl_state_dim": 64,
+        "vcrl_goal_dim": 5,
+        "vcrl_train_sec": 3.68,
+        "vcrl_loss": 4.1314
+      },
+      "probes": {
+        "probe_suite_sha256": "8d243ced1fb05ce617ae97b0f71fce8c9eb509695b2ec9c0ab49b17f60c64fa1",
+        "mean_fg_attn_mass": 0.3452,
+        "unseen_arm_xyz_r2": 0.989,
+        "unseen_arm_grip_r2": 0.8819,
+        "unseen_cube0_dormant_r2": 0.9234,
+        "obj_dim": 5,
+        "unseen_arm_in_zobj_r2": 0.015,
+        "unseen_grip_in_zobj_r2": 0.1988,
+        "unseen_cube0_in_zobj_r2": 0.6134
+      },
+      "mpc": {
+        "env_name": "cube_single",
+        "distractor": "none",
+        "planner": "vcrl_visual_goal_cem_mpc",
+        "n_tasks": 20,
+        "sr_final": 0.0,
+        "sr_ever": 0.0,
+        "mean_obj_progress": 0.0,
+        "mean_final_err": 0.1111,
+        "ms_per_plan": 5.021,
+        "by_task_type": {
+          "cube": {
+            "n": 20,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": 0.0
+          }
+        },
+        "episodes": [
+          {
+            "task_idx": 0,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1231,
+            "final_err": 0.1231,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 1,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1043,
+            "final_err": 0.1043,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 2,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0938,
+            "final_err": 0.0938,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 3,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1262,
+            "final_err": 0.1262,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 4,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1116,
+            "final_err": 0.1116,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 5,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1487,
+            "final_err": 0.1487,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 6,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0963,
+            "final_err": 0.0963,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 7,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0997,
+            "final_err": 0.0997,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 8,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1112,
+            "final_err": 0.1112,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 9,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.097,
+            "final_err": 0.097,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 10,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0946,
+            "final_err": 0.0946,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 11,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1031,
+            "final_err": 0.1031,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 12,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1228,
+            "final_err": 0.1228,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 13,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0921,
+            "final_err": 0.0921,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 14,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1024,
+            "final_err": 0.1024,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 15,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1061,
+            "final_err": 0.1061,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 16,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1165,
+            "final_err": 0.1165,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 17,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1305,
+            "final_err": 0.1305,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 18,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1238,
+            "final_err": 0.1238,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 19,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1179,
+            "final_err": 0.1179,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          }
+        ]
+      }
+    },
+    "sigreg": {
+      "train_sec": 51.098,
+      "total_sec": 66.4,
+      "params": 1154944,
+      "obj_dim": 0,
+      "vcrl": {
+        "vcrl_params": 33664,
+        "vcrl_state_dim": 64,
+        "vcrl_goal_dim": 64,
+        "vcrl_train_sec": 3.78,
+        "vcrl_loss": 3.5151
+      },
+      "probes": {
+        "probe_suite_sha256": "8d243ced1fb05ce617ae97b0f71fce8c9eb509695b2ec9c0ab49b17f60c64fa1",
+        "mean_fg_attn_mass": 0.8826,
+        "unseen_arm_xyz_r2": 0.8223,
+        "unseen_arm_grip_r2": 0.4546,
+        "unseen_cube0_dormant_r2": 0.9425
+      },
+      "mpc": {
+        "env_name": "cube_single",
+        "distractor": "none",
+        "planner": "vcrl_visual_goal_cem_mpc",
+        "n_tasks": 20,
+        "sr_final": 0.0,
+        "sr_ever": 0.0,
+        "mean_obj_progress": -0.0379,
+        "mean_final_err": 0.1153,
+        "ms_per_plan": 5.151,
+        "by_task_type": {
+          "cube": {
+            "n": 20,
+            "sr_final": 0.0,
+            "sr_ever": 0.0,
+            "obj_progress": -0.0379
+          }
+        },
+        "episodes": [
+          {
+            "task_idx": 0,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1231,
+            "final_err": 0.124,
+            "obj_progress": -0.0078,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 1,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1043,
+            "final_err": 0.1043,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 2,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0938,
+            "final_err": 0.0938,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 3,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1262,
+            "final_err": 0.1802,
+            "obj_progress": -0.4274,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 4,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1116,
+            "final_err": 0.1116,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 5,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1487,
+            "final_err": 0.1235,
+            "obj_progress": 0.1693,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 6,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0963,
+            "final_err": 0.0963,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 7,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0997,
+            "final_err": 0.0997,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 8,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1112,
+            "final_err": 0.166,
+            "obj_progress": -0.4927,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 9,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.097,
+            "final_err": 0.097,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 10,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0946,
+            "final_err": 0.0946,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 11,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1031,
+            "final_err": 0.1031,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 12,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1228,
+            "final_err": 0.1228,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 13,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.0921,
+            "final_err": 0.0921,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 14,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1024,
+            "final_err": 0.1024,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 15,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1061,
+            "final_err": 0.1061,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 16,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1165,
+            "final_err": 0.1165,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 17,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1305,
+            "final_err": 0.1305,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 18,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1238,
+            "final_err": 0.1238,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          },
+          {
+            "task_idx": 19,
+            "task_type": "cube",
+            "success_final": 0.0,
+            "success_ever": 0.0,
+            "init_err": 0.1179,
+            "final_err": 0.1179,
+            "obj_progress": -0.0,
+            "ep_clip": null,
+            "goal_clip": null
+          }
+        ]
+      }
+    }
+  }
+}

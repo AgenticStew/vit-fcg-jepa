@@ -1,0 +1,106 @@
+{
+  "generated_utc": "2026-12-18T21:03:40.826137+00:00",
+  "results_dir": "/home/agentic_works/video-studio/projects/vit-fcg-jepa-release/results",
+  "frozen_files": {
+    "batch1_t0_t5a_droiddiag.json": {
+      "bytes": 68187,
+      "sha256": "0a7fb61d85cb1a44467663057a2799a2a2512206ffac9791ef146f6081904dde"
+    },
+    "cycle0_clean_verify.json": {
+      "bytes": 49032,
+      "sha256": "b1815c4c486a89a3557d99ad986d0477a5e532c665d3669d82b6c3ed87d6202b"
+    },
+    "cycle0_pointmaze_clean.json": {
+      "bytes": 158788,
+      "sha256": "b1384a503d0d74002de42ffabdbeeb0e30e11dce38b2e5821d7c6d70d4357973"
+    },
+    "cycle1_manip_3seed.json": {
+      "bytes": 284875,
+      "sha256": "7a3e9b6ecfbaf9ae1783a15a5518d7fc80ad68a1f1f7b488e2b04c817de36fa1"
+    },
+    "cycle1_manip_control.json": {
+      "bytes": 353599,
+      "sha256": "5d0617c31cb9348eb9c3d50f978e75b941e0b533cca176cd91d0d2af98c661d3"
+    },
+    "cycle1_pointmaze_3seed.json": {
+      "bytes": 466567,
+      "sha256": "81d678278c73518e42b894ad9ea7f271dea0210fe8eb9f45e9b0fb9bc778edc4"
+    },
+    "cycle2_vit_fcg_v2_3seed.json": {
+      "bytes": 821158,
+      "sha256": "f5bfc2046633c2239ea9cf505d7e313198902440b95e4526189179a0035ed20b"
+    },
+    "gate3_clean_cube.json": {
+      "bytes": 7545,
+      "sha256": "f314963e4edb2ff15ede0dc608a013ed0ac4bee9c2cde1bdf3c5605a36d7ad49"
+    },
+    "gate3_clean_smoke.json": {
+      "bytes": 30923,
+      "sha256": "76e37352ba1aed8cdaccc39ee20e00ca048749cf94fb361a8f1829285a6efe86"
+    },
+    "phase5_ablations_3seed.json": {
+      "bytes": 1098212,
+      "sha256": "0781131aaec20b35bffab7efba2cf332660a1739243619f9f6e0a2bbbb47d3f0"
+    },
+    "phase5_final_5seed.json": {
+      "bytes": 1858756,
+      "sha256": "18e490a8bff2fc50acceb4849ce6a37c3199728a8142efd8a4c5153df10ca692"
+    },
+    "phase6_vit_fcg_v31_5seed.json": {
+      "bytes": 622137,
+      "sha256": "a578a1b248061b5f60e3d7a8c6a844e11b27e3810091b75121fcb1b2fffe5f4f"
+    },
+    "phase6_vit_fcg_v3_5seed.json": {
+      "bytes": 562796,
+      "sha256": "a277a12d9cc95f2570e688b8decb72b4d801941dd851690eb1692e3561e45a4a"
+    },
+    "phase7_official_dinowm_vjepa2.json": {
+      "bytes": 1196125,
+      "sha256": "c5ca3d689de688785b9a63d024367ce3533ccca0b74951ec6bf664dac48c7cc5"
+    },
+    "phase8_droid_real.json": {
+      "bytes": 626102,
+      "sha256": "eff7cba0adb817b6c9c4eaadf22ad744514020e393c1c1929c3bd6eaafd5577f"
+    },
+    "phase8_droid_v31.json": {
+      "bytes": 189053,
+      "sha256": "4702652a4a39d7f867c5ef599cad4a9f97d6a72ea5bb5d14fd8ef705abf063b6"
+    },
+    "phase9_t1_official_dinowm_fs5.json": {
+      "bytes": 120766,
+      "sha256": "da99c1214b90791bb2f840f4d096848aa52066e1db34d7e0994584c2cdcde5be"
+    },
+    "phase9_t2_v31_ablations.json": {
+      "bytes": 1002836,
+      "sha256": "6fefdf77e31161737238029b23754a4fa7c54470340b0e617df6c62442922b6f"
+    },
+    "phase9_t3_clean_baselines.json": {
+      "bytes": 514036,
+      "sha256": "fc8fad578684c83b44bc750a2b810d3522b98e66b0a02cb8d0ede82d1c6b3033"
+    },
+    "phase9_t4_attn_ood.json": {
+      "bytes": 234882,
+      "sha256": "289a4cc7748c45af78112d4098d5479bd7f8ffa4b8bced6c456682e357fdfaab"
+    },
+    "phase9_t5b_chunked_bc.json": {
+      "bytes": 1540345,
+      "sha256": "00ac76dbfcc0b643e15ff4a0e7e7a4e4005bdfeae6513fa4149d3db13763bf20"
+    },
+    "phase9_t6_vjepa2_5seed.json": {
+      "bytes": 803389,
+      "sha256": "65acf3a910b1897efa7d87d5aa8611bb19c0ab478b4a1d1e6494d13b07a313eb"
+    },
+    "phase9_t_compute_matched.json": {
+      "bytes": 444572,
+      "sha256": "5a0a1b5a0609d6858acc4fe275118a16d86f11a30bc126f58d7fdf73916fea30"
+    },
+    "preflight_math_tests.json": {
+      "bytes": 23763,
+      "sha256": "f16ee2bf152fa54ed62a2f7088ae6d4fac65b61619130b9a3b8deb9c3092d620"
+    },
+    "preflight_math_tests_v31.json": {
+      "bytes": 28221,
+      "sha256": "a84443d935887c545dcf1d366a964bdf049d89dec844349a516a56c28fd6e33f"
+    }
+  }
+}

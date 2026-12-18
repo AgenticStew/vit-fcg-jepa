@@ -1,0 +1,4076 @@
+{
+  "stage": "phase9_t1_official_dinowm_fs5",
+  "created_utc": "2026-12-17T22:52:25Z",
+  "frameskip": 5,
+  "num_hist": 3,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pointmaze_medium_clean": {
+    "runs": {
+      "0": {
+        "seed": 0,
+        "wall_sec": 3394.11,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 390.683,
+          "train_time_sec": 390.683,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.03501,
+          "final_l_tf": 0.0328,
+          "final_l_ar": 0.03619,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "ad22dc9fb8b8a4b05118babdc623efcb8ec17aa602a07bcb4f0e2285f0cd69d8",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_agent_xy_r2": 0.9926,
+          "geodesic_spearman": 0.2871
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.1689,
+          "rollout_cos_k5": 0.909,
+          "rollout_k5_agent_xy_r2": 0.9955,
+          "rollout_rel_mse_k10": 0.1917,
+          "rollout_cos_k10": 0.8969,
+          "rollout_k10_agent_xy_r2": 0.994
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1513.67,
+          "replan_ms_batch": 16865.48,
+          "plan_ms_per_macro_step": 3373.096,
+          "plan_ms_per_env_step": 674.619,
+          "ever_success_rate": 0.45,
+          "final_success_rate": 0.3,
+          "success_tol_2_rate": 0.4,
+          "ever_tol_2_rate": 0.6,
+          "mean_final_err": 4.798,
+          "mean_obj_progress": 0.6006,
+          "mean_wall_stall_rate": 0.0773,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.6898,
+              "final_err": 0.4888,
+              "min_err": 0.0377,
+              "obj_progress": 0.9437,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.6738,
+              "final_err": 0.3568,
+              "min_err": 0.1367,
+              "obj_progress": 0.9589,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.8195,
+              "final_err": 2.7875,
+              "min_err": 1.4057,
+              "obj_progress": 0.6435,
+              "wall_stall_rate": 0.0636
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.3802,
+              "final_err": 0.5662,
+              "min_err": 0.0353,
+              "obj_progress": 0.8948,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.1543,
+              "final_err": 2.2166,
+              "min_err": 1.7391,
+              "obj_progress": 0.7579,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.287,
+              "final_err": 0.4518,
+              "min_err": 0.0837,
+              "obj_progress": 0.9455,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.0778,
+              "final_err": 4.1732,
+              "min_err": 3.1357,
+              "obj_progress": 0.5403,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.6669,
+              "final_err": 2.0823,
+              "min_err": 0.1377,
+              "obj_progress": 0.6326,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.1986,
+              "final_err": 0.2359,
+              "min_err": 0.085,
+              "obj_progress": 0.9672,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.6963,
+              "final_err": 7.2095,
+              "min_err": 6.7121,
+              "obj_progress": 0.2565,
+              "wall_stall_rate": 0.1545
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9178,
+              "final_err": 5.8491,
+              "min_err": 5.8299,
+              "obj_progress": 0.3441,
+              "wall_stall_rate": 0.1545
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 11.6783,
+              "final_err": 1.3738,
+              "min_err": 0.0613,
+              "obj_progress": 0.8824,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1108,
+              "final_err": 9.947,
+              "min_err": 9.9342,
+              "obj_progress": 0.1787,
+              "wall_stall_rate": 0.2364
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 10.0592,
+              "final_err": 0.386,
+              "min_err": 0.0995,
+              "obj_progress": 0.9616,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.3319,
+              "final_err": 4.4499,
+              "min_err": 4.4177,
+              "obj_progress": 0.4659,
+              "wall_stall_rate": 0.5909
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0216,
+              "final_err": 14.9365,
+              "min_err": 14.9353,
+              "obj_progress": 0.0057,
+              "wall_stall_rate": 0.1091
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.9656,
+              "final_err": 19.3567,
+              "min_err": 15.931,
+              "obj_progress": -0.2124,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 17.5288,
+              "final_err": 14.9473,
+              "min_err": 12.4393,
+              "obj_progress": 0.1473,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 15.1866,
+              "final_err": 1.9227,
+              "min_err": 1.4012,
+              "obj_progress": 0.8734,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.6799,
+              "final_err": 2.2233,
+              "min_err": 0.9581,
+              "obj_progress": 0.8247,
+              "wall_stall_rate": 0.0
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1432.95,
+          "replan_ms_batch": 15973.08,
+          "plan_ms_per_macro_step": 3194.617,
+          "plan_ms_per_env_step": 638.923,
+          "ever_success_rate": 0.5,
+          "final_success_rate": 0.45,
+          "success_tol_2_rate": 0.6,
+          "ever_tol_2_rate": 0.6,
+          "mean_final_err": 4.2615,
+          "mean_obj_progress": 0.6569,
+          "mean_wall_stall_rate": 0.08,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.6898,
+              "final_err": 0.837,
+              "min_err": 0.837,
+              "obj_progress": 0.9037,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.6738,
+              "final_err": 0.5283,
+              "min_err": 0.261,
+              "obj_progress": 0.9391,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8195,
+              "final_err": 3.5355,
+              "min_err": 2.4321,
+              "obj_progress": 0.5479,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.3802,
+              "final_err": 0.3765,
+              "min_err": 0.0508,
+              "obj_progress": 0.93,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.1543,
+              "final_err": 0.2045,
+              "min_err": 0.1237,
+              "obj_progress": 0.9777,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.287,
+              "final_err": 0.1703,
+              "min_err": 0.1148,
+              "obj_progress": 0.9794,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.0778,
+              "final_err": 0.2118,
+              "min_err": 0.0425,
+              "obj_progress": 0.9767,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.6669,
+              "final_err": 0.4381,
+              "min_err": 0.0648,
+              "obj_progress": 0.9227,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.1986,
+              "final_err": 0.1335,
+              "min_err": 0.0345,
+              "obj_progress": 0.9814,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.6963,
+              "final_err": 6.9322,
+              "min_err": 6.7673,
+              "obj_progress": 0.2851,
+              "wall_stall_rate": 0.0636
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9178,
+              "final_err": 5.8464,
+              "min_err": 5.8302,
+              "obj_progress": 0.3444,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 11.6783,
+              "final_err": 0.6612,
+              "min_err": 0.0807,
+              "obj_progress": 0.9434,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1108,
+              "final_err": 10.0632,
+              "min_err": 9.9341,
+              "obj_progress": 0.1691,
+              "wall_stall_rate": 0.1273
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 10.0592,
+              "final_err": 1.713,
+              "min_err": 1.4897,
+              "obj_progress": 0.8297,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.3319,
+              "final_err": 4.4283,
+              "min_err": 4.4139,
+              "obj_progress": 0.4685,
+              "wall_stall_rate": 0.5364
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0216,
+              "final_err": 11.3204,
+              "min_err": 11.3193,
+              "obj_progress": 0.2464,
+              "wall_stall_rate": 0.7455
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.9656,
+              "final_err": 17.8896,
+              "min_err": 15.9656,
+              "obj_progress": -0.1205,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 17.5288,
+              "final_err": 16.6499,
+              "min_err": 16.4621,
+              "obj_progress": 0.0501,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 15.1866,
+              "final_err": 1.7331,
+              "min_err": 1.3453,
+              "obj_progress": 0.8859,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.6799,
+              "final_err": 1.5566,
+              "min_err": 0.4738,
+              "obj_progress": 0.8772,
+              "wall_stall_rate": 0.0091
+            }
+          ]
+        }
+      },
+      "1": {
+        "seed": 1,
+        "wall_sec": 3422.9,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 390.484,
+          "train_time_sec": 390.484,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.03476,
+          "final_l_tf": 0.03257,
+          "final_l_ar": 0.03594,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "ad22dc9fb8b8a4b05118babdc623efcb8ec17aa602a07bcb4f0e2285f0cd69d8",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_agent_xy_r2": 0.9926,
+          "geodesic_spearman": 0.2871
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.1689,
+          "rollout_cos_k5": 0.9087,
+          "rollout_k5_agent_xy_r2": 0.9956,
+          "rollout_rel_mse_k10": 0.1935,
+          "rollout_cos_k10": 0.8961,
+          "rollout_k10_agent_xy_r2": 0.9949
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1513.43,
+          "replan_ms_batch": 16844.77,
+          "plan_ms_per_macro_step": 3368.954,
+          "plan_ms_per_env_step": 673.791,
+          "ever_success_rate": 0.5,
+          "final_success_rate": 0.35,
+          "success_tol_2_rate": 0.5,
+          "ever_tol_2_rate": 0.5,
+          "mean_final_err": 3.4917,
+          "mean_obj_progress": 0.6551,
+          "mean_wall_stall_rate": 0.1064,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.0366,
+              "final_err": 0.4666,
+              "min_err": 0.363,
+              "obj_progress": 0.9337,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.1117,
+              "final_err": 0.4094,
+              "min_err": 0.0585,
+              "obj_progress": 0.9199,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.8485,
+              "final_err": 0.4008,
+              "min_err": 0.0645,
+              "obj_progress": 0.9315,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.0268,
+              "final_err": 0.5194,
+              "min_err": 0.2195,
+              "obj_progress": 0.871,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.3306,
+              "final_err": 1.4656,
+              "min_err": 0.0978,
+              "obj_progress": 0.8001,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.0795,
+              "final_err": 0.1943,
+              "min_err": 0.0345,
+              "obj_progress": 0.9524,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.1566,
+              "final_err": 1.1847,
+              "min_err": 0.2777,
+              "obj_progress": 0.8548,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.5704,
+              "final_err": 1.1914,
+              "min_err": 0.1042,
+              "obj_progress": 0.7861,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.7831,
+              "final_err": 0.6872,
+              "min_err": 0.0189,
+              "obj_progress": 0.8812,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.47,
+              "final_err": 0.3395,
+              "min_err": 0.0291,
+              "obj_progress": 0.9475,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.0445,
+              "final_err": 4.6427,
+              "min_err": 4.6427,
+              "obj_progress": 0.4229,
+              "wall_stall_rate": 0.1545
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.5123,
+              "final_err": 9.9199,
+              "min_err": 9.9199,
+              "obj_progress": 0.2659,
+              "wall_stall_rate": 0.1
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.7982,
+              "final_err": 6.7034,
+              "min_err": 6.6311,
+              "obj_progress": 0.4762,
+              "wall_stall_rate": 0.2182
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.5345,
+              "final_err": 10.5422,
+              "min_err": 10.5101,
+              "obj_progress": 0.1589,
+              "wall_stall_rate": 0.2182
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8015,
+              "final_err": 3.6864,
+              "min_err": 3.6784,
+              "obj_progress": 0.5275,
+              "wall_stall_rate": 0.4091
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.9396,
+              "final_err": 10.168,
+              "min_err": 10.0779,
+              "obj_progress": 0.1484,
+              "wall_stall_rate": 0.1818
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0426,
+              "final_err": 2.6759,
+              "min_err": 2.6759,
+              "obj_progress": 0.8221,
+              "wall_stall_rate": 0.1273
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9531,
+              "final_err": 8.111,
+              "min_err": 7.7627,
+              "obj_progress": 0.0941,
+              "wall_stall_rate": 0.1364
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.8954,
+              "final_err": 2.4335,
+              "min_err": 2.2209,
+              "obj_progress": 0.8113,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1192,
+              "final_err": 4.092,
+              "min_err": 4.0696,
+              "obj_progress": 0.496,
+              "wall_stall_rate": 0.5091
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1432.61,
+          "replan_ms_batch": 15969.67,
+          "plan_ms_per_macro_step": 3193.934,
+          "plan_ms_per_env_step": 638.787,
+          "ever_success_rate": 0.55,
+          "final_success_rate": 0.45,
+          "success_tol_2_rate": 0.65,
+          "ever_tol_2_rate": 0.65,
+          "mean_final_err": 3.0209,
+          "mean_obj_progress": 0.6841,
+          "mean_wall_stall_rate": 0.0427,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.0366,
+              "final_err": 1.2388,
+              "min_err": 0.9696,
+              "obj_progress": 0.8239,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.1117,
+              "final_err": 0.1347,
+              "min_err": 0.117,
+              "obj_progress": 0.9736,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.8485,
+              "final_err": 0.1916,
+              "min_err": 0.0413,
+              "obj_progress": 0.9672,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.0268,
+              "final_err": 0.9198,
+              "min_err": 0.0589,
+              "obj_progress": 0.7716,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.3306,
+              "final_err": 0.5712,
+              "min_err": 0.4213,
+              "obj_progress": 0.9221,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.0795,
+              "final_err": 0.4596,
+              "min_err": 0.3033,
+              "obj_progress": 0.8873,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 8.1566,
+              "final_err": 0.2003,
+              "min_err": 0.063,
+              "obj_progress": 0.9754,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.5704,
+              "final_err": 1.4314,
+              "min_err": 0.0494,
+              "obj_progress": 0.743,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.7831,
+              "final_err": 0.1468,
+              "min_err": 0.1003,
+              "obj_progress": 0.9746,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.47,
+              "final_err": 0.6718,
+              "min_err": 0.0402,
+              "obj_progress": 0.8962,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.0445,
+              "final_err": 6.3227,
+              "min_err": 6.3133,
+              "obj_progress": 0.214,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 13.5123,
+              "final_err": 1.5249,
+              "min_err": 1.5249,
+              "obj_progress": 0.8871,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.7982,
+              "final_err": 6.5002,
+              "min_err": 6.4849,
+              "obj_progress": 0.4921,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.5345,
+              "final_err": 10.9537,
+              "min_err": 10.5432,
+              "obj_progress": 0.1261,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8015,
+              "final_err": 3.8962,
+              "min_err": 3.6789,
+              "obj_progress": 0.5006,
+              "wall_stall_rate": 0.1545
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.9396,
+              "final_err": 10.2836,
+              "min_err": 10.0785,
+              "obj_progress": 0.1387,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 15.0426,
+              "final_err": 0.9825,
+              "min_err": 0.7504,
+              "obj_progress": 0.9347,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9531,
+              "final_err": 8.044,
+              "min_err": 7.7625,
+              "obj_progress": 0.1015,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.8954,
+              "final_err": 1.8655,
+              "min_err": 1.8655,
+              "obj_progress": 0.8553,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1192,
+              "final_err": 4.0795,
+              "min_err": 4.0702,
+              "obj_progress": 0.4975,
+              "wall_stall_rate": 0.4727
+            }
+          ]
+        }
+      },
+      "2": {
+        "seed": 2,
+        "wall_sec": 3384.41,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 390.193,
+          "train_time_sec": 390.193,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.03505,
+          "final_l_tf": 0.03266,
+          "final_l_ar": 0.03634,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "ad22dc9fb8b8a4b05118babdc623efcb8ec17aa602a07bcb4f0e2285f0cd69d8",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_agent_xy_r2": 0.9926,
+          "geodesic_spearman": 0.2871
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.1694,
+          "rollout_cos_k5": 0.9085,
+          "rollout_k5_agent_xy_r2": 0.9957,
+          "rollout_rel_mse_k10": 0.1934,
+          "rollout_cos_k10": 0.8962,
+          "rollout_k10_agent_xy_r2": 0.9949
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1511.93,
+          "replan_ms_batch": 16856.24,
+          "plan_ms_per_macro_step": 3371.248,
+          "plan_ms_per_env_step": 674.25,
+          "ever_success_rate": 0.7,
+          "final_success_rate": 0.5,
+          "success_tol_2_rate": 0.7,
+          "ever_tol_2_rate": 0.75,
+          "mean_final_err": 3.489,
+          "mean_obj_progress": 0.7132,
+          "mean_wall_stall_rate": 0.0486,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.5241,
+              "final_err": 1.5449,
+              "min_err": 0.9624,
+              "obj_progress": 0.8378,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.0086,
+              "final_err": 0.3348,
+              "min_err": 0.0467,
+              "obj_progress": 0.9628,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6591,
+              "final_err": 3.6083,
+              "min_err": 3.5227,
+              "obj_progress": 0.6905,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 10.7246,
+              "final_err": 0.8431,
+              "min_err": 0.1357,
+              "obj_progress": 0.9214,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.6545,
+              "final_err": 0.6458,
+              "min_err": 0.024,
+              "obj_progress": 0.9029,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.7051,
+              "final_err": 0.094,
+              "min_err": 0.094,
+              "obj_progress": 0.9903,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.3354,
+              "final_err": 0.9721,
+              "min_err": 0.6844,
+              "obj_progress": 0.8959,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.603,
+              "final_err": 0.7934,
+              "min_err": 0.1205,
+              "obj_progress": 0.8276,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.3296,
+              "final_err": 1.7955,
+              "min_err": 0.0412,
+              "obj_progress": 0.7163,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.5814,
+              "final_err": 0.1712,
+              "min_err": 0.0362,
+              "obj_progress": 0.9774,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.4931,
+              "final_err": 14.2064,
+              "min_err": 13.5764,
+              "obj_progress": 0.083,
+              "wall_stall_rate": 0.1182
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 14.4018,
+              "final_err": 2.0241,
+              "min_err": 1.9283,
+              "obj_progress": 0.8595,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 15.6839,
+              "final_err": 0.9329,
+              "min_err": 0.9329,
+              "obj_progress": 0.9405,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.9467,
+              "final_err": 1.7236,
+              "min_err": 0.7476,
+              "obj_progress": 0.8669,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1122,
+              "final_err": 9.9611,
+              "min_err": 9.767,
+              "obj_progress": 0.1776,
+              "wall_stall_rate": 0.4818
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.2878,
+              "final_err": 1.0082,
+              "min_err": 0.7443,
+              "obj_progress": 0.918,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.8644,
+              "final_err": 22.2934,
+              "min_err": 14.8644,
+              "obj_progress": -0.4998,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 13.1114,
+              "final_err": 0.1705,
+              "min_err": 0.0545,
+              "obj_progress": 0.987,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.113,
+              "final_err": 5.8867,
+              "min_err": 5.8634,
+              "obj_progress": 0.2744,
+              "wall_stall_rate": 0.1364
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 11.591,
+              "final_err": 0.7693,
+              "min_err": 0.0896,
+              "obj_progress": 0.9336,
+              "wall_stall_rate": 0.0
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1431.67,
+          "replan_ms_batch": 15959.61,
+          "plan_ms_per_macro_step": 3191.922,
+          "plan_ms_per_env_step": 638.384,
+          "ever_success_rate": 0.45,
+          "final_success_rate": 0.2,
+          "success_tol_2_rate": 0.55,
+          "ever_tol_2_rate": 0.7,
+          "mean_final_err": 4.1124,
+          "mean_obj_progress": 0.6567,
+          "mean_wall_stall_rate": 0.0423,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.5241,
+              "final_err": 2.4301,
+              "min_err": 1.8035,
+              "obj_progress": 0.7449,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.0086,
+              "final_err": 0.8645,
+              "min_err": 0.0747,
+              "obj_progress": 0.904,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6591,
+              "final_err": 2.7482,
+              "min_err": 2.564,
+              "obj_progress": 0.7643,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 10.7246,
+              "final_err": 2.4581,
+              "min_err": 0.716,
+              "obj_progress": 0.7708,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.6545,
+              "final_err": 1.1969,
+              "min_err": 0.0313,
+              "obj_progress": 0.8201,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.7051,
+              "final_err": 2.0257,
+              "min_err": 0.4204,
+              "obj_progress": 0.7913,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 9.3354,
+              "final_err": 1.6058,
+              "min_err": 0.1527,
+              "obj_progress": 0.828,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 4.603,
+              "final_err": 1.8446,
+              "min_err": 1.1252,
+              "obj_progress": 0.5993,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.3296,
+              "final_err": 0.0988,
+              "min_err": 0.0189,
+              "obj_progress": 0.9844,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.5814,
+              "final_err": 0.1389,
+              "min_err": 0.0577,
+              "obj_progress": 0.9817,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.4931,
+              "final_err": 14.2835,
+              "min_err": 13.8428,
+              "obj_progress": 0.0781,
+              "wall_stall_rate": 0.2
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 14.4018,
+              "final_err": 1.777,
+              "min_err": 1.6552,
+              "obj_progress": 0.8766,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 15.6839,
+              "final_err": 1.8513,
+              "min_err": 1.7057,
+              "obj_progress": 0.882,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.9467,
+              "final_err": 1.0541,
+              "min_err": 0.0937,
+              "obj_progress": 0.9186,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1122,
+              "final_err": 9.9743,
+              "min_err": 9.7681,
+              "obj_progress": 0.1765,
+              "wall_stall_rate": 0.4455
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 12.2878,
+              "final_err": 1.9781,
+              "min_err": 1.6764,
+              "obj_progress": 0.839,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.8644,
+              "final_err": 22.6172,
+              "min_err": 14.8644,
+              "obj_progress": -0.5216,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.1114,
+              "final_err": 6.9874,
+              "min_err": 6.9528,
+              "obj_progress": 0.4671,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.113,
+              "final_err": 6.1365,
+              "min_err": 5.8611,
+              "obj_progress": 0.2436,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 1.0,
+              "final_success": 1.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 11.591,
+              "final_err": 0.1775,
+              "min_err": 0.0728,
+              "obj_progress": 0.9847,
+              "wall_stall_rate": 0.0091
+            }
+          ]
+        }
+      }
+    },
+    "summary": {
+      "n_seeds": 3,
+      "total_trainable_params": 19848774,
+      "total_macro_grids": 384000,
+      "total_env_frames_spanned": 1920000,
+      "frameskip": 5,
+      "cem_ever_success_rate": {
+        "mean": 0.55,
+        "std": 0.1323,
+        "values": [
+          0.45,
+          0.5,
+          0.7
+        ]
+      },
+      "cem_ever_tol_2_rate": {
+        "mean": 0.6167,
+        "std": 0.1258,
+        "values": [
+          0.6,
+          0.5,
+          0.75
+        ]
+      },
+      "cem_final_success_rate": {
+        "mean": 0.3833,
+        "std": 0.1041,
+        "values": [
+          0.3,
+          0.35,
+          0.5
+        ]
+      },
+      "cem_mean_final_err": {
+        "mean": 3.9262,
+        "std": 0.755,
+        "values": [
+          4.798,
+          3.4917,
+          3.489
+        ]
+      },
+      "cem_mean_obj_progress": {
+        "mean": 0.6563,
+        "std": 0.0563,
+        "values": [
+          0.6006,
+          0.6551,
+          0.7132
+        ]
+      },
+      "cem_mean_wall_stall_rate": {
+        "mean": 0.0774,
+        "std": 0.0289,
+        "values": [
+          0.0773,
+          0.1064,
+          0.0486
+        ]
+      },
+      "cem_plan_ms_per_env_step": {
+        "mean": 674.22,
+        "std": 0.4148,
+        "values": [
+          674.619,
+          673.791,
+          674.25
+        ]
+      },
+      "cem_plan_ms_per_macro_step": {
+        "mean": 3371.0993,
+        "std": 2.075,
+        "values": [
+          3373.096,
+          3368.954,
+          3371.248
+        ]
+      },
+      "cem_success_tol_2_rate": {
+        "mean": 0.5333,
+        "std": 0.1528,
+        "values": [
+          0.4,
+          0.5,
+          0.7
+        ]
+      },
+      "final_l_ar": {
+        "mean": 0.0362,
+        "std": 0.0002,
+        "values": [
+          0.0362,
+          0.0359,
+          0.0363
+        ]
+      },
+      "final_l_tf": {
+        "mean": 0.0327,
+        "std": 0.0001,
+        "values": [
+          0.0328,
+          0.0326,
+          0.0327
+        ]
+      },
+      "final_loss": {
+        "mean": 0.0349,
+        "std": 0.0002,
+        "values": [
+          0.035,
+          0.0348,
+          0.035
+        ]
+      },
+      "gd_ever_success_rate": {
+        "mean": 0.5,
+        "std": 0.05,
+        "values": [
+          0.5,
+          0.55,
+          0.45
+        ]
+      },
+      "gd_ever_tol_2_rate": {
+        "mean": 0.65,
+        "std": 0.05,
+        "values": [
+          0.6,
+          0.65,
+          0.7
+        ]
+      },
+      "gd_final_success_rate": {
+        "mean": 0.3667,
+        "std": 0.1443,
+        "values": [
+          0.45,
+          0.45,
+          0.2
+        ]
+      },
+      "gd_mean_final_err": {
+        "mean": 3.7983,
+        "std": 0.6773,
+        "values": [
+          4.2615,
+          3.0209,
+          4.1124
+        ]
+      },
+      "gd_mean_obj_progress": {
+        "mean": 0.6659,
+        "std": 0.0158,
+        "values": [
+          0.6569,
+          0.6841,
+          0.6567
+        ]
+      },
+      "gd_mean_wall_stall_rate": {
+        "mean": 0.055,
+        "std": 0.0217,
+        "values": [
+          0.08,
+          0.0427,
+          0.0423
+        ]
+      },
+      "gd_plan_ms_per_env_step": {
+        "mean": 638.698,
+        "std": 0.2803,
+        "values": [
+          638.923,
+          638.787,
+          638.384
+        ]
+      },
+      "gd_plan_ms_per_macro_step": {
+        "mean": 3193.491,
+        "std": 1.4011,
+        "values": [
+          3194.617,
+          3193.934,
+          3191.922
+        ]
+      },
+      "gd_success_tol_2_rate": {
+        "mean": 0.6,
+        "std": 0.05,
+        "values": [
+          0.6,
+          0.65,
+          0.55
+        ]
+      },
+      "geodesic_spearman": {
+        "mean": 0.2871,
+        "std": 0.0,
+        "values": [
+          0.2871,
+          0.2871,
+          0.2871
+        ]
+      },
+      "mean_fg_attn_mass": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rollout_cos_k10": {
+        "mean": 0.8964,
+        "std": 0.0004,
+        "values": [
+          0.8969,
+          0.8961,
+          0.8962
+        ]
+      },
+      "rollout_cos_k5": {
+        "mean": 0.9087,
+        "std": 0.0003,
+        "values": [
+          0.909,
+          0.9087,
+          0.9085
+        ]
+      },
+      "rollout_k10_agent_xy_r2": {
+        "mean": 0.9946,
+        "std": 0.0005,
+        "values": [
+          0.994,
+          0.9949,
+          0.9949
+        ]
+      },
+      "rollout_k5_agent_xy_r2": {
+        "mean": 0.9956,
+        "std": 0.0001,
+        "values": [
+          0.9955,
+          0.9956,
+          0.9957
+        ]
+      },
+      "rollout_rel_mse_k10": {
+        "mean": 0.1929,
+        "std": 0.001,
+        "values": [
+          0.1917,
+          0.1935,
+          0.1934
+        ]
+      },
+      "rollout_rel_mse_k5": {
+        "mean": 0.1691,
+        "std": 0.0003,
+        "values": [
+          0.1689,
+          0.1689,
+          0.1694
+        ]
+      },
+      "train_time_sec": {
+        "mean": 390.4533,
+        "std": 0.2464,
+        "values": [
+          390.683,
+          390.484,
+          390.193
+        ]
+      },
+      "unseen_agent_xy_r2": {
+        "mean": 0.9926,
+        "std": 0.0,
+        "values": [
+          0.9926,
+          0.9926,
+          0.9926
+        ]
+      }
+    },
+    "probe_suite_sha256": "ad22dc9fb8b8a4b05118babdc623efcb8ec17aa602a07bcb4f0e2285f0cd69d8"
+  },
+  "pointmaze_medium_davis": {
+    "runs": {
+      "0": {
+        "seed": 0,
+        "wall_sec": 3420.23,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 389.507,
+          "train_time_sec": 389.507,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.35517,
+          "final_l_tf": 0.34272,
+          "final_l_ar": 0.36188,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_xvid_inv": 1.4195,
+          "unseen_null_drift": 0.6048,
+          "null_max_phys_drift_m": 0.0,
+          "unseen_test_clip_acc": 1.0,
+          "unseen_test_clip_chance": 0.1429,
+          "unseen_agent_xy_r2": -0.9318,
+          "geodesic_spearman": -0.0452
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.5329,
+          "rollout_cos_k5": 0.6755,
+          "rollout_k5_agent_xy_r2": -1.0852,
+          "rollout_rel_mse_k10": 0.7654,
+          "rollout_cos_k10": 0.4838,
+          "rollout_k10_agent_xy_r2": -1.3359
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1518.04,
+          "replan_ms_batch": 16852.39,
+          "plan_ms_per_macro_step": 3370.477,
+          "plan_ms_per_env_step": 674.095,
+          "ever_success_rate": 0.0,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.0,
+          "ever_tol_2_rate": 0.0,
+          "mean_final_err": 12.8419,
+          "mean_obj_progress": -0.2193,
+          "mean_wall_stall_rate": 0.1109,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.6898,
+              "final_err": 23.688,
+              "min_err": 8.4463,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.6738,
+              "final_err": 9.2453,
+              "min_err": 7.9879,
+              "obj_progress": -0.0659,
+              "wall_stall_rate": 0.1182
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8195,
+              "final_err": 6.0646,
+              "min_err": 6.0646,
+              "obj_progress": 0.2244,
+              "wall_stall_rate": 0.0636
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.3802,
+              "final_err": 14.0998,
+              "min_err": 5.3154,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.2545
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.1543,
+              "final_err": 5.4004,
+              "min_err": 4.7318,
+              "obj_progress": 0.4101,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.287,
+              "final_err": 10.8192,
+              "min_err": 7.6699,
+              "obj_progress": -0.3056,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.0778,
+              "final_err": 12.6977,
+              "min_err": 9.0778,
+              "obj_progress": -0.3988,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.6669,
+              "final_err": 9.856,
+              "min_err": 5.6669,
+              "obj_progress": -0.7392,
+              "wall_stall_rate": 0.0818
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.1986,
+              "final_err": 5.0285,
+              "min_err": 4.8247,
+              "obj_progress": 0.3015,
+              "wall_stall_rate": 0.4
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.6963,
+              "final_err": 10.0498,
+              "min_err": 9.4703,
+              "obj_progress": -0.0364,
+              "wall_stall_rate": 0.1273
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9178,
+              "final_err": 10.9669,
+              "min_err": 8.9178,
+              "obj_progress": -0.2298,
+              "wall_stall_rate": 0.1636
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6783,
+              "final_err": 15.4301,
+              "min_err": 11.5009,
+              "obj_progress": -0.3213,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1108,
+              "final_err": 20.8089,
+              "min_err": 11.7635,
+              "obj_progress": -0.7182,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 10.0592,
+              "final_err": 18.3876,
+              "min_err": 9.9262,
+              "obj_progress": -0.8279,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.3319,
+              "final_err": 4.4464,
+              "min_err": 4.4153,
+              "obj_progress": 0.4663,
+              "wall_stall_rate": 0.5545
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0216,
+              "final_err": 16.6059,
+              "min_err": 14.6137,
+              "obj_progress": -0.1055,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.9656,
+              "final_err": 20.8891,
+              "min_err": 15.4366,
+              "obj_progress": -0.3084,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 17.5288,
+              "final_err": 20.6854,
+              "min_err": 17.5288,
+              "obj_progress": -0.1801,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.1866,
+              "final_err": 12.189,
+              "min_err": 10.3589,
+              "obj_progress": 0.1974,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.6799,
+              "final_err": 9.4791,
+              "min_err": 8.7675,
+              "obj_progress": 0.2524,
+              "wall_stall_rate": 0.0364
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1436.19,
+          "replan_ms_batch": 15979.35,
+          "plan_ms_per_macro_step": 3195.871,
+          "plan_ms_per_env_step": 639.174,
+          "ever_success_rate": 0.0,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.0,
+          "ever_tol_2_rate": 0.0,
+          "mean_final_err": 10.3708,
+          "mean_obj_progress": -0.0347,
+          "mean_wall_stall_rate": 0.0005,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.6898,
+              "final_err": 16.8514,
+              "min_err": 8.6898,
+              "obj_progress": -0.9392,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.6738,
+              "final_err": 8.5711,
+              "min_err": 7.7578,
+              "obj_progress": 0.0118,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8195,
+              "final_err": 6.3414,
+              "min_err": 3.0205,
+              "obj_progress": 0.189,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.3802,
+              "final_err": 9.55,
+              "min_err": 4.6531,
+              "obj_progress": -0.775,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.1543,
+              "final_err": 10.9191,
+              "min_err": 8.9381,
+              "obj_progress": -0.1928,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.287,
+              "final_err": 7.8585,
+              "min_err": 7.1618,
+              "obj_progress": 0.0517,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.0778,
+              "final_err": 5.8329,
+              "min_err": 5.5094,
+              "obj_progress": 0.3574,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.6669,
+              "final_err": 7.2095,
+              "min_err": 5.058,
+              "obj_progress": -0.2722,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.1986,
+              "final_err": 4.6766,
+              "min_err": 4.6766,
+              "obj_progress": 0.3503,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.6963,
+              "final_err": 7.6131,
+              "min_err": 6.7045,
+              "obj_progress": 0.2149,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9178,
+              "final_err": 7.076,
+              "min_err": 7.0466,
+              "obj_progress": 0.2065,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6783,
+              "final_err": 11.9655,
+              "min_err": 11.291,
+              "obj_progress": -0.0246,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1108,
+              "final_err": 13.3373,
+              "min_err": 11.2546,
+              "obj_progress": -0.1013,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 10.0592,
+              "final_err": 12.8061,
+              "min_err": 9.5121,
+              "obj_progress": -0.2731,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.3319,
+              "final_err": 9.6491,
+              "min_err": 7.4546,
+              "obj_progress": -0.1581,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0216,
+              "final_err": 12.2525,
+              "min_err": 11.94,
+              "obj_progress": 0.1843,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.9656,
+              "final_err": 15.7863,
+              "min_err": 14.5475,
+              "obj_progress": 0.0112,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 17.5288,
+              "final_err": 19.0623,
+              "min_err": 16.3901,
+              "obj_progress": -0.0875,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.1866,
+              "final_err": 10.4016,
+              "min_err": 10.2222,
+              "obj_progress": 0.3151,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.6799,
+              "final_err": 9.6547,
+              "min_err": 9.4306,
+              "obj_progress": 0.2386,
+              "wall_stall_rate": 0.0
+            }
+          ]
+        }
+      },
+      "1": {
+        "seed": 1,
+        "wall_sec": 3409.75,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 390.65,
+          "train_time_sec": 390.65,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.353,
+          "final_l_tf": 0.3407,
+          "final_l_ar": 0.35963,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_xvid_inv": 1.4195,
+          "unseen_null_drift": 0.6048,
+          "null_max_phys_drift_m": 0.0,
+          "unseen_test_clip_acc": 1.0,
+          "unseen_test_clip_chance": 0.1429,
+          "unseen_agent_xy_r2": -0.9318,
+          "geodesic_spearman": -0.0452
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.5328,
+          "rollout_cos_k5": 0.6757,
+          "rollout_k5_agent_xy_r2": -1.1931,
+          "rollout_rel_mse_k10": 0.7654,
+          "rollout_cos_k10": 0.4845,
+          "rollout_k10_agent_xy_r2": -1.4766
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1518.47,
+          "replan_ms_batch": 16877.56,
+          "plan_ms_per_macro_step": 3375.513,
+          "plan_ms_per_env_step": 675.103,
+          "ever_success_rate": 0.05,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.05,
+          "ever_tol_2_rate": 0.15,
+          "mean_final_err": 10.9727,
+          "mean_obj_progress": -0.2414,
+          "mean_wall_stall_rate": 0.1523,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.0366,
+              "final_err": 2.6641,
+              "min_err": 1.1116,
+              "obj_progress": 0.6214,
+              "wall_stall_rate": 0.0909
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 1.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.1117,
+              "final_err": 8.6499,
+              "min_err": 0.4844,
+              "obj_progress": -0.6922,
+              "wall_stall_rate": 0.1
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.8485,
+              "final_err": 13.1155,
+              "min_err": 4.8665,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.0268,
+              "final_err": 9.0786,
+              "min_err": 4.0051,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.3273
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.3306,
+              "final_err": 5.4304,
+              "min_err": 5.3963,
+              "obj_progress": 0.2592,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.0795,
+              "final_err": 5.0805,
+              "min_err": 4.0795,
+              "obj_progress": -0.2454,
+              "wall_stall_rate": 0.2727
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1566,
+              "final_err": 10.2929,
+              "min_err": 8.1566,
+              "obj_progress": -0.2619,
+              "wall_stall_rate": 0.4364
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.5704,
+              "final_err": 4.1084,
+              "min_err": 2.9089,
+              "obj_progress": 0.2625,
+              "wall_stall_rate": 0.0636
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.7831,
+              "final_err": 11.3306,
+              "min_err": 5.7831,
+              "obj_progress": -0.9593,
+              "wall_stall_rate": 0.1273
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 6.47,
+              "final_err": 1.513,
+              "min_err": 1.4327,
+              "obj_progress": 0.7661,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.0445,
+              "final_err": 24.3643,
+              "min_err": 8.0445,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.5123,
+              "final_err": 12.5115,
+              "min_err": 11.8015,
+              "obj_progress": 0.0741,
+              "wall_stall_rate": 0.1182
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.7982,
+              "final_err": 22.051,
+              "min_err": 11.0861,
+              "obj_progress": -0.723,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.5345,
+              "final_err": 13.7917,
+              "min_err": 11.2797,
+              "obj_progress": -0.1003,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8015,
+              "final_err": 10.12,
+              "min_err": 7.7756,
+              "obj_progress": -0.2972,
+              "wall_stall_rate": 0.1636
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.9396,
+              "final_err": 15.661,
+              "min_err": 11.1907,
+              "obj_progress": -0.3117,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0426,
+              "final_err": 14.2721,
+              "min_err": 13.2856,
+              "obj_progress": 0.0512,
+              "wall_stall_rate": 0.2636
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9531,
+              "final_err": 21.407,
+              "min_err": 8.9531,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.8954,
+              "final_err": 9.9434,
+              "min_err": 9.9434,
+              "obj_progress": 0.2289,
+              "wall_stall_rate": 0.1727
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1192,
+              "final_err": 4.0688,
+              "min_err": 4.0686,
+              "obj_progress": 0.4989,
+              "wall_stall_rate": 0.6455
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1435.65,
+          "replan_ms_batch": 15974.87,
+          "plan_ms_per_macro_step": 3194.974,
+          "plan_ms_per_env_step": 638.995,
+          "ever_success_rate": 0.0,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.05,
+          "ever_tol_2_rate": 0.15,
+          "mean_final_err": 8.9036,
+          "mean_obj_progress": -0.0546,
+          "mean_wall_stall_rate": 0.0118,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.0366,
+              "final_err": 4.1741,
+              "min_err": 3.9863,
+              "obj_progress": 0.4068,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.1117,
+              "final_err": 4.563,
+              "min_err": 1.9168,
+              "obj_progress": 0.1073,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.8485,
+              "final_err": 6.3015,
+              "min_err": 5.19,
+              "obj_progress": -0.0775,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.0268,
+              "final_err": 9.0193,
+              "min_err": 3.1958,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 1.0,
+              "ever_tol_2": 1.0,
+              "init_err": 7.3306,
+              "final_err": 1.3828,
+              "min_err": 1.0136,
+              "obj_progress": 0.8114,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.0795,
+              "final_err": 5.1341,
+              "min_err": 3.8306,
+              "obj_progress": -0.2585,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1566,
+              "final_err": 9.8273,
+              "min_err": 8.1566,
+              "obj_progress": -0.2048,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 1.0,
+              "init_err": 5.5704,
+              "final_err": 4.0731,
+              "min_err": 1.2302,
+              "obj_progress": 0.2688,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 5.7831,
+              "final_err": 9.5633,
+              "min_err": 5.0507,
+              "obj_progress": -0.6537,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 6.47,
+              "final_err": 4.1156,
+              "min_err": 3.6747,
+              "obj_progress": 0.3639,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.0445,
+              "final_err": 18.6586,
+              "min_err": 8.0445,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.5123,
+              "final_err": 11.2507,
+              "min_err": 11.2507,
+              "obj_progress": 0.1674,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.7982,
+              "final_err": 14.3267,
+              "min_err": 12.6494,
+              "obj_progress": -0.1194,
+              "wall_stall_rate": 0.0909
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.5345,
+              "final_err": 12.1925,
+              "min_err": 10.6714,
+              "obj_progress": 0.0273,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.8015,
+              "final_err": 8.8251,
+              "min_err": 7.532,
+              "obj_progress": -0.1312,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.9396,
+              "final_err": 12.5736,
+              "min_err": 11.1887,
+              "obj_progress": -0.0531,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.0426,
+              "final_err": 14.5769,
+              "min_err": 13.5346,
+              "obj_progress": 0.031,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.9531,
+              "final_err": 12.6128,
+              "min_err": 8.4398,
+              "obj_progress": -0.4088,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.8954,
+              "final_err": 10.225,
+              "min_err": 9.882,
+              "obj_progress": 0.2071,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.1192,
+              "final_err": 4.6759,
+              "min_err": 4.0717,
+              "obj_progress": 0.4241,
+              "wall_stall_rate": 0.0273
+            }
+          ]
+        }
+      },
+      "2": {
+        "seed": 2,
+        "wall_sec": 3416.33,
+        "train_stats": {
+          "method": "official_dino_wm_fs5",
+          "frameskip": 5,
+          "num_hist": 3,
+          "n_steps": 2000,
+          "batch_size": 32,
+          "train_sec": 390.707,
+          "train_time_sec": 390.707,
+          "total_macro_grids": 384000,
+          "total_env_frames_spanned": 1920000,
+          "total_encoder_frames": 384000,
+          "final_loss": 0.35632,
+          "final_l_tf": 0.34579,
+          "final_l_ar": 0.36198,
+          "auxiliaries_deleted": true,
+          "encoder_trainable_params": 0,
+          "predictor_trainable_params": 19848774,
+          "total_trainable_params": 19848774
+        },
+        "probes": {
+          "probe_suite_sha256": "f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15",
+          "mean_fg_attn_mass": 1.0,
+          "unseen_xvid_inv": 1.4195,
+          "unseen_null_drift": 0.6048,
+          "null_max_phys_drift_m": 0.0,
+          "unseen_test_clip_acc": 1.0,
+          "unseen_test_clip_chance": 0.1429,
+          "unseen_agent_xy_r2": -0.9318,
+          "geodesic_spearman": -0.0452
+        },
+        "rollout": {
+          "rollout_rel_mse_k5": 0.5302,
+          "rollout_cos_k5": 0.678,
+          "rollout_k5_agent_xy_r2": -1.1857,
+          "rollout_rel_mse_k10": 0.7686,
+          "rollout_cos_k10": 0.4816,
+          "rollout_k10_agent_xy_r2": -1.3207
+        },
+        "cem": {
+          "planner": "cem",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1517.45,
+          "replan_ms_batch": 16880.08,
+          "plan_ms_per_macro_step": 3376.016,
+          "plan_ms_per_env_step": 675.203,
+          "ever_success_rate": 0.0,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.0,
+          "ever_tol_2_rate": 0.0,
+          "mean_final_err": 13.4747,
+          "mean_obj_progress": -0.289,
+          "mean_wall_stall_rate": 0.0759,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.5241,
+              "final_err": 13.0091,
+              "min_err": 9.4805,
+              "obj_progress": -0.3659,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.0086,
+              "final_err": 12.9167,
+              "min_err": 7.7894,
+              "obj_progress": -0.4338,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6591,
+              "final_err": 8.4677,
+              "min_err": 3.3655,
+              "obj_progress": 0.2737,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 10.7246,
+              "final_err": 17.4761,
+              "min_err": 10.7246,
+              "obj_progress": -0.6295,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 6.6545,
+              "final_err": 15.1364,
+              "min_err": 6.6545,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0818
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.7051,
+              "final_err": 14.4548,
+              "min_err": 9.7051,
+              "obj_progress": -0.4894,
+              "wall_stall_rate": 0.4273
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.3354,
+              "final_err": 19.1437,
+              "min_err": 8.5985,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.603,
+              "final_err": 3.6083,
+              "min_err": 2.5856,
+              "obj_progress": 0.2161,
+              "wall_stall_rate": 0.0909
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 6.3296,
+              "final_err": 11.8706,
+              "min_err": 6.3296,
+              "obj_progress": -0.8754,
+              "wall_stall_rate": 0.2273
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.5814,
+              "final_err": 14.1665,
+              "min_err": 6.6711,
+              "obj_progress": -0.8686,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.4931,
+              "final_err": 10.5825,
+              "min_err": 9.6459,
+              "obj_progress": 0.317,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.4018,
+              "final_err": 12.8511,
+              "min_err": 12.8511,
+              "obj_progress": 0.1077,
+              "wall_stall_rate": 0.0727
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.6839,
+              "final_err": 16.101,
+              "min_err": 12.0614,
+              "obj_progress": -0.0266,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.9467,
+              "final_err": 4.3263,
+              "min_err": 4.3263,
+              "obj_progress": 0.6658,
+              "wall_stall_rate": 0.0545
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1122,
+              "final_err": 16.4705,
+              "min_err": 12.1122,
+              "obj_progress": -0.3598,
+              "wall_stall_rate": 0.1364
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.2878,
+              "final_err": 16.5003,
+              "min_err": 11.5821,
+              "obj_progress": -0.3428,
+              "wall_stall_rate": 0.0636
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.8644,
+              "final_err": 14.391,
+              "min_err": 13.5395,
+              "obj_progress": 0.0318,
+              "wall_stall_rate": 0.0273
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.1114,
+              "final_err": 7.1463,
+              "min_err": 7.0691,
+              "obj_progress": 0.455,
+              "wall_stall_rate": 0.0455
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.113,
+              "final_err": 11.8135,
+              "min_err": 7.0589,
+              "obj_progress": -0.4561,
+              "wall_stall_rate": 0.0364
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.591,
+              "final_err": 29.0611,
+              "min_err": 11.359,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0
+            }
+          ]
+        },
+        "gd": {
+          "planner": "gd",
+          "frameskip": 5,
+          "horizon_macro": 6,
+          "horizon_env": 30,
+          "replan_every_macro": 1,
+          "max_macro_steps": 22,
+          "n_tasks": 20,
+          "eval_sec": 1435.16,
+          "replan_ms_batch": 15969.81,
+          "plan_ms_per_macro_step": 3193.962,
+          "plan_ms_per_env_step": 638.792,
+          "ever_success_rate": 0.0,
+          "final_success_rate": 0.0,
+          "success_tol_2_rate": 0.0,
+          "ever_tol_2_rate": 0.0,
+          "mean_final_err": 11.547,
+          "mean_obj_progress": -0.1131,
+          "mean_wall_stall_rate": 0.0032,
+          "episodes": [
+            {
+              "task_idx": 0,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.5241,
+              "final_err": 15.7404,
+              "min_err": 8.9644,
+              "obj_progress": -0.6527,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 1,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.0086,
+              "final_err": 9.5766,
+              "min_err": 7.5199,
+              "obj_progress": -0.063,
+              "wall_stall_rate": 0.0182
+            },
+            {
+              "task_idx": 2,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.6591,
+              "final_err": 6.7889,
+              "min_err": 6.7889,
+              "obj_progress": 0.4177,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 3,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 10.7246,
+              "final_err": 14.8678,
+              "min_err": 10.7246,
+              "obj_progress": -0.3863,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 4,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 6.6545,
+              "final_err": 15.6653,
+              "min_err": 6.6545,
+              "obj_progress": -1.0,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 5,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.7051,
+              "final_err": 15.7536,
+              "min_err": 9.0638,
+              "obj_progress": -0.6232,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 6,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 9.3354,
+              "final_err": 8.1805,
+              "min_err": 6.8835,
+              "obj_progress": 0.1237,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 7,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 4.603,
+              "final_err": 4.0464,
+              "min_err": 2.9484,
+              "obj_progress": 0.1209,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 8,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 6.3296,
+              "final_err": 8.3162,
+              "min_err": 5.8488,
+              "obj_progress": -0.3139,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 9,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 7.5814,
+              "final_err": 13.3486,
+              "min_err": 7.269,
+              "obj_progress": -0.7607,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 10,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.4931,
+              "final_err": 14.6358,
+              "min_err": 14.2371,
+              "obj_progress": 0.0553,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 11,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.4018,
+              "final_err": 13.9311,
+              "min_err": 13.9311,
+              "obj_progress": 0.0327,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 12,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 15.6839,
+              "final_err": 16.1818,
+              "min_err": 15.172,
+              "obj_progress": -0.0317,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 13,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.9467,
+              "final_err": 9.728,
+              "min_err": 9.6495,
+              "obj_progress": 0.2486,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 14,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.1122,
+              "final_err": 12.5181,
+              "min_err": 11.0878,
+              "obj_progress": -0.0335,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 15,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 12.2878,
+              "final_err": 10.5441,
+              "min_err": 10.3945,
+              "obj_progress": 0.1419,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 16,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 14.8644,
+              "final_err": 14.0111,
+              "min_err": 13.4919,
+              "obj_progress": 0.0574,
+              "wall_stall_rate": 0.0091
+            },
+            {
+              "task_idx": 17,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 13.1114,
+              "final_err": 5.2702,
+              "min_err": 5.2702,
+              "obj_progress": 0.598,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 18,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 8.113,
+              "final_err": 8.3822,
+              "min_err": 7.4513,
+              "obj_progress": -0.0332,
+              "wall_stall_rate": 0.0
+            },
+            {
+              "task_idx": 19,
+              "ever_success": 0.0,
+              "final_success": 0.0,
+              "success_tol_2": 0.0,
+              "ever_tol_2": 0.0,
+              "init_err": 11.591,
+              "final_err": 13.4543,
+              "min_err": 11.591,
+              "obj_progress": -0.1608,
+              "wall_stall_rate": 0.0182
+            }
+          ]
+        }
+      }
+    },
+    "summary": {
+      "n_seeds": 3,
+      "total_trainable_params": 19848774,
+      "total_macro_grids": 384000,
+      "total_env_frames_spanned": 1920000,
+      "frameskip": 5,
+      "cem_ever_success_rate": {
+        "mean": 0.0167,
+        "std": 0.0289,
+        "values": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      "cem_ever_tol_2_rate": {
+        "mean": 0.05,
+        "std": 0.0866,
+        "values": [
+          0.0,
+          0.15,
+          0.0
+        ]
+      },
+      "cem_final_success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cem_mean_final_err": {
+        "mean": 12.4298,
+        "std": 1.3009,
+        "values": [
+          12.8419,
+          10.9727,
+          13.4747
+        ]
+      },
+      "cem_mean_obj_progress": {
+        "mean": -0.2499,
+        "std": 0.0356,
+        "values": [
+          -0.2193,
+          -0.2414,
+          -0.289
+        ]
+      },
+      "cem_mean_wall_stall_rate": {
+        "mean": 0.113,
+        "std": 0.0382,
+        "values": [
+          0.1109,
+          0.1523,
+          0.0759
+        ]
+      },
+      "cem_plan_ms_per_env_step": {
+        "mean": 674.8003,
+        "std": 0.6129,
+        "values": [
+          674.095,
+          675.103,
+          675.203
+        ]
+      },
+      "cem_plan_ms_per_macro_step": {
+        "mean": 3374.002,
+        "std": 3.0631,
+        "values": [
+          3370.477,
+          3375.513,
+          3376.016
+        ]
+      },
+      "cem_success_tol_2_rate": {
+        "mean": 0.0167,
+        "std": 0.0289,
+        "values": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      "final_l_ar": {
+        "mean": 0.3612,
+        "std": 0.0013,
+        "values": [
+          0.3619,
+          0.3596,
+          0.362
+        ]
+      },
+      "final_l_tf": {
+        "mean": 0.3431,
+        "std": 0.0026,
+        "values": [
+          0.3427,
+          0.3407,
+          0.3458
+        ]
+      },
+      "final_loss": {
+        "mean": 0.3548,
+        "std": 0.0017,
+        "values": [
+          0.3552,
+          0.353,
+          0.3563
+        ]
+      },
+      "gd_ever_success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gd_ever_tol_2_rate": {
+        "mean": 0.05,
+        "std": 0.0866,
+        "values": [
+          0.0,
+          0.15,
+          0.0
+        ]
+      },
+      "gd_final_success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gd_mean_final_err": {
+        "mean": 10.2738,
+        "std": 1.3244,
+        "values": [
+          10.3708,
+          8.9036,
+          11.547
+        ]
+      },
+      "gd_mean_obj_progress": {
+        "mean": -0.0675,
+        "std": 0.0408,
+        "values": [
+          -0.0347,
+          -0.0546,
+          -0.1131
+        ]
+      },
+      "gd_mean_wall_stall_rate": {
+        "mean": 0.0052,
+        "std": 0.0059,
+        "values": [
+          0.0005,
+          0.0118,
+          0.0032
+        ]
+      },
+      "gd_plan_ms_per_env_step": {
+        "mean": 638.987,
+        "std": 0.1911,
+        "values": [
+          639.174,
+          638.995,
+          638.792
+        ]
+      },
+      "gd_plan_ms_per_macro_step": {
+        "mean": 3194.9357,
+        "std": 0.9551,
+        "values": [
+          3195.871,
+          3194.974,
+          3193.962
+        ]
+      },
+      "gd_success_tol_2_rate": {
+        "mean": 0.0167,
+        "std": 0.0289,
+        "values": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      "geodesic_spearman": {
+        "mean": -0.0452,
+        "std": 0.0,
+        "values": [
+          -0.0452,
+          -0.0452,
+          -0.0452
+        ]
+      },
+      "mean_fg_attn_mass": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "null_max_phys_drift_m": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rollout_cos_k10": {
+        "mean": 0.4833,
+        "std": 0.0015,
+        "values": [
+          0.4838,
+          0.4845,
+          0.4816
+        ]
+      },
+      "rollout_cos_k5": {
+        "mean": 0.6764,
+        "std": 0.0014,
+        "values": [
+          0.6755,
+          0.6757,
+          0.678
+        ]
+      },
+      "rollout_k10_agent_xy_r2": {
+        "mean": -1.3777,
+        "std": 0.086,
+        "values": [
+          -1.3359,
+          -1.4766,
+          -1.3207
+        ]
+      },
+      "rollout_k5_agent_xy_r2": {
+        "mean": -1.1547,
+        "std": 0.0603,
+        "values": [
+          -1.0852,
+          -1.1931,
+          -1.1857
+        ]
+      },
+      "rollout_rel_mse_k10": {
+        "mean": 0.7665,
+        "std": 0.0018,
+        "values": [
+          0.7654,
+          0.7654,
+          0.7686
+        ]
+      },
+      "rollout_rel_mse_k5": {
+        "mean": 0.532,
+        "std": 0.0015,
+        "values": [
+          0.5329,
+          0.5328,
+          0.5302
+        ]
+      },
+      "train_time_sec": {
+        "mean": 390.288,
+        "std": 0.677,
+        "values": [
+          389.507,
+          390.65,
+          390.707
+        ]
+      },
+      "unseen_agent_xy_r2": {
+        "mean": -0.9318,
+        "std": 0.0,
+        "values": [
+          -0.9318,
+          -0.9318,
+          -0.9318
+        ]
+      },
+      "unseen_null_drift": {
+        "mean": 0.6048,
+        "std": 0.0,
+        "values": [
+          0.6048,
+          0.6048,
+          0.6048
+        ]
+      },
+      "unseen_test_clip_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unseen_test_clip_chance": {
+        "mean": 0.1429,
+        "std": 0.0,
+        "values": [
+          0.1429,
+          0.1429,
+          0.1429
+        ]
+      },
+      "unseen_xvid_inv": {
+        "mean": 1.4195,
+        "std": 0.0,
+        "values": [
+          1.4195,
+          1.4195,
+          1.4195
+        ]
+      }
+    },
+    "probe_suite_sha256": "f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15",
+    "parity_verified": {
+      "probe_suite_sha256": "f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15",
+      "matches_phase5_sha256": true,
+      "unseen_test_clip_chance": 0.1429,
+      "null_max_phys_drift_m": 0.0,
+      "init_err_matches_phase5": true,
+      "auxiliaries_deleted": true,
+      "n_seeds": 3
+    },
+    "pvalues_v31_vs_t1_fs5": {
+      "cem_ever_success_rate": {
+        "diff_mean": 0.6833,
+        "paired_p": 0.004138,
+        "welch_p": 0.000167
+      },
+      "cem_final_success_rate": {
+        "diff_mean": 0.3667,
+        "paired_p": 0.014156,
+        "welch_p": 0.014156
+      },
+      "cem_mean_obj_progress": {
+        "diff_mean": 1.0202,
+        "paired_p": 0.001948,
+        "welch_p": 9e-06
+      },
+      "gd_ever_success_rate": {
+        "diff_mean": 0.7,
+        "paired_p": 0.011696,
+        "welch_p": 0.011696
+      },
+      "unseen_agent_xy_r2": {
+        "diff_mean": 1.9305,
+        "paired_p": 0.0,
+        "welch_p": 0.0
+      },
+      "unseen_xvid_inv": {
+        "diff_mean": -1.2454,
+        "paired_p": 0.000488,
+        "welch_p": 0.000488
+      },
+      "unseen_null_drift": {
+        "diff_mean": -0.5534,
+        "paired_p": 0.000253,
+        "welch_p": 0.000253
+      },
+      "rollout_k5_agent_xy_r2": {
+        "diff_mean": 2.1516,
+        "paired_p": 0.000262,
+        "welch_p": 0.000261
+      },
+      "rollout_k10_agent_xy_r2": {
+        "diff_mean": 2.3696,
+        "paired_p": 0.000453,
+        "welch_p": 0.000437
+      }
+    },
+    "v31_reference_json": "/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase6_vit_fcg_v31_5seed.json"
+  }
+}

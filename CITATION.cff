@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use ViT-FCG-JEPA, the Null-Sink Patch Adapter, or the Distracting OGBench-3D benchmark suite in your research, please cite this work."
+title: "ViT-FCG-JEPA: Unsupervised Causal-Geometric Amortization and Null-Sink Attention for Distractor-Invariant 3D ViT World Models"
+authors:
+  - family-names: "Rose-Innes"
+    given-names: "Stewart"
+    alias: "AgenticStew"
+    email: "stewroseinnes@gmail.com"
+date-released: "2026-12-18"
+version: "3.1.0"
+license: MIT
+repository-code: "https://github.com/AgenticStew/vit-fcg-jepa"
+keywords:
+  - JEPA
+  - world models
+  - Vision Transformer
+  - DINOv2
+  - V-JEPA 2
+  - causal subspace identification
+  - attention sinks
+  - model predictive control
+  - distractor invariance
+  - 3D manipulation
+references:
+  - type: software
+    title: "Factorized Causal-Geometric JEPA: Solving Distractor Capture, Rare-Contact Erasure, and Geodesic Planning Stalls in Latent World Models"
+    authors:
+      - family-names: "Rose-Innes"
+        given-names: "Stewart"
+    year: 2026
+    doi: "10.5281/zenodo.25182498"
+    url: "https://github.com/AgenticStew/fcg-jepa"

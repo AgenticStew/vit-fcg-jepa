@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Download Stage B (V-JEPA 2 ViT-L/16) and Stage C (lerobot/droid_100) assets cleanly."""
+
+import os
+import shutil
+import sys
+from pathlib import Path
+
+from huggingface_hub import snapshot_download
+
+
+def check_free_gb(path: str = "/tmp") -> float:
+    usage = shutil.disk_usage(path)
+    return usage.free / (1024 ** 3)
+
+
+def dir_size_mb(path: Path) -> float:
+    if not path.exists():
+        return 0.0
+    total = sum(p.stat().st_size for p in path.rglob("*") if p.is_file())
+    return total / (1024 ** 2)
+
+
+def main() -> None:
+    target = sys.argv[1] if len(sys.argv) > 1 else "all"
+    print(f"Initial free disk on /tmp: {check_free_gb():.2f} GB", flush=True)
+
+    if target in ("all", "vjepa2"):
+        if check_free_gb() < 2.2:
+            raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for V-JEPA 2")
+        vjepa_dir = Path("/tmp/vit_fcg_cache/vjepa2_vitl")
+        vjepa_dir.mkdir(parents=True, exist_ok=True)
+        print("Downloading facebook/vjepa2-vitl-fpc64-256...", flush=True)
+        snapshot_download(
+            repo_id="facebook/vjepa2-vitl-fpc64-256",
+            repo_type="model",
+            local_dir=str(vjepa_dir),
+            allow_patterns=["*.json", "model.safetensors"],
+        )
+        print(
+            f"V-JEPA 2 ready at {vjepa_dir} ({dir_size_mb(vjepa_dir):.1f} MB). "
+            f"Free: {check_free_gb():.2f} GB",
+            flush=True,
+        )
+
+    if target in ("all", "droid"):
+        if check_free_gb() < 1.5:
+            raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for droid_100")
+        droid_dir = Path("/tmp/vit_fcg_cache/droid_100")
+        droid_dir.mkdir(parents=True, exist_ok=True)
+        print("Downloading lerobot/droid_100 (meta + parquet + exterior_image_1_left)...", flush=True)
+        snapshot_download(
+            repo_id="lerobot/droid_100",
+            repo_type="dataset",
+            local_dir=str(droid_dir),
+            allow_patterns=[
+                "meta/**",
+                "data/chunk-000/*.parquet",
+                "videos/observation.images.exterior_image_1_left/chunk-000/*.mp4",
+            ],
+        )
+        mp4s = list((droid_dir / "videos").rglob("*.mp4"))
+        parqs = list((droid_dir / "data").rglob("*.parquet"))
+        print(
+            f"DROID-100 ready at {droid_dir} ({dir_size_mb(droid_dir):.1f} MB, "
+            f"{len(parqs)} parquets, {len(mp4s)} mp4s). Free: {check_free_gb():.2f} GB",
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    main()

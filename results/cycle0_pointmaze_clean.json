@@ -1,0 +1,5095 @@
+{
+  "stage": "cycle0_pointmaze_clean",
+  "created_utc": "2026-12-16T09:40:37Z",
+  "seeds": [
+    0
+  ],
+  "n_tasks_per_seed": 20,
+  "methods_order": [
+    "dino_wm",
+    "sigreg",
+    "ac_mtm",
+    "slow_svreg",
+    "jepa_bisim",
+    "cf_jepa",
+    "vit_fcg_jepa"
+  ],
+  "frozen_mpc_configs": {
+    "pointmaze_medium_clean": {
+      "action_repeat": 2,
+      "horizon": 15,
+      "replan_every": 3,
+      "max_macro_steps": 54,
+      "cem_samples": 96,
+      "cem_elites": 12,
+      "cem_iters": 4,
+      "cem_init_std": 0.85,
+      "cem_momentum": 0.25,
+      "ar_smooth": 0.5,
+      "gd_restarts": 6,
+      "gd_steps": 20,
+      "gd_lr": 0.14
+    }
+  },
+  "runs": {
+    "pointmaze_medium_clean": {
+      "dino_wm": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "dino_wm",
+          "seed": 0,
+          "wall_sec": 328.07,
+          "train_stats": {
+            "method": "dino_wm",
+            "train_sec": 13.621,
+            "final_loss": 0.02765,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 0,
+            "predictor_trainable_params": 1157553,
+            "total_trainable_params": 1157553
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 1.0,
+            "unseen_agent_xy_r2": 0.9906,
+            "geodesic_spearman": 0.3148
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 90.56,
+            "replan_ms": 174.21,
+            "plan_ms_per_env_step": 29.035,
+            "final_success_rate": 0.25,
+            "ever_success_rate": 0.3,
+            "mean_final_err": 5.6478,
+            "mean_obj_progress": 0.5331,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 1.6087,
+                "obj_progress": 0.8149,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.1352,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.3122,
+                "obj_progress": 0.964,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3122,
+                "wall_stall_rate": 0.0833
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 5.6708,
+                "obj_progress": 0.2748,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 5.1425,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 0.4842,
+                "obj_progress": 0.91,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0854,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 1.3974,
+                "obj_progress": 0.8474,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.3974,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 0.7079,
+                "obj_progress": 0.9146,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0221,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 0.3363,
+                "obj_progress": 0.963,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3363,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.6669,
+                "final_err": 0.4181,
+                "obj_progress": 0.9262,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3333,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 1.0719,
+                "obj_progress": 0.8511,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1326,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 3.0403,
+                "obj_progress": 0.6864,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.0259,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 6.0526,
+                "obj_progress": 0.3213,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.8487,
+                "wall_stall_rate": 0.1481
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 11.6783,
+                "final_err": 2.3869,
+                "obj_progress": 0.7956,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 2.0803,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 9.9795,
+                "obj_progress": 0.176,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.9344,
+                "wall_stall_rate": 0.0926
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 10.0592,
+                "final_err": 2.3892,
+                "obj_progress": 0.7625,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 2.3892,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 11.1314,
+                "obj_progress": -0.336,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 8.5051,
+                "wall_stall_rate": 0.2407
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 15.8152,
+                "obj_progress": -0.0528,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.8191,
+                "wall_stall_rate": 0.0463
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 19.8289,
+                "obj_progress": -0.242,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 16.0303,
+                "wall_stall_rate": 0.0463
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 18.7951,
+                "obj_progress": -0.0722,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 17.5965,
+                "wall_stall_rate": 0.1481
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.1866,
+                "final_err": 5.0304,
+                "obj_progress": 0.6688,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.0304,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.6799,
+                "final_err": 6.4983,
+                "obj_progress": 0.4875,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 6.3672,
+                "wall_stall_rate": 0.1019
+              }
+            ],
+            "success_tol_2_rate": 0.4,
+            "mean_wall_stall_rate": 0.062
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 150.96,
+            "replan_ms": 1680.24,
+            "plan_ms_per_env_step": 280.04,
+            "final_success_rate": 0.2,
+            "ever_success_rate": 0.3,
+            "mean_final_err": 5.8899,
+            "mean_obj_progress": 0.5038,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 0.4732,
+                "obj_progress": 0.9455,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3306,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6738,
+                "final_err": 3.1191,
+                "obj_progress": 0.6404,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.7595,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 4.6963,
+                "obj_progress": 0.3994,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.6963,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 2.0918,
+                "obj_progress": 0.6112,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 0.6249,
+                "wall_stall_rate": 0.0648
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.1543,
+                "final_err": 0.406,
+                "obj_progress": 0.9557,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.281,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 2.1916,
+                "obj_progress": 0.7355,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 0.0797,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 1.0147,
+                "obj_progress": 0.8882,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.0147,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.6669,
+                "final_err": 0.9191,
+                "obj_progress": 0.8378,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4434,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.6462,
+                "obj_progress": 0.9102,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0817,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 9.1736,
+                "obj_progress": 0.0539,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 8.021,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 6.2257,
+                "obj_progress": 0.3019,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.8408,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 11.6783,
+                "final_err": 8.3538,
+                "obj_progress": 0.2847,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 7.4876,
+                "wall_stall_rate": 0.0278
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 2.3555,
+                "obj_progress": 0.8055,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 2.3555,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 10.0592,
+                "final_err": 1.7948,
+                "obj_progress": 0.8216,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 1.4679,
+                "wall_stall_rate": 0.0093
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4305,
+                "obj_progress": 0.4683,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4231,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 17.7853,
+                "obj_progress": -0.184,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.2492,
+                "wall_stall_rate": 0.0463
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 18.9345,
+                "obj_progress": -0.186,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 15.7069,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 14.107,
+                "obj_progress": 0.1952,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.775,
+                "wall_stall_rate": 0.0093
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.1866,
+                "final_err": 7.3983,
+                "obj_progress": 0.5128,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 7.3983,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.6799,
+                "final_err": 11.6811,
+                "obj_progress": 0.0788,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 11.5562,
+                "wall_stall_rate": 0.0556
+              }
+            ],
+            "success_tol_2_rate": 0.3,
+            "mean_wall_stall_rate": 0.0273
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "sigreg": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "sigreg",
+          "seed": 0,
+          "wall_sec": 127.34,
+          "train_stats": {
+            "method": "sigreg",
+            "train_sec": 25.522,
+            "final_loss": 0.02886,
+            "final_pred_mse": 0.00347,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224000,
+            "total_trainable_params": 1154560
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.9972,
+            "unseen_agent_xy_r2": 0.9944,
+            "geodesic_spearman": 0.5773
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.31,
+            "replan_ms": 58.22,
+            "plan_ms_per_env_step": 9.703,
+            "final_success_rate": 0.3,
+            "ever_success_rate": 0.45,
+            "mean_final_err": 4.9439,
+            "mean_obj_progress": 0.5451,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 4.8743,
+                "obj_progress": 0.4391,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.6525,
+                "wall_stall_rate": 0.0648
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6738,
+                "final_err": 8.7494,
+                "obj_progress": -0.0087,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 8.0464,
+                "wall_stall_rate": 0.4444
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 3.4646,
+                "obj_progress": 0.5569,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.2668,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 0.6834,
+                "obj_progress": 0.873,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1958,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.1543,
+                "final_err": 0.7987,
+                "obj_progress": 0.9128,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.076,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.287,
+                "final_err": 1.8993,
+                "obj_progress": 0.7708,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.3977,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 0.3982,
+                "obj_progress": 0.9561,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0741,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 4.8086,
+                "obj_progress": 0.1515,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 3.2536,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 1.0017,
+                "obj_progress": 0.8608,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2437,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.4787,
+                "obj_progress": 0.3318,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.4444,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.9178,
+                "final_err": 0.7237,
+                "obj_progress": 0.9188,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7086,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.8642,
+                "obj_progress": 0.926,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1473,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 10.0191,
+                "obj_progress": 0.1727,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.3523,
+                "wall_stall_rate": 0.1481
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.1329,
+                "obj_progress": 0.8874,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.5331,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 9.2146,
+                "obj_progress": -0.1059,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 6.9252,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 13.1021,
+                "obj_progress": 0.1278,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.7061,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.9003,
+                "obj_progress": 0.0667,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 13.4252,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 13.4978,
+                "obj_progress": 0.23,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.1157,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.9354,
+                "obj_progress": 0.9384,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9354,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 1.3301,
+                "obj_progress": 0.8951,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7082,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.5,
+            "mean_wall_stall_rate": 0.0449
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 66.7,
+            "replan_ms": 419.63,
+            "plan_ms_per_env_step": 69.938,
+            "final_success_rate": 0.15,
+            "ever_success_rate": 0.45,
+            "mean_final_err": 4.4227,
+            "mean_obj_progress": 0.5941,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 4.5668,
+                "obj_progress": 0.4745,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.2421,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6738,
+                "final_err": 1.3056,
+                "obj_progress": 0.8495,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.2551,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 4.8602,
+                "obj_progress": 0.3785,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.8602,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 2.7824,
+                "obj_progress": 0.4828,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 0.3324,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.1543,
+                "final_err": 0.9843,
+                "obj_progress": 0.8925,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2335,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.5748,
+                "obj_progress": 0.81,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1258,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 0.371,
+                "obj_progress": 0.9591,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0173,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 6.1244,
+                "obj_progress": -0.0807,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 4.1081,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 1.801,
+                "obj_progress": 0.7498,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4603,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 2.9769,
+                "obj_progress": 0.693,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.9718,
+                "wall_stall_rate": 0.4537
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 2.4653,
+                "obj_progress": 0.7236,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 1.6161,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.7074,
+                "obj_progress": 0.9394,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3638,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 9.6896,
+                "obj_progress": 0.1999,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.4664,
+                "wall_stall_rate": 0.3241
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 10.0592,
+                "final_err": 1.6399,
+                "obj_progress": 0.837,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 1.5305,
+                "wall_stall_rate": 0.2037
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.3319,
+                "final_err": 1.7831,
+                "obj_progress": 0.786,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.5403,
+                "wall_stall_rate": 0.0093
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 14.9612,
+                "obj_progress": 0.004,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 13.4758,
+                "wall_stall_rate": 0.5556
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 13.6794,
+                "obj_progress": 0.1432,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.8879,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 13.8344,
+                "obj_progress": 0.2108,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.5302,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 1.0784,
+                "obj_progress": 0.929,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9144,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 1.2671,
+                "obj_progress": 0.9001,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7426,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.5,
+            "mean_wall_stall_rate": 0.0829
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "ac_mtm": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "ac_mtm",
+          "seed": 0,
+          "wall_sec": 130.64,
+          "train_stats": {
+            "method": "ac_mtm",
+            "train_sec": 27.986,
+            "final_loss": 0.91974,
+            "final_pred_mse": 0.0003,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224000,
+            "total_trainable_params": 1154560
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.9899,
+            "unseen_agent_xy_r2": 0.9997,
+            "geodesic_spearman": 0.8427
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.55,
+            "replan_ms": 56.16,
+            "plan_ms_per_env_step": 9.36,
+            "final_success_rate": 0.25,
+            "ever_success_rate": 0.55,
+            "mean_final_err": 2.6264,
+            "mean_obj_progress": 0.7317,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 1.0724,
+                "obj_progress": 0.8766,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.228,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 1.1115,
+                "obj_progress": 0.8719,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4612,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 3.6041,
+                "obj_progress": 0.5391,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.6041,
+                "wall_stall_rate": 0.1944
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.1872,
+                "obj_progress": 0.7793,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1133,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 9.1543,
+                "final_err": 2.0286,
+                "obj_progress": 0.7784,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 0.0203,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.5684,
+                "obj_progress": 0.8107,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.6925,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 1.3042,
+                "obj_progress": 0.8563,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3082,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 2.8491,
+                "obj_progress": 0.4972,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 2.8491,
+                "wall_stall_rate": 0.1204
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.7797,
+                "obj_progress": 0.8917,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.6566,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.4443,
+                "obj_progress": 0.3354,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.4442,
+                "wall_stall_rate": 0.2778
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 5.874,
+                "obj_progress": 0.3413,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.8306,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 11.6783,
+                "final_err": 2.3065,
+                "obj_progress": 0.8025,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 1.1608,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.1108,
+                "final_err": 0.962,
+                "obj_progress": 0.9206,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3321,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 0.4069,
+                "obj_progress": 0.9596,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1766,
+                "wall_stall_rate": 0.0278
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4545,
+                "obj_progress": 0.4654,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.439,
+                "wall_stall_rate": 0.4537
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 11.3457,
+                "obj_progress": 0.2447,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.3217,
+                "wall_stall_rate": 0.5
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 1.9375,
+                "obj_progress": 0.8786,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.6826,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 1.6563,
+                "obj_progress": 0.9055,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.6563,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.669,
+                "obj_progress": 0.9559,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.669,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 0.9669,
+                "obj_progress": 0.9237,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7433,
+                "wall_stall_rate": 0.0185
+              }
+            ],
+            "success_tol_2_rate": 0.6,
+            "mean_wall_stall_rate": 0.088
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 68.72,
+            "replan_ms": 441.12,
+            "plan_ms_per_env_step": 73.52,
+            "final_success_rate": 0.2,
+            "ever_success_rate": 0.55,
+            "mean_final_err": 3.6736,
+            "mean_obj_progress": 0.6309,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 0.1315,
+                "obj_progress": 0.9849,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1315,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 1.1909,
+                "obj_progress": 0.8627,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8029,
+                "wall_stall_rate": 0.0278
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 5.111,
+                "obj_progress": 0.3464,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.7276,
+                "wall_stall_rate": 0.2778
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.7034,
+                "obj_progress": 0.6834,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8311,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 9.1543,
+                "final_err": 1.9292,
+                "obj_progress": 0.7893,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7981,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.287,
+                "final_err": 2.3311,
+                "obj_progress": 0.7187,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.4177,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 2.9724,
+                "obj_progress": 0.6726,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 0.8176,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 5.2772,
+                "obj_progress": 0.0688,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 4.8029,
+                "wall_stall_rate": 0.3889
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 2.3272,
+                "obj_progress": 0.6767,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 0.2778,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.6976,
+                "obj_progress": 0.3093,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.6572,
+                "wall_stall_rate": 0.8333
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 6.0259,
+                "obj_progress": 0.3243,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.8301,
+                "wall_stall_rate": 0.537
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 1.8503,
+                "obj_progress": 0.8416,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9797,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.1108,
+                "final_err": 0.6438,
+                "obj_progress": 0.9468,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.5554,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.0668,
+                "obj_progress": 0.8939,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9874,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 5.2537,
+                "obj_progress": 0.3695,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.2408,
+                "wall_stall_rate": 0.4444
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 11.3354,
+                "obj_progress": 0.2454,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.3351,
+                "wall_stall_rate": 0.4074
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.544,
+                "obj_progress": 0.089,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.5437,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 17.5288,
+                "final_err": 0.9194,
+                "obj_progress": 0.9475,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9194,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.1866,
+                "final_err": 1.3629,
+                "obj_progress": 0.9103,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.1866,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 0.7979,
+                "obj_progress": 0.9371,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4165,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.5,
+            "mean_wall_stall_rate": 0.1477
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "slow_svreg": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "slow_svreg",
+          "seed": 0,
+          "wall_sec": 126.7,
+          "train_stats": {
+            "method": "slow_svreg",
+            "train_sec": 24.712,
+            "final_loss": 0.04093,
+            "final_pred_mse": 0.00539,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224000,
+            "total_trainable_params": 1154560
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.9912,
+            "unseen_agent_xy_r2": 0.997,
+            "geodesic_spearman": 0.5477
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.35,
+            "replan_ms": 57.35,
+            "plan_ms_per_env_step": 9.558,
+            "final_success_rate": 0.25,
+            "ever_success_rate": 0.25,
+            "mean_final_err": 5.7074,
+            "mean_obj_progress": 0.4939,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 2.9344,
+                "obj_progress": 0.6623,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.052,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.655,
+                "obj_progress": 0.9245,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4357,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 5.6474,
+                "obj_progress": 0.2778,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.7328,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 0.8037,
+                "obj_progress": 0.8506,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0503,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 5.4,
+                "obj_progress": 0.4101,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.7594,
+                "wall_stall_rate": 0.0278
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 0.6178,
+                "obj_progress": 0.9255,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3395,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 2.612,
+                "obj_progress": 0.7123,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.174,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 6.1808,
+                "obj_progress": -0.0907,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 5.1726,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.1986,
+                "final_err": 1.9881,
+                "obj_progress": 0.7238,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 1.641,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.9249,
+                "obj_progress": 0.2858,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.6888,
+                "wall_stall_rate": 0.1667
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.9178,
+                "final_err": 0.805,
+                "obj_progress": 0.9097,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.805,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.4445,
+                "obj_progress": 0.9619,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2021,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 13.0561,
+                "obj_progress": -0.0781,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.8933,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 10.0592,
+                "final_err": 1.7609,
+                "obj_progress": 0.8249,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 1.7066,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4272,
+                "obj_progress": 0.4686,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.414,
+                "wall_stall_rate": 0.3796
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 13.7608,
+                "obj_progress": 0.0839,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.2743,
+                "wall_stall_rate": 0.0278
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 12.1036,
+                "obj_progress": 0.2419,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.0208,
+                "wall_stall_rate": 0.3148
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 17.4089,
+                "obj_progress": 0.0068,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 16.8522,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.1866,
+                "final_err": 6.7125,
+                "obj_progress": 0.558,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 6.2484,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.6799,
+                "final_err": 9.9052,
+                "obj_progress": 0.2188,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 7.7603,
+                "wall_stall_rate": 0.0278
+              }
+            ],
+            "success_tol_2_rate": 0.35,
+            "mean_wall_stall_rate": 0.0593
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 68.42,
+            "replan_ms": 418.51,
+            "plan_ms_per_env_step": 69.752,
+            "final_success_rate": 0.15,
+            "ever_success_rate": 0.35,
+            "mean_final_err": 5.6936,
+            "mean_obj_progress": 0.4848,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 4.5286,
+                "obj_progress": 0.4789,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.5069,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.9454,
+                "obj_progress": 0.891,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0268,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 5.911,
+                "obj_progress": 0.2441,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.6302,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.1356,
+                "obj_progress": 0.7889,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2824,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 3.9797,
+                "obj_progress": 0.5653,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.148,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.2531,
+                "obj_progress": 0.8488,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7637,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 3.3096,
+                "obj_progress": 0.6354,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.9448,
+                "wall_stall_rate": 0.0093
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 6.0929,
+                "obj_progress": -0.0752,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 5.5957,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 1.7298,
+                "obj_progress": 0.7597,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7487,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.9753,
+                "obj_progress": 0.2806,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.7754,
+                "wall_stall_rate": 0.7593
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 2.8913,
+                "obj_progress": 0.6758,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 1.7643,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 1.6274,
+                "obj_progress": 0.8606,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8752,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 12.3992,
+                "obj_progress": -0.0238,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.8444,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 0.6592,
+                "obj_progress": 0.9345,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1404,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4158,
+                "obj_progress": 0.47,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4139,
+                "wall_stall_rate": 0.6759
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 15.4221,
+                "obj_progress": -0.0267,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 15.0958,
+                "wall_stall_rate": 0.3148
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 11.9404,
+                "obj_progress": 0.2521,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.7795,
+                "wall_stall_rate": 0.4167
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 17.5785,
+                "obj_progress": -0.0028,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 17.0009,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.9286,
+                "obj_progress": 0.9389,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.809,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.6799,
+                "final_err": 10.1488,
+                "obj_progress": 0.1996,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 7.1911,
+                "wall_stall_rate": 0.1019
+              }
+            ],
+            "success_tol_2_rate": 0.35,
+            "mean_wall_stall_rate": 0.1194
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "jepa_bisim": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "jepa_bisim",
+          "seed": 0,
+          "wall_sec": 130.74,
+          "train_stats": {
+            "method": "jepa_bisim",
+            "train_sec": 30.728,
+            "final_loss": 0.0604,
+            "final_pred_mse": 0.00049,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224000,
+            "total_trainable_params": 1154560
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.9903,
+            "unseen_agent_xy_r2": 0.9998,
+            "geodesic_spearman": 0.8026
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.25,
+            "replan_ms": 58.58,
+            "plan_ms_per_env_step": 9.763,
+            "final_success_rate": 0.25,
+            "ever_success_rate": 0.4,
+            "mean_final_err": 3.7964,
+            "mean_obj_progress": 0.6611,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 2.1389,
+                "obj_progress": 0.7539,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.1389,
+                "wall_stall_rate": 0.1296
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.7774,
+                "obj_progress": 0.9104,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.7774,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 6.014,
+                "obj_progress": 0.2309,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.0014,
+                "wall_stall_rate": 0.3981
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 0.7341,
+                "obj_progress": 0.8635,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2585,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 3.133,
+                "obj_progress": 0.6578,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.1635,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.1337,
+                "obj_progress": 0.8632,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9154,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 2.3783,
+                "obj_progress": 0.738,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 2.0754,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.6669,
+                "final_err": 0.682,
+                "obj_progress": 0.8796,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.6545,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.9297,
+                "obj_progress": 0.8708,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2656,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.5606,
+                "obj_progress": 0.3234,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.4926,
+                "wall_stall_rate": 0.2963
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 2.7431,
+                "obj_progress": 0.6924,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 1.9485,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 11.6783,
+                "final_err": 1.2833,
+                "obj_progress": 0.8901,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 1.2833,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 10.2022,
+                "obj_progress": 0.1576,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.674,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.5489,
+                "obj_progress": 0.846,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.95,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4664,
+                "obj_progress": 0.4639,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4509,
+                "wall_stall_rate": 0.5
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 2.8625,
+                "obj_progress": 0.8094,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 2.6002,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 13.5046,
+                "obj_progress": 0.1541,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 13.0517,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 12.6814,
+                "obj_progress": 0.2765,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.3858,
+                "wall_stall_rate": 0.3333
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.8233,
+                "obj_progress": 0.9458,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8233,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 1.3314,
+                "obj_progress": 0.895,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3688,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.45,
+            "mean_wall_stall_rate": 0.1079
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 66.53,
+            "replan_ms": 422.17,
+            "plan_ms_per_env_step": 70.362,
+            "final_success_rate": 0.15,
+            "ever_success_rate": 0.3,
+            "mean_final_err": 3.7979,
+            "mean_obj_progress": 0.5893,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6898,
+                "final_err": 6.8203,
+                "obj_progress": 0.2151,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.4071,
+                "wall_stall_rate": 0.2037
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.6738,
+                "final_err": 1.781,
+                "obj_progress": 0.7947,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.1648,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 6.0319,
+                "obj_progress": 0.2286,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.0008,
+                "wall_stall_rate": 0.6481
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.9952,
+                "obj_progress": 0.6292,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.826,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 3.9135,
+                "obj_progress": 0.5725,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.8711,
+                "wall_stall_rate": 0.1111
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.7563,
+                "obj_progress": 0.7881,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3517,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 4.0452,
+                "obj_progress": 0.5544,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.6766,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 5.0038,
+                "obj_progress": 0.117,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 4.8999,
+                "wall_stall_rate": 0.9259
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 2.9671,
+                "obj_progress": 0.5878,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 0.12,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.6556,
+                "obj_progress": 0.3136,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.6487,
+                "wall_stall_rate": 0.6852
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 2.6345,
+                "obj_progress": 0.7046,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 1.6866,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 11.6783,
+                "final_err": 2.2027,
+                "obj_progress": 0.8114,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 1.537,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 14.9448,
+                "obj_progress": -0.234,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 12.1884,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 10.0592,
+                "final_err": 1.7613,
+                "obj_progress": 0.8249,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 1.601,
+                "wall_stall_rate": 0.1389
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.5549,
+                "obj_progress": 0.4533,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4547,
+                "wall_stall_rate": 0.6759
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 4.1611,
+                "obj_progress": 0.723,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.1014,
+                "wall_stall_rate": 0.0556
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.9656,
+                "final_err": 0.6451,
+                "obj_progress": 0.9596,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.6451,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 2.4295,
+                "obj_progress": 0.8614,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 1.9805,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.9257,
+                "obj_progress": 0.939,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9257,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 0.7291,
+                "obj_progress": 0.9425,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3606,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.35,
+            "mean_wall_stall_rate": 0.1787
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "cf_jepa": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "cf_jepa",
+          "seed": 0,
+          "wall_sec": 130.71,
+          "train_stats": {
+            "method": "cf_jepa",
+            "train_sec": 30.185,
+            "final_loss": 0.13085,
+            "final_pred_mse": 0.00066,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 222560,
+            "total_trainable_params": 1153120
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.9954,
+            "unseen_agent_xy_r2": 0.9989,
+            "geodesic_spearman": 0.8363
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.41,
+            "replan_ms": 58.13,
+            "plan_ms_per_env_step": 9.688,
+            "final_success_rate": 0.35,
+            "ever_success_rate": 0.45,
+            "mean_final_err": 3.7138,
+            "mean_obj_progress": 0.6493,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 0.5023,
+                "obj_progress": 0.9422,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.074,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 1.1292,
+                "obj_progress": 0.8698,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1942,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 3.6005,
+                "obj_progress": 0.5396,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.5684,
+                "wall_stall_rate": 0.3889
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.5359,
+                "obj_progress": 0.7145,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2257,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 2.1181,
+                "obj_progress": 0.7686,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.7689,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 0.7602,
+                "obj_progress": 0.9083,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4841,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 1.6629,
+                "obj_progress": 0.8168,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.5315,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 4.2606,
+                "obj_progress": 0.2482,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 4.1649,
+                "wall_stall_rate": 0.4722
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.4461,
+                "obj_progress": 0.938,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2276,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.4963,
+                "obj_progress": 0.33,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.4472,
+                "wall_stall_rate": 0.2778
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 5.8664,
+                "obj_progress": 0.3422,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.8302,
+                "wall_stall_rate": 0.1667
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.9705,
+                "obj_progress": 0.9169,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4386,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 10.0747,
+                "obj_progress": 0.1681,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.9506,
+                "wall_stall_rate": 0.3889
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 0.6733,
+                "obj_progress": 0.9331,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0824,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4774,
+                "obj_progress": 0.4626,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4207,
+                "wall_stall_rate": 0.3611
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 11.3288,
+                "obj_progress": 0.2458,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.3208,
+                "wall_stall_rate": 0.5278
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.5965,
+                "obj_progress": 0.0858,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.5472,
+                "wall_stall_rate": 0.3981
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 1.8656,
+                "obj_progress": 0.8936,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.816,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.9451,
+                "obj_progress": 0.9378,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9451,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 0.9662,
+                "obj_progress": 0.9238,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.338,
+                "wall_stall_rate": 0.037
+              }
+            ],
+            "success_tol_2_rate": 0.55,
+            "mean_wall_stall_rate": 0.1583
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 66.9,
+            "replan_ms": 420.01,
+            "plan_ms_per_env_step": 70.002,
+            "final_success_rate": 0.3,
+            "ever_success_rate": 0.5,
+            "mean_final_err": 3.8213,
+            "mean_obj_progress": 0.6323,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 1.6681,
+                "obj_progress": 0.808,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1273,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.6765,
+                "obj_progress": 0.922,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4809,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 7.8195,
+                "final_err": 3.335,
+                "obj_progress": 0.5735,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.1635,
+                "wall_stall_rate": 0.2037
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.8867,
+                "obj_progress": 0.6493,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0835,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 1.99,
+                "obj_progress": 0.7826,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 1.6533,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 0.9839,
+                "obj_progress": 0.8813,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8296,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 9.0778,
+                "final_err": 0.975,
+                "obj_progress": 0.8926,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.8618,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 5.6669,
+                "final_err": 5.1177,
+                "obj_progress": 0.0969,
+                "bfs_dist": 2,
+                "success_tol_2": 0.0,
+                "min_dist": 5.1158,
+                "wall_stall_rate": 0.9444
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.8174,
+                "obj_progress": 0.8865,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4358,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 6.8728,
+                "obj_progress": 0.2912,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 6.8631,
+                "wall_stall_rate": 0.0741
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.9178,
+                "final_err": 5.9605,
+                "obj_progress": 0.3316,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 5.83,
+                "wall_stall_rate": 0.5
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.9171,
+                "obj_progress": 0.9215,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.6194,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 10.098,
+                "obj_progress": 0.1662,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.9421,
+                "wall_stall_rate": 0.6667
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.1429,
+                "obj_progress": 0.8864,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2639,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4758,
+                "obj_progress": 0.4628,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4147,
+                "wall_stall_rate": 0.3426
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 11.3578,
+                "obj_progress": 0.2439,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 11.3385,
+                "wall_stall_rate": 0.6667
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.6163,
+                "obj_progress": 0.0845,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.5437,
+                "wall_stall_rate": 0.6574
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 1.4301,
+                "obj_progress": 0.9184,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.1879,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.9953,
+                "obj_progress": 0.9345,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.9953,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 1.1094,
+                "obj_progress": 0.9125,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4765,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.6,
+            "mean_wall_stall_rate": 0.2037
+          },
+          "gc_iql_policy": null
+        }
+      },
+      "vit_fcg_jepa": {
+        "0": {
+          "env_dataset": "pointmaze_medium_clean",
+          "env_name": "pointmaze_medium",
+          "eval_distractor": "none",
+          "method": "vit_fcg_jepa",
+          "seed": 0,
+          "wall_sec": 197.75,
+          "train_stats": {
+            "stage1_sec": 20.121,
+            "s10_sec": 2.294,
+            "s11_sec": 6.484,
+            "s12_sec": 10.315,
+            "s13_sec": 1.028,
+            "d_c_eff": 360,
+            "r_sem": 112,
+            "s12_global_max_snr": 15.865,
+            "s12_local_max_snr": 10.151,
+            "s12_protos": {
+              "k_protos": 0,
+              "k_sec_protos": 0,
+              "split_accepted": 0,
+              "proto_top_z": []
+            },
+            "s12_sites": {
+              "k_site_cand": 7,
+              "k_site_loc": 2,
+              "k_site": 2,
+              "site_peaks_rc": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  7,
+                  14
+                ]
+              ],
+              "site_top_z": [
+                13.03,
+                10.92
+              ]
+            },
+            "d_h": 14,
+            "d_eff_h": 14,
+            "r_round1": 14,
+            "r_round2": 14,
+            "r_round1_max_snr": 20.99,
+            "r_round2_max_snr": 28.884,
+            "r_active": 14,
+            "k_nc": 16,
+            "bg_mask_mean_frac": 0.2656,
+            "shot_cut_gated_frac": 0.0,
+            "kurt_min": 3.383,
+            "kurt_max": 5.276,
+            "s2a_pred": 0.012940170569345358,
+            "s2a_topo": 0.020357730053365226,
+            "s2a_pass_stat": 1.5370330811492752e-05,
+            "stage2a_time_sec": 8.687,
+            "s2b_distill_mse": 0.06530807428061962,
+            "s2b_cons": 0.01785196745768189,
+            "s2b_orth": 3.1194309830665583,
+            "s2b_bg_attn_mass": 0.0008679504971951247,
+            "s2b_pred": 0.010018356377258895,
+            "stage2b_time_sec": 68.352,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224000,
+            "total_trainable_params": 1154560,
+            "total_train_sec": 97.16,
+            "auxiliaries_deleted": true
+          },
+          "v_train_stats": null,
+          "probes": {
+            "mean_fg_attn_mass": 0.6624,
+            "unseen_agent_xy_r2": 0.9963,
+            "geodesic_spearman": 0.7542
+          },
+          "cem": {
+            "planner": "cem",
+            "n_tasks": 20,
+            "eval_sec": 32.38,
+            "replan_ms": 57.93,
+            "plan_ms_per_env_step": 9.654,
+            "final_success_rate": 0.3,
+            "ever_success_rate": 0.6,
+            "mean_final_err": 3.3523,
+            "mean_obj_progress": 0.712,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 1.3149,
+                "obj_progress": 0.8487,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2436,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.3025,
+                "obj_progress": 0.9651,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0589,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.8195,
+                "final_err": 1.0777,
+                "obj_progress": 0.8622,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0486,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.98,
+                "obj_progress": 0.632,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.116,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 4.046,
+                "obj_progress": 0.558,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.8893,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.0664,
+                "obj_progress": 0.8713,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1485,
+                "wall_stall_rate": 0.0093
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 4.0311,
+                "obj_progress": 0.5559,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 3.9121,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.6669,
+                "final_err": 0.8053,
+                "obj_progress": 0.8579,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.118,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 0.6598,
+                "obj_progress": 0.9083,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0847,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 2.071,
+                "obj_progress": 0.7864,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.6561,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.9178,
+                "final_err": 0.6349,
+                "obj_progress": 0.9288,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3346,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.175,
+                "obj_progress": 0.985,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0917,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 10.0066,
+                "obj_progress": 0.1738,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.9378,
+                "wall_stall_rate": 0.0648
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.03,
+                "obj_progress": 0.8976,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2446,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4282,
+                "obj_progress": 0.4685,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.4141,
+                "wall_stall_rate": 0.7222
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 4.4395,
+                "obj_progress": 0.7045,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 3.6563,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.6162,
+                "obj_progress": 0.0845,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.5447,
+                "wall_stall_rate": 0.2685
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 12.612,
+                "obj_progress": 0.2805,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 12.4729,
+                "wall_stall_rate": 0.2685
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.7406,
+                "obj_progress": 0.9512,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.102,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 1.009,
+                "obj_progress": 0.9204,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.3436,
+                "wall_stall_rate": 0.0185
+              }
+            ],
+            "success_tol_2_rate": 0.6,
+            "mean_wall_stall_rate": 0.0768
+          },
+          "gd": {
+            "planner": "gd",
+            "n_tasks": 20,
+            "eval_sec": 66.88,
+            "replan_ms": 418.0,
+            "plan_ms_per_env_step": 69.667,
+            "final_success_rate": 0.3,
+            "ever_success_rate": 0.6,
+            "mean_final_err": 3.0141,
+            "mean_obj_progress": 0.7211,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.6898,
+                "final_err": 2.6978,
+                "obj_progress": 0.6896,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 0.2036,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.6738,
+                "final_err": 0.227,
+                "obj_progress": 0.9738,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.227,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.8195,
+                "final_err": 2.0364,
+                "obj_progress": 0.7396,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 0.5242,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 5.3802,
+                "final_err": 1.0438,
+                "obj_progress": 0.806,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.4604,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.1543,
+                "final_err": 4.7474,
+                "obj_progress": 0.4814,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.1011,
+                "wall_stall_rate": 0.3148
+              },
+              {
+                "task_idx": 5,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 8.287,
+                "final_err": 1.5594,
+                "obj_progress": 0.8118,
+                "bfs_dist": 3,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1395,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 6,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.0778,
+                "final_err": 4.9374,
+                "obj_progress": 0.4561,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 4.9374,
+                "wall_stall_rate": 0.3519
+              },
+              {
+                "task_idx": 7,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 5.6669,
+                "final_err": 0.8752,
+                "obj_progress": 0.8456,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1944,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 7.1986,
+                "final_err": 1.2654,
+                "obj_progress": 0.8242,
+                "bfs_dist": 2,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1111,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 9.6963,
+                "final_err": 2.3138,
+                "obj_progress": 0.7614,
+                "bfs_dist": 3,
+                "success_tol_2": 0.0,
+                "min_dist": 1.6778,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 8.9178,
+                "final_err": 0.4316,
+                "obj_progress": 0.9516,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0718,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 11.6783,
+                "final_err": 0.3189,
+                "obj_progress": 0.9727,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1324,
+                "wall_stall_rate": 0.0185
+              },
+              {
+                "task_idx": 12,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 12.1108,
+                "final_err": 9.9613,
+                "obj_progress": 0.1775,
+                "bfs_dist": 4,
+                "success_tol_2": 0.0,
+                "min_dist": 9.9337,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 10.0592,
+                "final_err": 1.3467,
+                "obj_progress": 0.8661,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.2195,
+                "wall_stall_rate": 0.037
+              },
+              {
+                "task_idx": 14,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 8.3319,
+                "final_err": 4.4143,
+                "obj_progress": 0.4702,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.414,
+                "wall_stall_rate": 0.787
+              },
+              {
+                "task_idx": 15,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.0216,
+                "final_err": 4.719,
+                "obj_progress": 0.6859,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 4.566,
+                "wall_stall_rate": 0.2778
+              },
+              {
+                "task_idx": 16,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 15.9656,
+                "final_err": 14.6028,
+                "obj_progress": 0.0854,
+                "bfs_dist": 5,
+                "success_tol_2": 0.0,
+                "min_dist": 14.5438,
+                "wall_stall_rate": 0.213
+              },
+              {
+                "task_idx": 17,
+                "task_type": "maze",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 17.5288,
+                "final_err": 1.4336,
+                "obj_progress": 0.9182,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 1.4336,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 15.1866,
+                "final_err": 0.8226,
+                "obj_progress": 0.9458,
+                "bfs_dist": 5,
+                "success_tol_2": 1.0,
+                "min_dist": 0.1932,
+                "wall_stall_rate": 0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "maze",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 12.6799,
+                "final_err": 0.5281,
+                "obj_progress": 0.9584,
+                "bfs_dist": 4,
+                "success_tol_2": 1.0,
+                "min_dist": 0.0747,
+                "wall_stall_rate": 0.0
+              }
+            ],
+            "success_tol_2_rate": 0.55,
+            "mean_wall_stall_rate": 0.1009
+          },
+          "gc_iql_policy": null
+        }
+      }
+    }
+  },
+  "summary": {
+    "pointmaze_medium_clean": {
+      "methods": {
+        "dino_wm": {
+          "n_seeds": 1,
+          "total_trainable_params": 1157553,
+          "cem_ever_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.25,
+            "std": 0.0,
+            "values": [
+              0.25
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 5.6478,
+            "std": 0.0,
+            "values": [
+              5.6478
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.5331,
+            "std": 0.0,
+            "values": [
+              0.5331
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.062,
+            "std": 0.0,
+            "values": [
+              0.062
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 29.035,
+            "std": 0.0,
+            "values": [
+              29.035
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 174.21,
+            "std": 0.0,
+            "values": [
+              174.21
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.4,
+            "std": 0.0,
+            "values": [
+              0.4
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.2,
+            "std": 0.0,
+            "values": [
+              0.2
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 5.8899,
+            "std": 0.0,
+            "values": [
+              5.8899
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.5038,
+            "std": 0.0,
+            "values": [
+              0.5038
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.0273,
+            "std": 0.0,
+            "values": [
+              0.0273
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 280.04,
+            "std": 0.0,
+            "values": [
+              280.04
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 1680.24,
+            "std": 0.0,
+            "values": [
+              1680.24
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.3148,
+            "std": 0.0,
+            "values": [
+              0.3148
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 1.0,
+            "std": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9906,
+            "std": 0.0,
+            "values": [
+              0.9906
+            ]
+          }
+        },
+        "sigreg": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154560,
+          "cem_ever_success_rate": {
+            "mean": 0.45,
+            "std": 0.0,
+            "values": [
+              0.45
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 4.9439,
+            "std": 0.0,
+            "values": [
+              4.9439
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.5451,
+            "std": 0.0,
+            "values": [
+              0.5451
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.0449,
+            "std": 0.0,
+            "values": [
+              0.0449
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.703,
+            "std": 0.0,
+            "values": [
+              9.703
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 58.22,
+            "std": 0.0,
+            "values": [
+              58.22
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.5,
+            "std": 0.0,
+            "values": [
+              0.5
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.45,
+            "std": 0.0,
+            "values": [
+              0.45
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.15,
+            "std": 0.0,
+            "values": [
+              0.15
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 4.4227,
+            "std": 0.0,
+            "values": [
+              4.4227
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.5941,
+            "std": 0.0,
+            "values": [
+              0.5941
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.0829,
+            "std": 0.0,
+            "values": [
+              0.0829
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 69.938,
+            "std": 0.0,
+            "values": [
+              69.938
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 419.63,
+            "std": 0.0,
+            "values": [
+              419.63
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.5,
+            "std": 0.0,
+            "values": [
+              0.5
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.5773,
+            "std": 0.0,
+            "values": [
+              0.5773
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9972,
+            "std": 0.0,
+            "values": [
+              0.9972
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9944,
+            "std": 0.0,
+            "values": [
+              0.9944
+            ]
+          }
+        },
+        "ac_mtm": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154560,
+          "cem_ever_success_rate": {
+            "mean": 0.55,
+            "std": 0.0,
+            "values": [
+              0.55
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.25,
+            "std": 0.0,
+            "values": [
+              0.25
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 2.6264,
+            "std": 0.0,
+            "values": [
+              2.6264
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.7317,
+            "std": 0.0,
+            "values": [
+              0.7317
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.088,
+            "std": 0.0,
+            "values": [
+              0.088
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.36,
+            "std": 0.0,
+            "values": [
+              9.36
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 56.16,
+            "std": 0.0,
+            "values": [
+              56.16
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.6,
+            "std": 0.0,
+            "values": [
+              0.6
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.55,
+            "std": 0.0,
+            "values": [
+              0.55
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.2,
+            "std": 0.0,
+            "values": [
+              0.2
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 3.6736,
+            "std": 0.0,
+            "values": [
+              3.6736
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.6309,
+            "std": 0.0,
+            "values": [
+              0.6309
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.1477,
+            "std": 0.0,
+            "values": [
+              0.1477
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 73.52,
+            "std": 0.0,
+            "values": [
+              73.52
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 441.12,
+            "std": 0.0,
+            "values": [
+              441.12
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.5,
+            "std": 0.0,
+            "values": [
+              0.5
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.8427,
+            "std": 0.0,
+            "values": [
+              0.8427
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9899,
+            "std": 0.0,
+            "values": [
+              0.9899
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9997,
+            "std": 0.0,
+            "values": [
+              0.9997
+            ]
+          }
+        },
+        "slow_svreg": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154560,
+          "cem_ever_success_rate": {
+            "mean": 0.25,
+            "std": 0.0,
+            "values": [
+              0.25
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.25,
+            "std": 0.0,
+            "values": [
+              0.25
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 5.7074,
+            "std": 0.0,
+            "values": [
+              5.7074
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.4939,
+            "std": 0.0,
+            "values": [
+              0.4939
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.0593,
+            "std": 0.0,
+            "values": [
+              0.0593
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.558,
+            "std": 0.0,
+            "values": [
+              9.558
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 57.35,
+            "std": 0.0,
+            "values": [
+              57.35
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.35,
+            "std": 0.0,
+            "values": [
+              0.35
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.35,
+            "std": 0.0,
+            "values": [
+              0.35
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.15,
+            "std": 0.0,
+            "values": [
+              0.15
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 5.6936,
+            "std": 0.0,
+            "values": [
+              5.6936
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.4848,
+            "std": 0.0,
+            "values": [
+              0.4848
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.1194,
+            "std": 0.0,
+            "values": [
+              0.1194
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 69.752,
+            "std": 0.0,
+            "values": [
+              69.752
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 418.51,
+            "std": 0.0,
+            "values": [
+              418.51
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.35,
+            "std": 0.0,
+            "values": [
+              0.35
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.5477,
+            "std": 0.0,
+            "values": [
+              0.5477
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9912,
+            "std": 0.0,
+            "values": [
+              0.9912
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.997,
+            "std": 0.0,
+            "values": [
+              0.997
+            ]
+          }
+        },
+        "jepa_bisim": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154560,
+          "cem_ever_success_rate": {
+            "mean": 0.4,
+            "std": 0.0,
+            "values": [
+              0.4
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.25,
+            "std": 0.0,
+            "values": [
+              0.25
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 3.7964,
+            "std": 0.0,
+            "values": [
+              3.7964
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.6611,
+            "std": 0.0,
+            "values": [
+              0.6611
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.1079,
+            "std": 0.0,
+            "values": [
+              0.1079
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.763,
+            "std": 0.0,
+            "values": [
+              9.763
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 58.58,
+            "std": 0.0,
+            "values": [
+              58.58
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.45,
+            "std": 0.0,
+            "values": [
+              0.45
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.15,
+            "std": 0.0,
+            "values": [
+              0.15
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 3.7979,
+            "std": 0.0,
+            "values": [
+              3.7979
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.5893,
+            "std": 0.0,
+            "values": [
+              0.5893
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.1787,
+            "std": 0.0,
+            "values": [
+              0.1787
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 70.362,
+            "std": 0.0,
+            "values": [
+              70.362
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 422.17,
+            "std": 0.0,
+            "values": [
+              422.17
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.35,
+            "std": 0.0,
+            "values": [
+              0.35
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.8026,
+            "std": 0.0,
+            "values": [
+              0.8026
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9903,
+            "std": 0.0,
+            "values": [
+              0.9903
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9998,
+            "std": 0.0,
+            "values": [
+              0.9998
+            ]
+          }
+        },
+        "cf_jepa": {
+          "n_seeds": 1,
+          "total_trainable_params": 1153120,
+          "cem_ever_success_rate": {
+            "mean": 0.45,
+            "std": 0.0,
+            "values": [
+              0.45
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.35,
+            "std": 0.0,
+            "values": [
+              0.35
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 3.7138,
+            "std": 0.0,
+            "values": [
+              3.7138
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.6493,
+            "std": 0.0,
+            "values": [
+              0.6493
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.1583,
+            "std": 0.0,
+            "values": [
+              0.1583
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.688,
+            "std": 0.0,
+            "values": [
+              9.688
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 58.13,
+            "std": 0.0,
+            "values": [
+              58.13
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.55,
+            "std": 0.0,
+            "values": [
+              0.55
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.5,
+            "std": 0.0,
+            "values": [
+              0.5
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 3.8213,
+            "std": 0.0,
+            "values": [
+              3.8213
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.6323,
+            "std": 0.0,
+            "values": [
+              0.6323
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.2037,
+            "std": 0.0,
+            "values": [
+              0.2037
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 70.002,
+            "std": 0.0,
+            "values": [
+              70.002
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 420.01,
+            "std": 0.0,
+            "values": [
+              420.01
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.6,
+            "std": 0.0,
+            "values": [
+              0.6
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.8363,
+            "std": 0.0,
+            "values": [
+              0.8363
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9954,
+            "std": 0.0,
+            "values": [
+              0.9954
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9989,
+            "std": 0.0,
+            "values": [
+              0.9989
+            ]
+          }
+        },
+        "vit_fcg_jepa": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154560,
+          "cem_ever_success_rate": {
+            "mean": 0.6,
+            "std": 0.0,
+            "values": [
+              0.6
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 3.3523,
+            "std": 0.0,
+            "values": [
+              3.3523
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.712,
+            "std": 0.0,
+            "values": [
+              0.712
+            ]
+          },
+          "cem_mean_wall_stall_rate": {
+            "mean": 0.0768,
+            "std": 0.0,
+            "values": [
+              0.0768
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 9.654,
+            "std": 0.0,
+            "values": [
+              9.654
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 57.93,
+            "std": 0.0,
+            "values": [
+              57.93
+            ]
+          },
+          "cem_success_tol_2_rate": {
+            "mean": 0.6,
+            "std": 0.0,
+            "values": [
+              0.6
+            ]
+          },
+          "gd_ever_success_rate": {
+            "mean": 0.6,
+            "std": 0.0,
+            "values": [
+              0.6
+            ]
+          },
+          "gd_final_success_rate": {
+            "mean": 0.3,
+            "std": 0.0,
+            "values": [
+              0.3
+            ]
+          },
+          "gd_mean_final_err": {
+            "mean": 3.0141,
+            "std": 0.0,
+            "values": [
+              3.0141
+            ]
+          },
+          "gd_mean_obj_progress": {
+            "mean": 0.7211,
+            "std": 0.0,
+            "values": [
+              0.7211
+            ]
+          },
+          "gd_mean_wall_stall_rate": {
+            "mean": 0.1009,
+            "std": 0.0,
+            "values": [
+              0.1009
+            ]
+          },
+          "gd_plan_ms_per_env_step": {
+            "mean": 69.667,
+            "std": 0.0,
+            "values": [
+              69.667
+            ]
+          },
+          "gd_replan_ms": {
+            "mean": 418.0,
+            "std": 0.0,
+            "values": [
+              418.0
+            ]
+          },
+          "gd_success_tol_2_rate": {
+            "mean": 0.55,
+            "std": 0.0,
+            "values": [
+              0.55
+            ]
+          },
+          "probe_geodesic_spearman": {
+            "mean": 0.7542,
+            "std": 0.0,
+            "values": [
+              0.7542
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.6624,
+            "std": 0.0,
+            "values": [
+              0.6624
+            ]
+          },
+          "probe_unseen_agent_xy_r2": {
+            "mean": 0.9963,
+            "std": 0.0,
+            "values": [
+              0.9963
+            ]
+          }
+        }
+      },
+      "pvalues_vs_vit_fcg_jepa": {}
+    }
+  }
+}

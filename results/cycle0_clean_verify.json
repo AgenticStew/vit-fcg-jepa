@@ -1,0 +1,1647 @@
+{
+  "stage": "cycle0_clean_verify",
+  "created_utc": "2026-12-16T06:02:13Z",
+  "seeds": [
+    0
+  ],
+  "n_tasks_per_seed": 20,
+  "methods_order": [
+    "dino_wm",
+    "sigreg",
+    "vit_fcg_jepa"
+  ],
+  "frozen_mpc_configs": {
+    "cube_single_clean": {
+      "action_repeat": 2,
+      "horizon": 12,
+      "replan_every": 2,
+      "max_macro_steps": 35,
+      "cem_samples": 128,
+      "cem_elites": 16,
+      "cem_iters": 4,
+      "cem_init_std": 0.85,
+      "cem_momentum": 0.25,
+      "ar_smooth": 0.5,
+      "v_steps": 2200,
+      "v_batch": 512,
+      "v_lr": 0.001,
+      "geom_p": 0.025,
+      "awr_beta": 2.5
+    }
+  },
+  "runs": {
+    "cube_single_clean": {
+      "dino_wm": {
+        "0": {
+          "env_dataset": "cube_single_clean",
+          "env_name": "cube_single",
+          "eval_distractor": "none",
+          "method": "dino_wm",
+          "seed": 0,
+          "wall_sec": 117.8,
+          "train_stats": {
+            "method": "dino_wm",
+            "train_sec": 14.421,
+            "final_loss": 0.16771,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 0,
+            "predictor_trainable_params": 1158081,
+            "total_trainable_params": 1158081
+          },
+          "v_train_stats": {
+            "v_train_sec": 11.12,
+            "v_final_loss": 3.8264,
+            "pi_final_loss": 0.1412
+          },
+          "probes": {
+            "mean_fg_attn_mass": 1.0,
+            "unseen_arm_xyz_r2": 0.9663,
+            "unseen_arm_grip_r2": 0.4634,
+            "unseen_cube0_dormant_r2": 0.6957
+          },
+          "cem": {
+            "planner": "crl_value_cem",
+            "n_tasks": 20,
+            "eval_sec": 75.12,
+            "replan_ms": 188.08,
+            "plan_ms_per_env_step": 47.019,
+            "final_success_rate": 0.0,
+            "ever_success_rate": 0.0,
+            "mean_final_err": 0.2035,
+            "mean_obj_progress": 0.006,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1223,
+                "final_err": 0.1223,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2177,
+                "final_err": 0.1995,
+                "obj_progress": 0.0833
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.379,
+                "final_err": 0.379,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3618,
+                "final_err": 0.3618,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0812,
+                "final_err": 0.0812,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1889,
+                "final_err": 0.1889,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0963,
+                "final_err": 0.0963,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0997,
+                "final_err": 0.0997,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1257,
+                "final_err": 0.1257,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0738,
+                "final_err": 0.0738,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0938,
+                "final_err": 0.0938,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3802,
+                "final_err": 0.3802,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1165,
+                "final_err": 0.1165,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3309,
+                "final_err": 0.3309,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0838,
+                "final_err": 0.0807,
+                "obj_progress": 0.037
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3578,
+                "final_err": 0.3578,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3649,
+                "final_err": 0.3649,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2049,
+                "final_err": 0.2049,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1067,
+                "final_err": 0.1067,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3045,
+                "final_err": 0.3045,
+                "obj_progress": -0.0
+              }
+            ]
+          },
+          "gd": null,
+          "gc_iql_policy": {
+            "planner": "crl_gc_iql_policy",
+            "n_tasks": 20,
+            "eval_sec": 9.35,
+            "replan_ms": 0.37,
+            "plan_ms_per_env_step": 0.367,
+            "final_success_rate": 0.05,
+            "ever_success_rate": 0.05,
+            "mean_final_err": 0.193,
+            "mean_obj_progress": 0.0,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3641,
+                "final_err": 0.3641,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0954,
+                "final_err": 0.0954,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 1.0,
+                "ever_success": 1.0,
+                "init_err": 0.0217,
+                "final_err": 0.0217,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3618,
+                "final_err": 0.3618,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0812,
+                "final_err": 0.0812,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2265,
+                "final_err": 0.2265,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.304,
+                "final_err": 0.304,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2739,
+                "final_err": 0.2739,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1845,
+                "final_err": 0.1845,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3826,
+                "final_err": 0.3826,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1951,
+                "final_err": 0.1951,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1478,
+                "final_err": 0.1478,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1119,
+                "final_err": 0.1119,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1317,
+                "final_err": 0.1317,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1695,
+                "final_err": 0.1695,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2046,
+                "final_err": 0.2046,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1832,
+                "final_err": 0.1832,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1056,
+                "final_err": 0.1056,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1879,
+                "final_err": 0.1879,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1267,
+                "final_err": 0.1267,
+                "obj_progress": -0.0
+              }
+            ]
+          }
+        }
+      },
+      "sigreg": {
+        "0": {
+          "env_dataset": "cube_single_clean",
+          "env_name": "cube_single",
+          "eval_distractor": "none",
+          "method": "sigreg",
+          "seed": 0,
+          "wall_sec": 58.79,
+          "train_stats": {
+            "method": "sigreg",
+            "train_sec": 25.535,
+            "final_loss": 0.03282,
+            "final_pred_mse": 0.01106,
+            "auxiliaries_deleted": true,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224384,
+            "total_trainable_params": 1154944
+          },
+          "v_train_stats": {
+            "v_train_sec": 10.75,
+            "v_final_loss": 6.9854,
+            "pi_final_loss": 0.3111
+          },
+          "probes": {
+            "mean_fg_attn_mass": 0.9557,
+            "unseen_arm_xyz_r2": 0.8465,
+            "unseen_arm_grip_r2": -0.0254,
+            "unseen_cube0_dormant_r2": 0.8492
+          },
+          "cem": {
+            "planner": "crl_value_cem",
+            "n_tasks": 20,
+            "eval_sec": 12.48,
+            "replan_ms": 48.98,
+            "plan_ms_per_env_step": 12.245,
+            "final_success_rate": 0.0,
+            "ever_success_rate": 0.0,
+            "mean_final_err": 0.2024,
+            "mean_obj_progress": -0.0067,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3641,
+                "final_err": 0.3641,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0954,
+                "final_err": 0.0941,
+                "obj_progress": 0.0139
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1791,
+                "final_err": 0.1791,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2404,
+                "final_err": 0.2404,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0812,
+                "final_err": 0.0812,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1889,
+                "final_err": 0.1889,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0813,
+                "final_err": 0.0813,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2739,
+                "final_err": 0.2739,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2092,
+                "final_err": 0.2083,
+                "obj_progress": 0.0043
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.176,
+                "final_err": 0.176,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.346,
+                "final_err": 0.346,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0921,
+                "final_err": 0.0921,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2383,
+                "final_err": 0.2383,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0718,
+                "final_err": 0.0718,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3251,
+                "final_err": 0.3743,
+                "obj_progress": -0.1514
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3578,
+                "final_err": 0.3578,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1832,
+                "final_err": 0.1832,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2785,
+                "final_err": 0.2785,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1067,
+                "final_err": 0.1067,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1111,
+                "final_err": 0.1111,
+                "obj_progress": -0.0
+              }
+            ]
+          },
+          "gd": null,
+          "gc_iql_policy": {
+            "planner": "crl_gc_iql_policy",
+            "n_tasks": 20,
+            "eval_sec": 9.68,
+            "replan_ms": 0.16,
+            "plan_ms_per_env_step": 0.157,
+            "final_success_rate": 0.0,
+            "ever_success_rate": 0.05,
+            "mean_final_err": 0.1743,
+            "mean_obj_progress": -0.0005,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1913,
+                "final_err": 0.1913,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0954,
+                "final_err": 0.0954,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1126,
+                "final_err": 0.1126,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2012,
+                "final_err": 0.2012,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1867,
+                "final_err": 0.1867,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1089,
+                "final_err": 0.1089,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0813,
+                "final_err": 0.0813,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.224,
+                "final_err": 0.224,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3654,
+                "final_err": 0.3654,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1055,
+                "final_err": 0.1055,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1038,
+                "final_err": 0.1038,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3802,
+                "final_err": 0.3802,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 1.0,
+                "init_err": 0.0401,
+                "final_err": 0.0406,
+                "obj_progress": -0.0138
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1317,
+                "final_err": 0.1317,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1279,
+                "final_err": 0.1279,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3578,
+                "final_err": 0.3578,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1832,
+                "final_err": 0.1832,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1056,
+                "final_err": 0.1056,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.08,
+                "final_err": 0.08,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3045,
+                "final_err": 0.3036,
+                "obj_progress": 0.0032
+              }
+            ]
+          }
+        }
+      },
+      "vit_fcg_jepa": {
+        "0": {
+          "env_dataset": "cube_single_clean",
+          "env_name": "cube_single",
+          "eval_distractor": "none",
+          "method": "vit_fcg_jepa",
+          "seed": 0,
+          "wall_sec": 134.19,
+          "train_stats": {
+            "stage1_sec": 20.727,
+            "s10_sec": 2.126,
+            "s11_sec": 6.439,
+            "s12_sec": 11.532,
+            "s13_sec": 0.63,
+            "d_c_eff": 383,
+            "r_sem": 112,
+            "s12_global_max_snr": 41.804,
+            "s12_local_max_snr": 21.691,
+            "s12_protos": {
+              "k_protos": 3,
+              "k_sec_protos": 2,
+              "split_accepted": 0,
+              "proto_top_z": [
+                46.54,
+                19.34,
+                8.54
+              ]
+            },
+            "s12_sites": {
+              "k_site_cand": 10,
+              "k_site_loc": 0,
+              "k_site": 0,
+              "site_peaks_rc": [],
+              "site_top_z": []
+            },
+            "d_h": 13,
+            "d_eff_h": 13,
+            "r_round1": 13,
+            "r_round2": 13,
+            "r_round1_max_snr": 38.876,
+            "r_round2_max_snr": 44.899,
+            "r_active": 13,
+            "k_nc": 16,
+            "bg_mask_mean_frac": 0.3684,
+            "shot_cut_gated_frac": 0.0,
+            "kurt_min": 4.425,
+            "kurt_max": 9.062,
+            "s2a_pred": 0.02041131732985377,
+            "s2a_topo": 0.021744115371257065,
+            "s2a_pass_stat": 4.0854569306247874e-05,
+            "stage2a_time_sec": 8.574,
+            "s2b_distill_mse": 0.09537020102143288,
+            "s2b_cons": 0.033807603362947705,
+            "s2b_orth": 1.2956075310707091,
+            "s2b_bg_attn_mass": 0.0008048265881370753,
+            "s2b_pred": 0.021122799906879666,
+            "stage2b_time_sec": 71.517,
+            "encoder_trainable_params": 930560,
+            "predictor_trainable_params": 224384,
+            "total_trainable_params": 1154944,
+            "total_train_sec": 100.818,
+            "auxiliaries_deleted": true
+          },
+          "v_train_stats": {
+            "v_train_sec": 10.72,
+            "v_final_loss": 5.4403,
+            "pi_final_loss": 0.2755
+          },
+          "probes": {
+            "mean_fg_attn_mass": 0.5721,
+            "unseen_arm_xyz_r2": 0.9841,
+            "unseen_arm_grip_r2": 0.1658,
+            "unseen_cube0_dormant_r2": 0.922
+          },
+          "cem": {
+            "planner": "crl_value_cem",
+            "n_tasks": 20,
+            "eval_sec": 12.53,
+            "replan_ms": 47.01,
+            "plan_ms_per_env_step": 11.753,
+            "final_success_rate": 0.0,
+            "ever_success_rate": 0.0,
+            "mean_final_err": 0.1972,
+            "mean_obj_progress": 0.0124,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3641,
+                "final_err": 0.3641,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0458,
+                "final_err": 0.0458,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1126,
+                "final_err": 0.1126,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2012,
+                "final_err": 0.2012,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3791,
+                "final_err": 0.3791,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1089,
+                "final_err": 0.0819,
+                "obj_progress": 0.2479
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0813,
+                "final_err": 0.0813,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2739,
+                "final_err": 0.2739,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3654,
+                "final_err": 0.3654,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.176,
+                "final_err": 0.176,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0938,
+                "final_err": 0.0938,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1478,
+                "final_err": 0.1478,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2383,
+                "final_err": 0.2383,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0718,
+                "final_err": 0.0718,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3251,
+                "final_err": 0.3251,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2046,
+                "final_err": 0.2046,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1832,
+                "final_err": 0.1832,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1056,
+                "final_err": 0.1056,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1879,
+                "final_err": 0.1879,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.3045,
+                "final_err": 0.3045,
+                "obj_progress": -0.0
+              }
+            ]
+          },
+          "gd": null,
+          "gc_iql_policy": {
+            "planner": "crl_gc_iql_policy",
+            "n_tasks": 20,
+            "eval_sec": 9.68,
+            "replan_ms": 0.15,
+            "plan_ms_per_env_step": 0.153,
+            "final_success_rate": 0.0,
+            "ever_success_rate": 0.0,
+            "mean_final_err": 0.1474,
+            "mean_obj_progress": 0.0,
+            "episodes": [
+              {
+                "task_idx": 0,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2411,
+                "final_err": 0.2411,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 1,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0458,
+                "final_err": 0.0458,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 2,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.237,
+                "final_err": 0.237,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 3,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2012,
+                "final_err": 0.2012,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 4,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0812,
+                "final_err": 0.0812,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 5,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1089,
+                "final_err": 0.1089,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 6,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0813,
+                "final_err": 0.0813,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 7,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.224,
+                "final_err": 0.224,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 8,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2092,
+                "final_err": 0.2092,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 9,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1055,
+                "final_err": 0.1055,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 10,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0938,
+                "final_err": 0.0938,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 11,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1623,
+                "final_err": 0.1623,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 12,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0401,
+                "final_err": 0.0401,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 13,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2484,
+                "final_err": 0.2484,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 14,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.0838,
+                "final_err": 0.0838,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 15,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2046,
+                "final_err": 0.2046,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 16,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1832,
+                "final_err": 0.1832,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 17,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.2049,
+                "final_err": 0.2049,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 18,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.08,
+                "final_err": 0.08,
+                "obj_progress": -0.0
+              },
+              {
+                "task_idx": 19,
+                "task_type": "cube",
+                "final_success": 0.0,
+                "ever_success": 0.0,
+                "init_err": 0.1111,
+                "final_err": 0.1111,
+                "obj_progress": -0.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "cube_single_clean": {
+      "methods": {
+        "dino_wm": {
+          "n_seeds": 1,
+          "total_trainable_params": 1158081,
+          "cem_ever_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 0.2035,
+            "std": 0.0,
+            "values": [
+              0.2035
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.006,
+            "std": 0.0,
+            "values": [
+              0.006
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 47.019,
+            "std": 0.0,
+            "values": [
+              47.019
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 188.08,
+            "std": 0.0,
+            "values": [
+              188.08
+            ]
+          },
+          "pol_ever_success_rate": {
+            "mean": 0.05,
+            "std": 0.0,
+            "values": [
+              0.05
+            ]
+          },
+          "pol_final_success_rate": {
+            "mean": 0.05,
+            "std": 0.0,
+            "values": [
+              0.05
+            ]
+          },
+          "pol_mean_final_err": {
+            "mean": 0.193,
+            "std": 0.0,
+            "values": [
+              0.193
+            ]
+          },
+          "pol_mean_obj_progress": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 1.0,
+            "std": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "probe_unseen_arm_grip_r2": {
+            "mean": 0.4634,
+            "std": 0.0,
+            "values": [
+              0.4634
+            ]
+          },
+          "probe_unseen_arm_xyz_r2": {
+            "mean": 0.9663,
+            "std": 0.0,
+            "values": [
+              0.9663
+            ]
+          },
+          "probe_unseen_cube0_dormant_r2": {
+            "mean": 0.6957,
+            "std": 0.0,
+            "values": [
+              0.6957
+            ]
+          }
+        },
+        "sigreg": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154944,
+          "cem_ever_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 0.2024,
+            "std": 0.0,
+            "values": [
+              0.2024
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": -0.0067,
+            "std": 0.0,
+            "values": [
+              -0.0067
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 12.245,
+            "std": 0.0,
+            "values": [
+              12.245
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 48.98,
+            "std": 0.0,
+            "values": [
+              48.98
+            ]
+          },
+          "pol_ever_success_rate": {
+            "mean": 0.05,
+            "std": 0.0,
+            "values": [
+              0.05
+            ]
+          },
+          "pol_final_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "pol_mean_final_err": {
+            "mean": 0.1743,
+            "std": 0.0,
+            "values": [
+              0.1743
+            ]
+          },
+          "pol_mean_obj_progress": {
+            "mean": -0.0005,
+            "std": 0.0,
+            "values": [
+              -0.0005
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.9557,
+            "std": 0.0,
+            "values": [
+              0.9557
+            ]
+          },
+          "probe_unseen_arm_grip_r2": {
+            "mean": -0.0254,
+            "std": 0.0,
+            "values": [
+              -0.0254
+            ]
+          },
+          "probe_unseen_arm_xyz_r2": {
+            "mean": 0.8465,
+            "std": 0.0,
+            "values": [
+              0.8465
+            ]
+          },
+          "probe_unseen_cube0_dormant_r2": {
+            "mean": 0.8492,
+            "std": 0.0,
+            "values": [
+              0.8492
+            ]
+          }
+        },
+        "vit_fcg_jepa": {
+          "n_seeds": 1,
+          "total_trainable_params": 1154944,
+          "cem_ever_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_final_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "cem_mean_final_err": {
+            "mean": 0.1972,
+            "std": 0.0,
+            "values": [
+              0.1972
+            ]
+          },
+          "cem_mean_obj_progress": {
+            "mean": 0.0124,
+            "std": 0.0,
+            "values": [
+              0.0124
+            ]
+          },
+          "cem_plan_ms_per_env_step": {
+            "mean": 11.753,
+            "std": 0.0,
+            "values": [
+              11.753
+            ]
+          },
+          "cem_replan_ms": {
+            "mean": 47.01,
+            "std": 0.0,
+            "values": [
+              47.01
+            ]
+          },
+          "pol_ever_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "pol_final_success_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "pol_mean_final_err": {
+            "mean": 0.1474,
+            "std": 0.0,
+            "values": [
+              0.1474
+            ]
+          },
+          "pol_mean_obj_progress": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "probe_mean_fg_attn_mass": {
+            "mean": 0.5721,
+            "std": 0.0,
+            "values": [
+              0.5721
+            ]
+          },
+          "probe_unseen_arm_grip_r2": {
+            "mean": 0.1658,
+            "std": 0.0,
+            "values": [
+              0.1658
+            ]
+          },
+          "probe_unseen_arm_xyz_r2": {
+            "mean": 0.9841,
+            "std": 0.0,
+            "values": [
+              0.9841
+            ]
+          },
+          "probe_unseen_cube0_dormant_r2": {
+            "mean": 0.922,
+            "std": 0.0,
+            "values": [
+              0.922
+            ]
+          }
+        }
+      },
+      "pvalues_vs_vit_fcg_jepa": {}
+    }
+  }
+}

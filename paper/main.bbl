@@ -1,0 +1,183 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Assran et~al.(2025)Assran, Bardes, Fan, Garrido, Howes,
+  et~al.]{assran2025vjepa2}
+Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes,
+  et~al.
+\newblock {V-JEPA 2}: Self-supervised video models enable understanding,
+  prediction and planning.
+\newblock \emph{arXiv preprint arXiv:2506.09985}, 2025.
+
+\bibitem[Balestriero and LeCun(2025)]{balestriero2025lejepa}
+Randall Balestriero and Yann LeCun.
+\newblock {LeJEPA}: Provable and scalable self-supervised learning without the
+  heuristics.
+\newblock \emph{arXiv preprint arXiv:2511.08544}, 2025.
+
+\bibitem[Boylan and Hokamp(2026)]{boylan2026acmtm}
+Jack Boylan and Chris Hokamp.
+\newblock No gaussian required: Contrastive inverse dynamics for {JEPA} world
+  models.
+\newblock \emph{arXiv preprint arXiv:2608.17542}, 2026.
+
+\bibitem[Byrd et~al.(2026)Byrd, Wright, and Ha]{byrd2026cfjepa}
+Morgan Byrd, Robert Wright, and Sehoon Ha.
+\newblock {CF-JEPA}: Improving robustness of {JEPA} world models via
+  controllability factorization.
+\newblock \emph{arXiv preprint arXiv:2610.00727}, 2026.
+
+\bibitem[Darcet et~al.(2024)Darcet, Oquab, Mairal, and
+  Bojanowski]{darcet2024registers}
+Timoth{\'e}e Darcet, Maxime Oquab, Julien Mairal, and Piotr Bojanowski.
+\newblock Vision transformers need registers.
+\newblock In \emph{ICLR}, 2024.
+\newblock arXiv:2309.16588.
+
+\bibitem[Fesser et~al.(2026)Fesser, Jacobs, Fel, Keller, and
+  Kakade]{fesser2026sinks}
+Lukas Fesser, Mozes Jacobs, Thomas Fel, Andy Keller, and Sham Kakade.
+\newblock A unifying view of attention sinks: From mechanisms to architectural
+  interventions.
+\newblock \emph{arXiv preprint arXiv:2606.08105}, 2026.
+
+\bibitem[Fu et~al.(2021)Fu, Yang, Agrawal, and Jaakkola]{fu2021tia}
+Xiang Fu, Ge~Yang, Pulkit Agrawal, and Tommi~S. Jaakkola.
+\newblock Learning task informed abstractions.
+\newblock In \emph{ICML}, 2021.
+
+\bibitem[Goswami et~al.(2026)Goswami, Krishnamurthy, Rabbat, Khorrami, and
+  LeCun]{goswami2026egoexowm}
+Raktim~Gautam Goswami, Prashanth Krishnamurthy, Mike Rabbat, Farshad Khorrami,
+  and Yann LeCun.
+\newblock {EgoExoWM}: Agent-environment factorization for world models.
+\newblock \emph{arXiv preprint arXiv:2612.13857}, 2026.
+
+\bibitem[Khazatsky et~al.(2024)Khazatsky, Pertsch, Nair,
+  et~al.]{khazatsky2024droid}
+Alexander Khazatsky, Karl Pertsch, Suraj Nair, et~al.
+\newblock {DROID}: A large-scale in-the-wild robot manipulation dataset.
+\newblock In \emph{RSS}, 2024.
+\newblock arXiv:2403.12945.
+
+\bibitem[Lee et~al.(2026)Lee, Lee, and Choi]{lee2026stuckinplace}
+Junhyeok Lee, Dongheon Lee, and Kyu~Sung Choi.
+\newblock Stuck in place: Stall diagnosis and remedies for {JEPA} planners.
+\newblock \emph{arXiv preprint arXiv:2611.25415}, 2026.
+
+\bibitem[Li et~al.(2026)Li, Fei, Zhou, and Hayashi]{li2026dueling}
+Jiazhuo Li, Yiming Fei, Zhiruo Zhou, and Heikichi Hayashi.
+\newblock Dueling world models: Advantage-style action channels for common-mode
+  distractor rejection.
+\newblock \emph{arXiv preprint arXiv:2608.06706}, 2026.
+
+\bibitem[Maes et~al.(2026)Maes, {Le Lidec}, Scieur, LeCun, and
+  Balestriero]{maes2026lewm}
+Lucas Maes, Quentin {Le Lidec}, Damien Scieur, Yann LeCun, and Randall
+  Balestriero.
+\newblock {LeWorldModel}: Stable end-to-end joint-embedding predictive
+  architecture from pixels.
+\newblock \emph{arXiv preprint arXiv:2603.19312}, 2026.
+
+\bibitem[Mur-Labadia et~al.(2026)Mur-Labadia, Muckley, Bar, Assran, Sinha,
+  Rabbat, LeCun, Ballas, and Bardes]{murlabadia2026vjepa21}
+Lorenzo Mur-Labadia, Matthew Muckley, Amir Bar, Mido Assran, Koustuv Sinha,
+  Mike Rabbat, Yann LeCun, Nicolas Ballas, and Adrien Bardes.
+\newblock {V-JEPA 2.1}: Unlocking dense features in video self-supervised
+  learning.
+\newblock \emph{arXiv preprint arXiv:2603.14482}, 2026.
+
+\bibitem[Nam et~al.(2026)Nam, {Le Lidec}, Maes, LeCun, and
+  Balestriero]{nam2026cjepa}
+Heejeong Nam, Quentin {Le Lidec}, Lucas Maes, Yann LeCun, and Randall
+  Balestriero.
+\newblock {Causal-JEPA}: Learning world models through object-level latent
+  masking.
+\newblock \emph{arXiv preprint arXiv:2602.11389}, 2026.
+
+\bibitem[Oquab et~al.(2023)Oquab, Darcet, Moutakanni, et~al.]{oquab2023dinov2}
+Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, et~al.
+\newblock {DINOv2}: Learning robust visual features without supervision.
+\newblock \emph{arXiv preprint arXiv:2304.07193}, 2023.
+
+\bibitem[Pan et~al.(2022)Pan, Zhu, Wang, and Yang]{pan2022isodream}
+Minting Pan, Xiangming Zhu, Yunbo Wang, and Xiaokang Yang.
+\newblock {Iso-Dream}: Isolating and leveraging noncontrollable visual dynamics
+  in world models.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Park et~al.(2025)Park, Frans, Eysenbach, and Levine]{park2025ogbench}
+Seohong Park, Kevin Frans, Benjamin Eysenbach, and Sergey Levine.
+\newblock {OGBench}: Benchmarking offline goal-conditioned {RL}.
+\newblock In \emph{ICLR}, 2025.
+\newblock arXiv:2410.20092.
+
+\bibitem[Pendharkar(2026)]{pendharkar2026exogenous}
+Ayan Pendharkar.
+\newblock Predictive objectives discard exogenous control-relevant features: A
+  controlled mechanistic study.
+\newblock \emph{arXiv preprint arXiv:2606.30068}, 2026.
+
+\bibitem[Pont-Tuset et~al.(2017)Pont-Tuset, Perazzi, Caelles, Arbel{\'a}ez,
+  Sorkine-Hornung, and Van~Gool]{ponttuset2017davis}
+Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbel{\'a}ez,
+  Alexander Sorkine-Hornung, and Luc Van~Gool.
+\newblock The 2017 {DAVIS} challenge on video object segmentation.
+\newblock \emph{arXiv preprint arXiv:1704.00675}, 2017.
+
+\bibitem[Ren et~al.(2026)Ren, Wang, Hoang, Kuang, and LeCun]{ren2026slowsvreg}
+Mengye Ren, Ying Wang, Christopher Hoang, Yilun Kuang, and Yann LeCun.
+\newblock The content-geometry tradeoff in world models: When {JEPA} learns
+  latent maps.
+\newblock \emph{arXiv preprint arXiv:2611.35007}, 2026.
+
+\bibitem[Rose-Innes(2026)]{roseinnes2026fcgjepa}
+Stewart Rose-Innes.
+\newblock Factorized causal-geometric {JEPA}: Solving distractor capture,
+  rare-contact erasure, and geodesic planning stalls in latent world models.
+\newblock Zenodo DOI: 10.5281/zenodo.25182498, 2026.
+\newblock URL \url{https://github.com/AgenticStew/fcg-jepa}.
+
+\bibitem[Terver et~al.(2025)Terver, Yang, Ponce, Bardes, and
+  LeCun]{terver2025jepawms}
+Basile Terver, Tsung-Yen Yang, Jean Ponce, Adrien Bardes, and Yann LeCun.
+\newblock What drives success in physical planning with joint-embedding
+  predictive world models?
+\newblock \emph{arXiv preprint arXiv:2512.24497}, 2025.
+
+\bibitem[Toso et~al.(2026)Toso, Shadunts, Lu, et~al.]{toso2026jepabisim}
+Leonardo~F. Toso, Davit Shadunts, Yunyang Lu, et~al.
+\newblock Learning invariant visual representations for planning with
+  joint-embedding predictive world models.
+\newblock \emph{arXiv preprint arXiv:2602.18639}, 2026.
+
+\bibitem[Wang et~al.(2022)Wang, Du, Torralba, Isola, Zhang, and
+  Tian]{wang2022denoised}
+Tongzhou Wang, Simon~S. Du, Antonio Torralba, Phillip Isola, Amy Zhang, and
+  Yuandong Tian.
+\newblock Denoised {MDPs}: Learning world models better than the world itself.
+\newblock In \emph{ICML}, 2022.
+
+\bibitem[Wen et~al.(2026)Wen, Xu, Lei, Dai, Liu, and Huang]{wen2026slotjepa}
+Peisong Wen, Qianqian Xu, Minye Lei, Siran Dai, Yang Liu, and Qingming Huang.
+\newblock {Slot-JEPA}: Object-structured prediction interfaces for latent world
+  models.
+\newblock \emph{arXiv preprint arXiv:2610.28074}, 2026.
+
+\bibitem[Zhao et~al.(2023)Zhao, Kumar, Levine, and Finn]{zhao2023act}
+Tony~Z. Zhao, Vikash Kumar, Sergey Levine, and Chelsea Finn.
+\newblock Learning fine-grained bimanual manipulation with low-cost hardware.
+\newblock In \emph{RSS}, 2023.
+
+\bibitem[Zhou et~al.(2025)Zhou, Pan, LeCun, and Pinto]{zhou2025dinowm}
+Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
+\newblock {DINO-WM}: World models on pre-trained visual features enable
+  zero-shot planning.
+\newblock In \emph{ICML}, 2025.
+\newblock arXiv:2411.04983.
+
+\end{thebibliography}

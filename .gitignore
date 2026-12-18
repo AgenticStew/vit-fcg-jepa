@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# LaTeX build intermediates & visual preview renders
+paper/page_previews/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+paper/*.blg
+paper/main.pdf
+
+# Large local caches & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.npz
+.DS_Store
