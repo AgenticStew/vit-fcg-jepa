@@ -1,10 +1,10 @@
 # ViT-FCG-JEPA v3.1 — Master Audited Experimental Tables (Single Source of Truth)
 
-- **Generated (UTC):** `2026-12-18T21:03:40.879632+00:00`
+- **Generated (UTC):** `2026-12-18T21:23:17.018691+00:00`
 - **SHA-256 Manifest:** `/home/agentic_works/video-studio/projects/vit-fcg-jepa-release/results/manifest_sha256.json`
 - **Test-Time Params:** `v3.1 = 1,154,560` (2D) / `1,154,944` (5D) vs `Official DINO-WM = 19,848,262` (`17.19×` smaller, `0` test-time auxiliaries).
 - **True Training Compute:** `v3.1 = 2,443,520` true encoder frames (`S1.1 VIB 875,520 + S2B 1,568,000`) vs Phase-5 compact baselines `1,433,600` frames & `T_COMPUTE` baselines `3,840,000` frames (`1.57×` MORE frames / `3×` wall-clock).
-- **Matched Planning Latency (Phase 7):** **`70.5×`** faster CEM & **`17.77×`** faster GD vs `19.85M` Official DINO-WM (`3.06×` faster CEM vs `1.15M` DINO-WM). *T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 18.1x GD speedups.*
+- **Matched Planning Latency (Phase 7):** **`70.5×`** faster CEM & **`17.77×`** faster GD vs `19.85M` Official DINO-WM (`3.06×` faster CEM vs `1.15M` DINO-WM). *T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3).*
 
 ## Table 1A — PointMaze-Medium-DAVIS (DINOv2, N=5 Seeds, 100 CEM + 100 GD Rollouts/Method)
 - `probe_suite_sha256 = f90874337675eee940522a555a375a8bcad3072bb0c6acaae6aef1bb2a1adf15`, `clip_chance = 0.1429`, `null_max_phys_drift_m = 0.0`
@@ -161,9 +161,9 @@
 - **Fold-0 Global Diagnostic (`T_DROID_DIAG-A`, NO overfit within-room Ridge):** `v3.1 default k10 Δxyz = -0.4124` -> `v3.1 + 2800pred + obj_dim=0 = -0.0787` (vs `JEPA-Bisim = -0.0825`, `CF-JEPA = +0.1148`).
 
 ## Mandatory Scientific Integrity & Honesty Guardrails Enforced
-- 1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 18.1x GD vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).
+- 1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3) vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).
 - 2. True Compute: Report v3.1 true 2,443,520 encoder frames (S1.1 VIB + S2B) alongside T_COMPUTE 3,840,000-frame / 3x wall-clock baselines.
-- 3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading minor PointMaze GD 0.72->0.65 & Scene cube0 variance).
+- 3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading 5-seed PointMaze CEM-final (52.0%->41.0%), 3-seed T2 GD (75.0%->70.0%), Scene cube0 (+0.172->-0.292), and DROID k10 ΔXYZ (-0.156->-0.373)).
 - 4. T5B Manipulation: Always report T5A GT-state ceilings (92%/86%/87.5%) and disclose Cube-Double vs JEPA-Bisim paired p=0.174 / Welch p=0.056 and Scene fixed-mechanism reachability vs mobile cube 38.3% vs 0-10%.
 - 5. T4B OOD Limitations: Disclose PointMaze ood_procedural_shapes drop (20.0% CEM due to moving geometric discs mimicking the sphere agent) and Cube-Single OOD arm_xyz shift (0.33-0.69 vs 0.91-0.94).
 - 6. T2 Ablations: Report neutral no_kurtosis_all on PointMaze (0.767 vs 0.700) and subtle no_parseval_ync trade-off alongside massive collapses of no_step11_vib, no_s12_prototypes, true_skip_s2a, and no_kinematic_comp.

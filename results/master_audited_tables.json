@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T21:03:40.879632+00:00",
+  "generated_utc": "2026-12-18T21:23:17.018691+00:00",
   "manifest_file": "/home/agentic_works/video-studio/projects/vit-fcg-jepa-release/results/manifest_sha256.json",
   "efficiency_and_parity": {
     "v31_params_2d": 1154560,
@@ -24,7 +24,7 @@
         675.203
       ]
     },
-    "t1_fs5_disclosure": "T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 18.1x GD speedups."
+    "t1_fs5_disclosure": "T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3)."
   },
   "table1_main_5seed_dinov2_davis": {
     "pointmaze_medium_davis": {
@@ -171,7 +171,7 @@
         },
         "vit_fcg_jepa_v3": {
           "params": 1154560,
-          "true_encoder_frames": 1568000,
+          "true_encoder_frames": 2443520,
           "train_time_sec": {
             "mean": 150.3406,
             "std": 0.6401,
@@ -1434,7 +1434,7 @@
         },
         "vit_fcg_jepa_v3": {
           "params": 1154944,
-          "true_encoder_frames": 1568000,
+          "true_encoder_frames": 2443520,
           "train_time_sec": {
             "mean": 160.889,
             "std": 3.221,
@@ -2543,7 +2543,7 @@
         },
         "vit_fcg_jepa_v3": {
           "params": 1154944,
-          "true_encoder_frames": 1568000,
+          "true_encoder_frames": 2443520,
           "train_time_sec": {
             "mean": 159.4964,
             "std": 0.3984,
@@ -3762,7 +3762,7 @@
         },
         "vit_fcg_jepa_v3": {
           "params": 1154944,
-          "true_encoder_frames": 1568000,
+          "true_encoder_frames": 2443520,
           "train_time_sec": {
             "mean": 163.2552,
             "std": 0.6656,
@@ -30378,9 +30378,9 @@
     "total_elapsed_sec": 1004.37
   },
   "honesty_guardrails_enforced": [
-    "1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 18.1x GD vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).",
+    "1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3) vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).",
     "2. True Compute: Report v3.1 true 2,443,520 encoder frames (S1.1 VIB + S2B) alongside T_COMPUTE 3,840,000-frame / 3x wall-clock baselines.",
-    "3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading minor PointMaze GD 0.72->0.65 & Scene cube0 variance).",
+    "3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading 5-seed PointMaze CEM-final (52.0%->41.0%), 3-seed T2 GD (75.0%->70.0%), Scene cube0 (+0.172->-0.292), and DROID k10 \u0394XYZ (-0.156->-0.373)).",
     "4. T5B Manipulation: Always report T5A GT-state ceilings (92%/86%/87.5%) and disclose Cube-Double vs JEPA-Bisim paired p=0.174 / Welch p=0.056 and Scene fixed-mechanism reachability vs mobile cube 38.3% vs 0-10%.",
     "5. T4B OOD Limitations: Disclose PointMaze ood_procedural_shapes drop (20.0% CEM due to moving geometric discs mimicking the sphere agent) and Cube-Single OOD arm_xyz shift (0.33-0.69 vs 0.91-0.94).",
     "6. T2 Ablations: Report neutral no_kurtosis_all on PointMaze (0.767 vs 0.700) and subtle no_parseval_ync trade-off alongside massive collapses of no_step11_vib, no_s12_prototypes, true_skip_s2a, and no_kinematic_comp.",

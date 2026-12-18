@@ -293,7 +293,13 @@ def build_manifest_and_master_truth() -> Dict[str, Any]:
             sm = _get_env_summary(env_key, m)
             r: Dict[str, Any] = {
                 "params": int(sm["total_trainable_params"]),
-                "true_encoder_frames": int(sm.get("total_true_encoder_frames", sm.get("total_encoder_frames", 0))),
+                "true_encoder_frames": int(
+                    sm.get(
+                        "total_true_encoder_frames",
+                        int(sm.get("total_encoder_frames", 0))
+                        + (int(v31_pm_sm["s11_vib_encoder_frames"]) if m == "vit_fcg_jepa_v3" else 0),
+                    )
+                ),
                 "train_time_sec": sm["train_time_sec"],
                 "unseen_xvid_inv": sm["unseen_xvid_inv"],
                 "unseen_null_drift": sm["unseen_null_drift"],
@@ -429,7 +435,7 @@ def build_manifest_and_master_truth() -> Dict[str, Any]:
             "matched_phase7_gd_speedup_vs_official": matched_gd_speedup_vs_official,
             "matched_phase5_cem_speedup_vs_115m_dinowm": matched_cem_speedup_vs_115m,
             "t1_fs5_cem_ms_per_env_step": t1["pointmaze_medium_davis"]["summary"]["cem_plan_ms_per_env_step"],
-            "t1_fs5_disclosure": "T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 18.1x GD speedups.",
+            "t1_fs5_disclosure": "T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3).",
         },
         "table1_main_5seed_dinov2_davis": table1_envs,
         "table2_clean_verification": {
@@ -507,9 +513,9 @@ def build_manifest_and_master_truth() -> Dict[str, Any]:
         },
         "table10_preflight_math_v31": pf31,
         "honesty_guardrails_enforced": [
-            "1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 18.1x GD vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).",
+            "1. Speedup: Cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3) vs 19.85M Official DINO-WM (NEVER T1 fs=5's 69.7x without disclosing T1's 4x larger CEM budget).",
             "2. True Compute: Report v3.1 true 2,443,520 encoder frames (S1.1 VIB + S2B) alongside T_COMPUTE 3,840,000-frame / 3x wall-clock baselines.",
-            "3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading minor PointMaze GD 0.72->0.65 & Scene cube0 variance).",
+            "3. v3 vs v3.1 Trade-off: Explicitly report both v3 and v3.1 (v3.1 restores k_nc=16/16 across DAVIS & DROID and lifts Scene drawer/btn0 + DROID retrieval 28.07cm, while trading 5-seed PointMaze CEM-final (52.0%->41.0%), 3-seed T2 GD (75.0%->70.0%), Scene cube0 (+0.172->-0.292), and DROID k10 ΔXYZ (-0.156->-0.373)).",
             "4. T5B Manipulation: Always report T5A GT-state ceilings (92%/86%/87.5%) and disclose Cube-Double vs JEPA-Bisim paired p=0.174 / Welch p=0.056 and Scene fixed-mechanism reachability vs mobile cube 38.3% vs 0-10%.",
             "5. T4B OOD Limitations: Disclose PointMaze ood_procedural_shapes drop (20.0% CEM due to moving geometric discs mimicking the sphere agent) and Cube-Single OOD arm_xyz shift (0.33-0.69 vs 0.91-0.94).",
             "6. T2 Ablations: Report neutral no_kurtosis_all on PointMaze (0.767 vs 0.700) and subtle no_parseval_ync trade-off alongside massive collapses of no_step11_vib, no_s12_prototypes, true_skip_s2a, and no_kinematic_comp.",
@@ -754,7 +760,7 @@ def write_master_latex(M: Dict[str, Any]) -> None:
         "% --- TABLE 1: Main 5-Seed DINOv2 DAVIS-2017 World-Model Shootout ---",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{\\textbf{Main 5-Seed Distracting OGBench-3D (DAVIS-2017) World-Model Benchmark (Frozen DINOv2 ViT-S/14).} Zero proprioception, zero rewards during training, strictly held-out 30-clip DAVIS test split, identical probe SHA-256 and deterministic task initializations. Latency speedup is measured on the exact matched Phase-7 MPC planner ($70.5\\times$ CEM / $18.1\\times$ GD vs.\\ $19.85$M Official DINO-WM).}",
+        "\\caption{\\textbf{Main 5-Seed Distracting OGBench-3D (DAVIS-2017) World-Model Benchmark (Frozen DINOv2 ViT-S/14).} Zero proprioception, zero rewards during training, strictly held-out 30-clip DAVIS test split, identical probe SHA-256 and deterministic task initializations. Latency speedup is measured on the exact matched Phase-7 MPC planner ($70.5\\times$ CEM / $17.77\\times$ GD for v3.1; $18.1\\times$ GD for v3 vs.\\ $19.85$M Official DINO-WM).}",
         "\\label{tab:main_davis_5seed}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{l r c c c c c c c c}",

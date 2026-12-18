@@ -97,7 +97,7 @@ def run_stage(stage: str, dry_run: bool = False) -> None:
         "a": [
             ("run_phase5_final_5seed.py", []),
             ("run_phase6_v3_5seed.py", []),
-            ("run_phase6_v31_5seed.py", []),
+            ("run_phase6_v31_5seed.py", ["--part", "davis"]),
         ],
         "b": [
             ("download_stage_bc_assets.py", []),
@@ -108,7 +108,7 @@ def run_stage(stage: str, dry_run: bool = False) -> None:
         "c": [
             ("download_stage_bc_assets.py", []),
             ("run_phase8_droid_real.py", []),
-            ("run_phase6_v31_5seed.py", ["--droid-only"]),
+            ("run_phase6_v31_5seed.py", ["--part", "droid"]),
         ],
         "stress": [
             ("run_batch1_gates.py", []),
