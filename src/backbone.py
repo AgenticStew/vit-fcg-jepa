@@ -18,7 +18,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 DINOV2_MODEL_NAME = "vit_small_patch14_reg4_dinov2.lvd142m"
-VJEPA2_LOCAL_PATH = "/tmp/vit_fcg_cache/vjepa2_vitl"
+VJEPA2_LOCAL_PATH = os.environ.get("VJEPA2_LOCAL_PATH", "/tmp/vit_fcg_cache/vjepa2_vitl")
 VJEPA2_HF_REPO = "facebook/vjepa2-vitl-fpc64-256"
 NUM_PATCH_TOKENS = 256
 PATCH_GRID_SIZE = (16, 16)

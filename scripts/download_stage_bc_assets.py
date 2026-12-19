@@ -32,7 +32,7 @@ def main() -> None:
     if target in ("all", "vjepa2"):
         if check_free_gb() < 2.2:
             raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for V-JEPA 2")
-        vjepa_dir = Path("/tmp/vit_fcg_cache/vjepa2_vitl")
+        vjepa_dir = Path(os.environ.get("VJEPA2_LOCAL_PATH", "/tmp/vit_fcg_cache/vjepa2_vitl"))
         vjepa_dir.mkdir(parents=True, exist_ok=True)
         print("Downloading facebook/vjepa2-vitl-fpc64-256...", flush=True)
         snapshot_download(
@@ -50,7 +50,7 @@ def main() -> None:
     if target in ("all", "droid"):
         if check_free_gb() < 1.5:
             raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for droid_100")
-        droid_dir = Path("/tmp/vit_fcg_cache/droid_100")
+        droid_dir = Path(os.environ.get("DROID_ROOT", "/tmp/vit_fcg_cache/droid_100"))
         droid_dir.mkdir(parents=True, exist_ok=True)
         print("Downloading lerobot/droid_100 (meta + parquet + exterior_image_1_left)...", flush=True)
         snapshot_download(

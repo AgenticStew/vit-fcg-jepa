@@ -1,4 +1,4 @@
-# Tested on NVIDIA RTX 5090 (CUDA 12.8, Python 3.12, PyTorch 2.7.1)
+# Tested on NVIDIA RTX 5090 (CUDA 12.8, Python 3.11, PyTorch 2.7.1)
 torch>=2.5.0
 timm>=1.0.20
 transformers>=4.48.0

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import shutil
 import subprocess
 import time
@@ -34,7 +35,7 @@ from src.backbone import FrozenDINOv2
 from src.baselines_3d import CFJEPA3DWorldModel, DinoWM3DModel
 from src.eval_mpc_3d import UnifiedPlannerModelView
 
-DROID_ROOT = Path("/tmp/vit_fcg_cache/droid_100")
+DROID_ROOT = Path(os.environ.get("DROID_ROOT", "/tmp/vit_fcg_cache/droid_100"))
 FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 VIDEO_REL_PATH = "videos/observation.images.exterior_image_1_left/chunk-000/file-000.mp4"
 PARQUET_REL_PATH = "data/chunk-000/file-000.parquet"

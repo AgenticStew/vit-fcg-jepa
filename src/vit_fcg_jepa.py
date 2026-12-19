@@ -1,29 +1,30 @@
 """ViT-FCG-JEPA: Unified Domain-General Kronecker-Factorized Causal-Geometric JEPA.
 
 Audited 3-Stage Architecture (ZERO moving-BG shortcuts, ZERO env-specific heuristics):
-- Stage 1.0: Per-patch mean mu_p, exact 384x384 reduced-rank ZCA (lam > 1e-4 * lam_max,
-             storing W_D and W_D_inv), spatial demeaning X_ring, median-patch shot-cut gate w_t^cut.
+- Stage 1.0: Per-patch mean mu_p, exact D x D (384D / 1024D) reduced-rank ZCA (lam > 1e-4 * lam_max,
+             storing W_D and W_D_inv), spatial demeaning X_tilde / X_ring, median-patch shot-cut gate w_t^cut.
 - Stage 1.1: Split-half disjoint-episode spatial-first VIB inverse-dynamics encoder (d_inv=16, sigma_ib=0.15)
              with [c_t, c_{t+k}, c_{t+k}-c_t] heads (k in {1,3}, encoding pose + gripper hold state),
-             zero-action linear gauge alignment R_{2->1}, active VIB eigenmodes, and best head q*.
+             action-free affine Ridge gauge alignment (R_{2->1}, b_{2->1}), active VIB eigenmodes, and best head q*.
 - Stage 1.2: Unified domain-general causal discovery (100% identical on Clean & DAVIS):
-             (a) Factorized cross-fitted RFF-bilinear Ridge Delta_hat^(k) (k in {1,3,12}, poly-6 DINOv2
-                 global-attention ripple projected out) -> untruncated V_sem_init (cap 96);
+             (a) Factorized cross-fitted RFF-bilinear Ridge Delta_hat^(k) (k in {1,3,12}, degree-<=2 spatial
+                 polynomial ripple projected out of W_a) -> truncated-SVD V_sem_init (cap 96, union cap 112);
              (b) Post-Contact Arrival/Departure Token Harvest + 3-iter Hard-Negative Contrastive LDA +
                  Arm-Residualized Contact-Locality filter + Self-Verifying Balanced Fisher Multi-Instance
-                 Split + 16x episode-permutation causal gate;
+                 Split + 16x episode-permutation causal gate + Pass-2 residual causal pursuit;
              (c) Arm-Excluded Lag-12 Persistent Causal Local Sites (sqrt(N)-scaled z-gate, eff>3.0,
-                 3x3 NMS, Post-Contact Arm-Absent Persistence, arm-residualized 16x causal gate).
-- Stage 1.3: LIVE strict zero-Tikhonov Theorem-1 ZCA (lam > 0.002 * lam_max) -> LIVE Round-1 & Round-2
-             Causal Closure Wiener -> y_ctrl (r_active <= 64), kurtosis alpha_i, top-64 y_nc, and
-             crisp unsupervised Stage-1 background mask bg_mask_s1 (arm_occ U proto peaks U sites, 3x3 dilated).
-- Stage 2A:  Pure vector-space geodesic-contact shaping G_geo(y_ctrl) -> z in R^64, 0.0-skip topo dec,
-             kurtosis alpha_i, one-sided CAP-Reg, VelocityDualBranchPredictor, Stasis Overshoot.
-- Stage 2B:  Zero-shot unseen-video amortization into pure buffer-free NullSinkPatchAdapter +
-             VelocityDualBranchPredictor via 3-donor smooth bg CutMix + V_sem_full^perp global shift +
-             Theorem-3 norm-preserving full-patch P_perp noise (sigma_fg=0.22, sigma_bg=0.95) + local
-             P_perp consistency + null-sink bg-attn suppression + Parseval y_nc orth + late detached
-             clean predictor co-adaptation + explicit `del` of all auxiliaries.
+                 3x3 NMS, Post-Contact Arm-Absent Persistence, moving-event site merging, 16x causal gate).
+- Stage 1.3: LIVE strict zero-Tikhonov Theorem-1 state ZCA (lam > 0.002 * lam_max) -> LIVE Round-1 & Round-2
+             Causal Closure Wiener -> y_ctrl = [y_obj, y_emb] (r_active <= 64), kurtosis alpha_i, unwhitened
+             2-condition y_nc guard (k_nc <= 64), and crisp Stage-1 background mask bg_mask_s1.
+- Stage 2A:  Pure vector-space geodesic-contact shaping G_geo(y_ctrl) -> z_geo in R^{48/52} (rank-matched
+             d_obj = min(24, max(4, r_obj)) when r_obj > 0), 0.0-skip topo dec, kurtosis alpha_i,
+             one-sided CAP-Reg, VelocityDualBranchPredictor, calibrated Stasis Overshoot.
+- Stage 2B:  Zero-shot unseen-video amortization into Stage-1-buffer-free NullSinkPatchAdapter +
+             VelocityDualBranchPredictor via 3-donor smooth bg CutMix + factored O(d_c r_sem) Theorem-3
+             norm-preserving full-patch P_perp noise (sigma_fg=0.12, sigma_bg=0.95) + local P_perp
+             consistency + null-sink bg-attn suppression + z_geo-orthogonalized Parseval y_nc orth +
+             dormant-object stasis + late detached clean predictor co-adaptation + explicit `del` of auxiliaries.
 """
 
 from __future__ import annotations
