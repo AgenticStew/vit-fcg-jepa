@@ -1,6 +1,6 @@
 # ViT-FCG-JEPA v3.1 — Master Audited Experimental Tables (Single Source of Truth)
 
-- **Generated (UTC):** `2026-12-19T08:48:10.684402+00:00`
+- **Generated (UTC):** `2026-12-19T08:59:49.299359+00:00`
 - **SHA-256 Manifest:** `results/manifest_sha256.json`
 - **Test-Time Params:** `v3.1 = 1,154,560` (2D) / `1,154,944` (5D) vs `Official DINO-WM = 19,848,262` (`17.19×` smaller, `0` test-time auxiliaries).
 - **True Training Compute:** `v3.1 = 2,443,520` true encoder frames (`S1.1 VIB 875,520 + S2B 1,568,000`) vs Phase-5 compact baselines `1,433,600` frames & `T_COMPUTE` baselines `3,840,000` frames (`1.57×` MORE frames / `3×` wall-clock).

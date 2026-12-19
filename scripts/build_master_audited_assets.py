@@ -917,7 +917,7 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
         ("vit_fcg_jepa_v31", 11.2, 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["mean"], 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["std"], "v3.1 (V-JEPA 2 1024D)", "D", 105, (12, 12), None),
         ("ac_mtm", t1pm["ac_mtm"]["cem_ms_per_step"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["std"], "AC-MTM (1.15M)", "s", 75, (11, 3), None),
         ("cf_jepa", t1pm["cf_jepa"]["cem_ms_per_step"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["std"], "CF-JEPA (1.15M)", "^", 75, (11, -2), None),
-        ("dino_wm", t1pm["dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["std"], "DINO-WM (1.15M)", "X", 75, (64.0, 28.5), "data"),
+        ("dino_wm", t1pm["dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["std"], "DINO-WM (1.15M)", "X", 75, (92.0, 27.5), "data"),
         ("sigreg", t1pm["sigreg"]["cem_ms_per_step"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["std"], "SIGReg / Slow SVReg", "P", 70, (48.0, -3.8), "data"),
         ("jepa_bisim", t1pm["jepa_bisim"]["cem_ms_per_step"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["std"], "JEPA-Bisim", "v", 70, (14.8, -7.2), "data"),
         ("official_dino_wm", t1pm["official_dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["std"], "Official DINO-WM\n(19.85M, matched)", "s", 115, (-10, 18), "right"),
@@ -927,7 +927,7 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
         ax.errorbar(x, y, yerr=yerr, fmt="none", ecolor=COL[mk], elinewidth=1.3, capsize=3, alpha=0.8, zorder=2)
         ax.scatter(x, y, s=sz, c=COL[mk], marker=marker, edgecolors=ec, linewidths=1.1, zorder=4)
         if coord_mode == "data":
-            rad = 0.14 if mk == "dino_wm" else (-0.22 if mk == "sigreg" else 0.16)
+            rad = -0.24 if mk == "dino_wm" else (-0.22 if mk == "sigreg" else 0.16)
             ax.annotate(
                 txt,
                 xy=(x, y),
@@ -959,8 +959,8 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
     # Shade T_COMPUTE 3.84M-frame band
     tc_vals = [100 * tcpm[m]["cem_ever_success_rate"]["mean"] for m in ("ac_mtm", "cf_jepa", "jepa_bisim", "sigreg")]
     ax.axhspan(min(tc_vals), max(tc_vals), xmin=0.0, xmax=0.35, color="#AAAAAA", alpha=0.14, zorder=1)
-    ax.text(10.5, max(tc_vals) + 1.5, f"3.84M-frame baselines: {min(tc_vals):.1f}–{max(tc_vals):.1f}%",
-            fontsize=7.3, color="#555555", style="italic")
+    ax.text(10.5, max(tc_vals) + 1.1, f"3.84M-frame baselines: {min(tc_vals):.1f}–{max(tc_vals):.1f}%",
+            fontsize=6.9, color="#555555", style="italic")
 
     # Annotate 70.5x matched speedup arrow
     ax.annotate("", xy=(t1pm["vit_fcg_jepa_v31"]["cem_ms_per_step"]["mean"] * 1.15, 86),
@@ -1062,7 +1062,7 @@ def make_fig2_architecture() -> None:
     box(18.0, 2.8, 17.5, 16.4, "1.2 Residual Causal Pursuit", "Pass-1: Action-RFF Ridge\n$(k \\in \\{1,3,12\\})$ + 16$\\times$ Perm.\nWiener + Fisher Split +\nMoving-Event Site Merge\nPass-2: Residual $R_t^{(1)}$\nPursuit $\\rightarrow V_{\\mathrm{sem}}$, Protos/Sites", "#FFFFFF", "#0072B2", ls_b=1.38)
 
     # Stage 1.3 (accurate Clean k_nc qualification + 2-condition guard layered atop 16x perm Wiener)
-    box(37.5, 7.2, 17.2, 22.8, "1.3 Unsupervised Partition\n& 2-Cond. $y_{\\mathrm{nc}}$ Guard", "Embodiment $h_{\\mathrm{emb}}$ vs.\nArm-Residualized $h_{\\mathrm{obj}}$\nTheorem-1 Zero-Tikhonov\nZCA $\\rightarrow [y_{\\mathrm{obj}}, y_{\\mathrm{emb}}]$\n\nUnwhitened 2-Cond. Guard\n($f_{\\mathrm{dyn}}>0.05 \\wedge R^2_{\\mathrm{oof}}>0.10$)\n+ 16$\\times$ Perm. Wiener $\\rightarrow y_{\\mathrm{nc}}$\n($k_{\\mathrm{nc}}$=14–19 DAVIS/DROID;\n0 Clean Scene & 2/3 PM)", "#FFFFFF", "#0072B2", fs_b=6.5, ls_b=1.35, title_lines=2)
+    box(37.5, 7.2, 17.2, 22.8, "1.3 Unsupervised Partition\n& 2-Cond. $y_{\\mathrm{nc}}$ Guard", "Embodiment $h_{\\mathrm{emb}}$ vs.\nArm-Residualized $h_{\\mathrm{obj}}$\nTheorem-1 Zero-Tikhonov\nZCA $\\rightarrow [y_{\\mathrm{obj}}, y_{\\mathrm{emb}}]$\n\nUnwhitened 2-Cond. Guard\n($f_{\\mathrm{dyn}}>0.05 \\wedge R^2_{\\mathrm{oof}}>0.10$)\n+ 16$\\times$ Perm. Wiener $\\rightarrow y_{\\mathrm{nc}}$\n($k_{\\mathrm{nc}}$=14–19 DAVIS/DROID;\n0 Clean Manip & 2/3 PM)", "#FFFFFF", "#0072B2", fs_b=6.5, ls_b=1.35, title_lines=2)
 
     # Stage 2A
     box(59.3, 7.2, 13.9, 22.8, "Rank-Matched\nGeodesic Chart", "If $r_{\\mathrm{obj}}>0$:\n$G_{\\mathrm{obj}}(y_{\\mathrm{obj}})\\to z_{\\mathrm{obj}}$\n$G_{\\mathrm{emb}}(y_{\\mathrm{emb}})\\to z_{\\mathrm{emb}}$\n(0-skip nonlinear\nTopoDecoder +\nKurtosis $\\alpha_i$ +\nStasis Overshoot)\n$\\rightarrow z_{\\mathrm{geo}}$", "#FFFFFF", "#E69F00", ls_b=1.38, title_lines=2)

@@ -21,8 +21,8 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
-DEFAULT_DAVIS_ZIP = "/tmp/DAVIS-2017-trainval-480p.zip"
-DEFAULT_DAVIS_ROOT = "/tmp/vit_fcg_cache/davis224"
+DEFAULT_DAVIS_ZIP = os.environ.get("DAVIS_ZIP", "/tmp/DAVIS-2017-trainval-480p.zip")
+DEFAULT_DAVIS_ROOT = os.environ.get("DAVIS_ROOT", "/tmp/vit_fcg_cache/davis224")
 TARGET_SIZE = 224
 JPEG_QUALITY = 92
 
