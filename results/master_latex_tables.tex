@@ -73,7 +73,7 @@
 \newcommand{\TabMainDavis}{%
 \begin{table}[!htb]
 \centering
-\caption{\textbf{Main 5-Seed Distracting OGBench-3D (DAVIS-2017) World-Model Benchmark (Frozen DINOv2 ViT-S/14).} Zero proprioception, zero rewards, strictly held-out 30-clip DAVIS test split, cross-video goal mismatch, identical probe SHA-256 and deterministic task initializations ($100$ CEM + $100$ GD PointMaze rollouts/method). Latency is measured on the exact matched Phase-7 MPC planner ($\SpeedupCEMOfficial$ CEM / $\SpeedupGDOfficial$ GD vs.\ $19.85$M Official DINO-WM for v3.1; $\SpeedupGDOfficialVthree$ GD for v3). Bold denotes the best value per column. Full per-environment tables with all $p$-values appear in Appendix~\ref{app:full_tables}.}
+\caption{\textbf{Main 5-Seed Distracting OGBench-3D (DAVIS-2017) World-Model Benchmark (Frozen DINOv2 ViT-S/14).} Zero proprioception, zero rewards, strictly held-out 30-clip DAVIS test split, cross-video goal mismatch, identical probe SHA-256 and deterministic task initializations ($100$ CEM + $100$ GD PointMaze rollouts/method). Latency is measured on the exact matched Phase-7 MPC planner ($\SpeedupCEMOfficial$ CEM / $\SpeedupGDOfficial$ GD vs.\ $19.85$M Official DINO-WM for v3.1; $\SpeedupGDOfficialVthree$ GD for v3). Bold denotes the best performance metric per column. Full per-environment tables with all $p$-values appear in Appendix~\ref{app:full_tables}.}
 \label{tab:main_davis_5seed}
 \setlength{\tabcolsep}{3.0pt}
 \scriptsize
@@ -127,7 +127,7 @@ Official DINO-WM (19.85M, native \texttt{fs=5})$^*$ & $55.0 \pm 13.2$ & $50.0 \p
 \newcommand{\TabTCompute}{%
 \begin{table}[t]
 \centering
-\caption{\textbf{Compute-Matched Control ($T_{\mathrm{COMPUTE}}$, $N{=}3$ seeds): $3.84$M-Frame / $3\times$ Wall-Clock Baselines vs.\ $2.44$M-Frame v3.1.} Even when compact baselines train for $7{,}500$ steps ($\TComputeFramesBase$ encoder frames---$1.57\times$ \emph{more} true encoder frames than v3.1's $\TrueFramesOurs$ total including Stage~1.1 VIB, matching or exceeding v3.1's wall-clock), distractor capture persists across every baseline. Bold denotes the best value per column.}
+\caption{\textbf{Compute-Matched Control ($T_{\mathrm{COMPUTE}}$, $N{=}3$ seeds): $3.84$M-Frame / $3\times$ Wall-Clock Baselines vs.\ $2.44$M-Frame v3.1.} Even when compact baselines train for $7{,}500$ steps ($\TComputeFramesBase$ encoder frames---$1.57\times$ \emph{more} true encoder frames than v3.1's $\TrueFramesOurs$ total including Stage~1.1 VIB, matching or exceeding v3.1's wall-clock), distractor capture persists across every baseline. Bold denotes the best performance metric per column.}
 \label{tab:t_compute}
 \setlength{\tabcolsep}{4.0pt}
 \scriptsize
@@ -276,7 +276,7 @@ w/o Innovation-Kurtosis Weights$^*$ & $76.7 \pm 2.9$ & $73.3 \pm 12.6$ & $0.186$
 \newcommand{\TabVjepaTwo}{%
 \begin{table}[!htb]
 \centering
-\caption{\textbf{Backbone Generality on Meta's Frozen \texttt{V-JEPA 2 ViT-L/16} ($1024$D tokens, $N{=}5$ seeds, $T_6$).} Zero hyperparameter changes from DINOv2 ($1.318$M params on 2D PointMaze / $1.319$M on 5D Cube-Single). On PointMaze-DAVIS, v3.1 matches its DINOv2 planning accuracy ($\VjepaPMCEM$ CEM / $\VjepaPMGD$ GD, all $p_{\mathrm{rel}} \le 0.010$). On Cube-Single-DAVIS, V-JEPA~2's coarser video patch resolution lowers v3.1's dormant cube $R^2$ ($\VjepaCSDormC \pm 0.326$, borderline vs.\ AC-MTM $p_{\mathrm{rel}}{=}0.057$ and JEPA-Bisim $p_{\mathrm{rel}}{=}0.070$), and $1024$D Stage-1/Stage-2B multi-object ops increase total training wall-clock to $\VjepaCSTimeSec$s ($360$s S1 + $15$s S2A + $495$s S2B). Bold denotes the best value per column.}
+\caption{\textbf{Backbone Generality on Meta's Frozen \texttt{V-JEPA 2 ViT-L/16} ($1024$D tokens, $N{=}5$ seeds, $T_6$).} Zero hyperparameter changes from DINOv2 ($1.318$M params on 2D PointMaze / $1.319$M on 5D Cube-Single). On PointMaze-DAVIS, v3.1 matches its DINOv2 planning accuracy ($\VjepaPMCEM$ CEM / $\VjepaPMGD$ GD, all $p_{\mathrm{rel}} \le 0.010$). On Cube-Single-DAVIS, V-JEPA~2's coarser video patch resolution lowers v3.1's dormant cube $R^2$ ($\VjepaCSDormC \pm 0.326$, borderline vs.\ AC-MTM $p_{\mathrm{rel}}{=}0.057$ and JEPA-Bisim $p_{\mathrm{rel}}{=}0.070$), and $1024$D Stage-1/Stage-2B multi-object ops increase total training wall-clock to $\VjepaCSTimeSec$s ($360$s S1 + $15$s S2A + $495$s S2B). Bold denotes the best performance metric per column.}
 \label{tab:t6_vjepa2}
 \setlength{\tabcolsep}{3.2pt}
 \scriptsize
@@ -298,7 +298,7 @@ SIGReg & $3.0 \pm 4.5$ & $2.0 \pm 2.7$ & $0.0002$ / $<10^{-4}$ & $-0.954 \pm 0.4
 \newcommand{\TabDroid}{%
 \begin{table}[t]
 \centering
-\caption{\textbf{Real-World Franka Panda Robot Video (\texttt{lerobot/droid\_100}: $100$ episodes, $32{,}212$ frames @ 15fps, $47$ language tasks, 5-fold episode-disjoint CV).} All 8 models run $100\%$ unmodified (zero DROID tuning; $\ParamsOursSevenD$ params for 7D actions). Null references: frozen DINOv2 PCA-64 retrieval $\DroidRetrPcaCm$~cm (\texttt{ep\_id}$=1.000$), random retrieval $33.20$~cm, oracle GT-state \texttt{ep\_id} floor $\DroidGTFloorEpID$, action-only dead reckoning $k{=}10$ $\Delta\mathrm{XYZ}$ $R^2=\DroidDeadReckKTen$. Bold denotes the best value per column. v3.1 achieves the lowest cross-episode pose retrieval error ($\DroidRetrOursCm$~cm, $\#1$ of $8$), while honestly losing open-loop $\Delta\mathrm{XYZ}$ rollout $R^2$ to CF-JEPA/JEPA-Bisim due to uncalibrated multi-view camera extrinsics and over-partitioned \texttt{obj\_dim} (Fold-0 diagnostic: $\texttt{obj\_dim}{=}0$ lifts $k{=}10$ $\Delta\mathrm{XYZ}$ from $\DroidDiagDefKTen$ to $\DroidDiagObjZeroKTen$).}
+\caption{\textbf{Real-World Franka Panda Robot Video (\texttt{lerobot/droid\_100}: $100$ episodes, $32{,}212$ frames @ 15fps, $47$ language tasks, 5-fold episode-disjoint CV).} All 8 models run $100\%$ unmodified (zero DROID tuning; $\ParamsOursSevenD$ params for 7D actions). Null references: frozen DINOv2 PCA-64 retrieval $\DroidRetrPcaCm$~cm (\texttt{ep\_id}$=1.000$), random retrieval $33.20$~cm, oracle GT-state \texttt{ep\_id} floor $\DroidGTFloorEpID$, action-only dead reckoning $k{=}10$ $\Delta\mathrm{XYZ}$ $R^2=\DroidDeadReckKTen$. Bold denotes the best performance metric per column. v3.1 achieves the lowest cross-episode pose retrieval error ($\DroidRetrOursCm$~cm, $\#1$ of $8$), while honestly losing open-loop $\Delta\mathrm{XYZ}$ rollout $R^2$ to CF-JEPA/JEPA-Bisim due to uncalibrated multi-view camera extrinsics and over-partitioned \texttt{obj\_dim} (Fold-0 diagnostic: $\texttt{obj\_dim}{=}0$ lifts $k{=}10$ $\Delta\mathrm{XYZ}$ from $\DroidDiagDefKTen$ to $\DroidDiagObjZeroKTen$).}
 \label{tab:droid100}
 \setlength{\tabcolsep}{3.5pt}
 \scriptsize

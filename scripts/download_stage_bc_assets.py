@@ -10,8 +10,15 @@ from pathlib import Path
 from huggingface_hub import snapshot_download
 
 
-def check_free_gb(path: str = "/tmp") -> float:
-    usage = shutil.disk_usage(path)
+def _existing_mount_parent(path: Path) -> Path:
+    cur = path.resolve()
+    while not cur.exists() and cur.parent != cur:
+        cur = cur.parent
+    return cur
+
+
+def check_free_gb(path: Path) -> float:
+    usage = shutil.disk_usage(_existing_mount_parent(path))
     return usage.free / (1024 ** 3)
 
 
@@ -27,12 +34,13 @@ def main() -> None:
     parser.add_argument("target", nargs="?", choices=["all", "vjepa2", "droid"], default="all")
     args = parser.parse_args()
     target = args.target
-    print(f"Initial free disk on /tmp: {check_free_gb():.2f} GB", flush=True)
 
     if target in ("all", "vjepa2"):
-        if check_free_gb() < 2.2:
-            raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for V-JEPA 2")
         vjepa_dir = Path(os.environ.get("VJEPA2_LOCAL_PATH", "/tmp/vit_fcg_cache/vjepa2_vitl"))
+        free_gb = check_free_gb(vjepa_dir)
+        print(f"Free disk on target mount for {vjepa_dir}: {free_gb:.2f} GB", flush=True)
+        if free_gb < 2.2:
+            raise RuntimeError(f"Insufficient disk space ({free_gb:.2f} GB) at {_existing_mount_parent(vjepa_dir)} for V-JEPA 2")
         vjepa_dir.mkdir(parents=True, exist_ok=True)
         print("Downloading facebook/vjepa2-vitl-fpc64-256...", flush=True)
         snapshot_download(
@@ -43,14 +51,16 @@ def main() -> None:
         )
         print(
             f"V-JEPA 2 ready at {vjepa_dir} ({dir_size_mb(vjepa_dir):.1f} MB). "
-            f"Free: {check_free_gb():.2f} GB",
+            f"Free: {check_free_gb(vjepa_dir):.2f} GB",
             flush=True,
         )
 
     if target in ("all", "droid"):
-        if check_free_gb() < 1.5:
-            raise RuntimeError(f"Insufficient disk space ({check_free_gb():.2f} GB) for droid_100")
         droid_dir = Path(os.environ.get("DROID_ROOT", "/tmp/vit_fcg_cache/droid_100"))
+        free_gb = check_free_gb(droid_dir)
+        print(f"Free disk on target mount for {droid_dir}: {free_gb:.2f} GB", flush=True)
+        if free_gb < 1.5:
+            raise RuntimeError(f"Insufficient disk space ({free_gb:.2f} GB) at {_existing_mount_parent(droid_dir)} for droid_100")
         droid_dir.mkdir(parents=True, exist_ok=True)
         print("Downloading lerobot/droid_100 (meta + parquet + exterior_image_1_left)...", flush=True)
         snapshot_download(
@@ -67,7 +77,7 @@ def main() -> None:
         parqs = list((droid_dir / "data").rglob("*.parquet"))
         print(
             f"DROID-100 ready at {droid_dir} ({dir_size_mb(droid_dir):.1f} MB, "
-            f"{len(parqs)} parquets, {len(mp4s)} mp4s). Free: {check_free_gb():.2f} GB",
+            f"{len(parqs)} parquets, {len(mp4s)} mp4s). Free: {check_free_gb(droid_dir):.2f} GB",
             flush=True,
         )
 
