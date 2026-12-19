@@ -10,7 +10,7 @@ Trains the 4 strongest compact JEPA baselines (`ac_mtm`, `cf_jepa`, `jepa_bisim`
 Computes exact paired (`df=2`) and Welch p-values comparing `v3.1` (`2.44M` true frames, seeds 0..2)
 against `3.84M`-frame `ac_mtm`, `cf_jepa`, `jepa_bisim`, and `sigreg`.
 
-Saves cleanly to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t_compute_matched.json`.
+Saves cleanly to `results/phase9_t_compute_matched.json`.
 """
 
 from __future__ import annotations
@@ -190,7 +190,7 @@ def main() -> None:
     data["seeds"] = list(SEEDS)
     data["methods"] = list(METHODS)
 
-    backbone = FrozenDINOv2(device="cuda", local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda")
 
     # --- 1. PointMaze-Medium-DAVIS (`7,500` steps = 3.84M frames) ---
     p5_pm = p5["envs"]["pointmaze_medium_davis"]

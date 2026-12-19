@@ -540,7 +540,7 @@ def load_offline_dataset(
     ep_len_p1 = int(ds["meta"]["episode_len"]) + 1
     own_bb = backbone is None
     if backbone is None:
-        backbone = FrozenDINOv2(device=device, dtype=torch.bfloat16, local_files_only=True)
+        backbone = FrozenDINOv2(device=device, dtype=torch.bfloat16)
 
     try:
         token_chunks: List[torch.Tensor] = []
@@ -593,7 +593,7 @@ def collect_offline_dataset(
 
     own_backbone = (not compact_video) and (backbone is None)
     if (not compact_video) and backbone is None:
-        backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16, local_files_only=True)
+        backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16)
 
     # Probe gt_state_names cheaply without keeping extra renderers open
     gt_names_map = {

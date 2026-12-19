@@ -33,10 +33,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 import warnings
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 warnings.filterwarnings("ignore", message=".*precision lowered by casting to float32.*")
@@ -62,7 +67,7 @@ from src.vit_fcg_jepa import (
     train_stage2b_vit_amortization,
 )
 
-RESULTS_PATH = Path(__file__).resolve().parents[1] / "results" / "preflight_math_tests.json"
+RESULTS_PATH = PROJECT_ROOT / "results" / "preflight_math_tests_v31_repro.json"
 DATASET_DIR = Path(DEFAULT_DATASET_DIR)
 
 
@@ -922,14 +927,20 @@ def run_unit_test_4(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=str, default=str(RESULTS_PATH))
+    parser = argparse.ArgumentParser(description="Run all 4 pre-flight mathematical unit tests for ViT-FCG-JEPA v3.1.")
+    parser.add_argument(
+        "--out",
+        type=str,
+        default=str(RESULTS_PATH),
+        help="Output JSON path (defaults to git-ignored results/preflight_math_tests_v31_repro.json to preserve frozen SHA-256 logs).",
+    )
+    parser.add_argument("--offline", action="store_true", help="Force local_files_only=True when loading FrozenDINOv2.")
     args = parser.parse_args()
     out_path = Path(args.out)
 
     t_all = time.perf_counter()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16, local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16, local_files_only=True if args.offline else None)
 
     u1 = run_unit_test_1(backbone)
     u2, cube_single_ds, paired_200 = run_unit_test_2(backbone)

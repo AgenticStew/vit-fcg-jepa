@@ -8,7 +8,7 @@ Zero synthetic compositing, zero proprioception, zero model modifications:
 - All 4 metric families + all 4 mandatory null/reference baselines evaluated on 100% of full
   variable-length held-out test episodes using strictly train-only Ridge probes (`lam=0.01*N_tr`).
 - Saves all raw per-fold records, split metadata, action-leakage audit, and paired/Welch p-values
-  to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase8_droid_real.json`.
+  to `results/phase8_droid_real.json`.
 """
 
 from __future__ import annotations
@@ -353,6 +353,7 @@ def main() -> None:
                     s2a_steps=1100,
                     s2b_steps=1400,
                     geo_dim=52,
+                    s1_kwargs={"use_knc_guard": False},
                     device=args.device,
                 )
             elif m == "dino_wm":

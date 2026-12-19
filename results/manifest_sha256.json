@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-18T21:23:16.931418+00:00",
-  "results_dir": "/home/agentic_works/video-studio/projects/vit-fcg-jepa-release/results",
+  "generated_utc": "2026-12-19T08:42:39.964039+00:00",
+  "results_dir": "results",
   "frozen_files": {
     "batch1_t0_t5a_droiddiag.json": {
       "bytes": 68187,

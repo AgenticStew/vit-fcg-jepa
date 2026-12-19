@@ -11,11 +11,17 @@ and transparently decodes+encodes to exact `(N, 256, 384)` bf16 FrozenDINOv2 tok
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import shutil
+import sys
 import time
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
@@ -37,6 +43,8 @@ SPECS = [
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Collect all 6 standardized offline MuJoCo play datasets.")
+    parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     bank = DAVISVideoBank(root=DEFAULT_DAVIS_ROOT)
     train_clip_ids = {bank.get_clip_id(c) for c in bank.get_split_clips("train")}

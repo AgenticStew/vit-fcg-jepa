@@ -19,11 +19,18 @@ import torch.nn.functional as F
 
 DINOV2_MODEL_NAME = "vit_small_patch14_reg4_dinov2.lvd142m"
 VJEPA2_LOCAL_PATH = "/tmp/vit_fcg_cache/vjepa2_vitl"
+VJEPA2_HF_REPO = "facebook/vjepa2-vitl-fpc64-256"
 NUM_PATCH_TOKENS = 256
 PATCH_GRID_SIZE = (16, 16)
 EMBED_DIM = 384
 VJEPA2_EMBED_DIM = 1024
 NUM_PREFIX_TOKENS = 5  # 1 CLS + 4 registers
+
+
+def _resolve_local_only(local_files_only: Optional[bool]) -> bool:
+    if local_files_only is not None:
+        return bool(local_files_only)
+    return os.environ.get("HF_HUB_OFFLINE", "").strip().lower() in ("1", "true", "yes")
 
 
 @contextmanager
@@ -50,7 +57,7 @@ class FrozenDINOv2(nn.Module):
         model_name: str = DINOV2_MODEL_NAME,
         device: Union[str, torch.device] = "cuda",
         dtype: torch.dtype = torch.bfloat16,
-        local_files_only: bool = True,
+        local_files_only: Optional[bool] = None,
     ) -> None:
         super().__init__()
         self.model_name = model_name
@@ -59,13 +66,32 @@ class FrozenDINOv2(nn.Module):
         self.device = torch.device(device)
         self.dtype = dtype
 
-        with _hf_offline_guard(local_files_only):
-            self.model = timm.create_model(
-                model_name,
-                pretrained=True,
-                num_classes=0,
-                img_size=224,
-            )
+        strict_offline = _resolve_local_only(local_files_only)
+        if strict_offline:
+            with _hf_offline_guard(True):
+                self.model = timm.create_model(
+                    model_name,
+                    pretrained=True,
+                    num_classes=0,
+                    img_size=224,
+                )
+        else:
+            # Prefer local cache first (zero network latency), falling back to HuggingFace download on fresh installs
+            try:
+                with _hf_offline_guard(True):
+                    self.model = timm.create_model(
+                        model_name,
+                        pretrained=True,
+                        num_classes=0,
+                        img_size=224,
+                    )
+            except Exception:
+                self.model = timm.create_model(
+                    model_name,
+                    pretrained=True,
+                    num_classes=0,
+                    img_size=224,
+                )
 
         assert self.model.num_prefix_tokens == NUM_PREFIX_TOKENS, (
             f"Expected {NUM_PREFIX_TOKENS} prefix tokens (1 CLS + 4 reg), "
@@ -179,23 +205,44 @@ class FrozenVJEPA2(nn.Module):
         model_path: str = VJEPA2_LOCAL_PATH,
         device: Union[str, torch.device] = "cuda",
         dtype: torch.dtype = torch.bfloat16,
-        local_files_only: bool = True,
+        local_files_only: Optional[bool] = None,
     ) -> None:
         super().__init__()
+        from pathlib import Path
         from transformers import AutoModel
 
-        self.model_name = str(model_path)
+        strict_offline = _resolve_local_only(local_files_only)
+        resolved_path = str(model_path)
+        if resolved_path == VJEPA2_LOCAL_PATH and not Path(resolved_path).exists() and not strict_offline:
+            resolved_path = VJEPA2_HF_REPO
+
+        self.model_name = resolved_path
         self.embed_dim = VJEPA2_EMBED_DIM
         self.num_patches = NUM_PATCH_TOKENS
         self.device = torch.device(device)
         self.dtype = dtype
 
-        with _hf_offline_guard(local_files_only):
-            self.model = AutoModel.from_pretrained(
-                model_path,
-                local_files_only=local_files_only,
-                dtype=dtype,
-            )
+        if strict_offline:
+            with _hf_offline_guard(True):
+                self.model = AutoModel.from_pretrained(
+                    resolved_path,
+                    local_files_only=True,
+                    dtype=dtype,
+                )
+        else:
+            try:
+                with _hf_offline_guard(True):
+                    self.model = AutoModel.from_pretrained(
+                        resolved_path,
+                        local_files_only=True,
+                        dtype=dtype,
+                    )
+            except Exception:
+                self.model = AutoModel.from_pretrained(
+                    resolved_path,
+                    local_files_only=False,
+                    dtype=dtype,
+                )
 
         assert int(self.model.config.hidden_size) == VJEPA2_EMBED_DIM, (
             f"Expected hidden_size={VJEPA2_EMBED_DIM}, got {self.model.config.hidden_size}"
@@ -280,7 +327,7 @@ class FrozenVJEPA2(nn.Module):
 if __name__ == "__main__":
     import time
 
-    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16, local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16)
     dummy = np.random.randint(0, 256, size=(64, 224, 224, 3), dtype=np.uint8)
     # Warmup
     out = backbone.encode_images(dummy, batch_size=64)

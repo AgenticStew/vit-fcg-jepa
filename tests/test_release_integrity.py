@@ -1,6 +1,6 @@
 """Fast standalone release integrity verification suite for ViT-FCG-JEPA v3.1.
 
-Verifies all 5 release invariants on CPU in seconds:
+Verifies all 7 release invariants on CPU in seconds:
   1. Every frozen JSON listed in results/manifest_sha256.json matches exact byte size & SHA-256.
   2. Every core Python module in src/ imports cleanly without side effects or errors.
   3. NullSinkPatchAdapter + VelocityDualBranchPredictor (JEPA3DWorldModel) achieve exact
@@ -9,6 +9,9 @@ Verifies all 5 release invariants on CPU in seconds:
   4. Factored Theorem-3 orthogonal projection P_perp(xi) = xi - (xi @ V) @ V^T matches
      dense P_perp(xi) = xi @ (I - V @ V^T) within < 1e-4 across both 384D and 1024D.
   5. Zero NaNs or Infs appear anywhere recursively in results/master_audited_tables.json.
+  6. Zero hardcoded local workstation paths (`/home/agentic_works`) appear anywhere in
+     src/, scripts/, reproduce.py, README.md, paper/*.tex, or audited JSONs.
+  7. Every CLI script dispatched by reproduce.py exists, imports src/ cleanly, and handles --help.
 """
 
 from __future__ import annotations
@@ -17,6 +20,8 @@ import hashlib
 import importlib
 import json
 import math
+import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -183,6 +188,70 @@ class TestReleaseIntegrity(unittest.TestCase):
         self.assertEqual(eff["v31_true_total_encoder_frames"], 2_443_520)
         self.assertEqual(eff["t_compute_baseline_frames"], 3_840_000)
         self.assertEqual(len(master["honesty_guardrails_enforced"]), 9)
+
+    def test_06_no_hardcoded_local_paths(self) -> None:
+        needle = "/home/agentic_works"
+        targets = [
+            REPO_ROOT / "reproduce.py",
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "results" / "manifest_sha256.json",
+            REPO_ROOT / "results" / "master_audited_tables.json",
+            *sorted((REPO_ROOT / "src").glob("*.py")),
+            *sorted((REPO_ROOT / "scripts").glob("*.py")),
+            *sorted((REPO_ROOT / "paper").glob("*.tex")),
+        ]
+        offenders = []
+        for path in targets:
+            self.assertTrue(path.exists(), f"Expected release file missing: {path}")
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if needle in text:
+                offenders.append(str(path.relative_to(REPO_ROOT)))
+        self.assertEqual(offenders, [], f"Found hardcoded workstation paths in: {offenders}")
+
+    def test_07_reproduce_cli_scripts_exist_and_import(self) -> None:
+        repro_src = (REPO_ROOT / "reproduce.py").read_text(encoding="utf-8")
+        # Extract every *.py script referenced by reproduce.py
+        scripts = sorted(set(re.findall(r'["\']([A-Za-z0-9_]+\.py)["\']', repro_src)))
+        self.assertGreaterEqual(len(scripts), 12, f"Unexpectedly few scripts in reproduce.py: {scripts}")
+
+        # Verify reproduce.py dry-run dispatch across all stages
+        for flags in (
+            ["--help"],
+            ["--preflight", "--dry-run"],
+            ["--stage", "a", "--dry-run"],
+            ["--stage", "b", "--dry-run"],
+            ["--stage", "c", "--dry-run"],
+            ["--stage", "stress", "--dry-run"],
+        ):
+            proc = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "reproduce.py"), *flags],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            self.assertEqual(
+                proc.returncode,
+                0,
+                f"reproduce.py {' '.join(flags)} failed (rc={proc.returncode}):\n{proc.stderr}",
+            )
+
+        # Verify every dispatched script exists, imports src/ cleanly, and accepts --help
+        for sname in scripts:
+            spath = REPO_ROOT / "scripts" / sname
+            self.assertTrue(spath.exists(), f"Missing script referenced in reproduce.py: {spath}")
+            proc = subprocess.run(
+                [sys.executable, str(spath), "--help"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            self.assertEqual(
+                proc.returncode,
+                0,
+                f"Script {sname} --help failed (rc={proc.returncode}):\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
+            )
 
 
 if __name__ == "__main__":

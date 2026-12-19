@@ -21,7 +21,7 @@ Randall Balestriero and Yann LeCun.
 
 \bibitem[Boylan and Hokamp(2026)]{boylan2026acmtm}
 Jack Boylan and Chris Hokamp.
-\newblock No gaussian required: Contrastive inverse dynamics for {JEPA} world
+\newblock No {Gaussian} required: Contrastive inverse dynamics for {JEPA} world
   models.
 \newblock \emph{arXiv preprint arXiv:2608.17542}, 2026.
 
@@ -149,10 +149,12 @@ Basile Terver, Tsung-Yen Yang, Jean Ponce, Adrien Bardes, and Yann LeCun.
   predictive world models?
 \newblock \emph{arXiv preprint arXiv:2512.24497}, 2025.
 
-\bibitem[Toso et~al.(2026)Toso, Shadunts, Lu, et~al.]{toso2026jepabisim}
-Leonardo~F. Toso, Davit Shadunts, Yunyang Lu, et~al.
-\newblock Learning invariant visual representations for planning with
-  joint-embedding predictive world models.
+\bibitem[Toso et~al.(2026)Toso, Shadunts, Lu, Geng, Sharma, Zhan, Nguyen, and
+  Anderson]{toso2026jepabisim}
+Leonardo~F. Toso, Davit Shadunts, Yunyang Lu, Gloria Geng, Nihal Sharma,
+  Donglin Zhan, Nam~H. Nguyen, and James Anderson.
+\newblock {{JEPA-Bisim}: Learning Robust Visual Representations for Planning
+  with Joint-Embedding Predictive World Models}.
 \newblock \emph{arXiv preprint arXiv:2602.18639}, 2026.
 
 \bibitem[Wang et~al.(2022)Wang, Du, Torralba, Isola, Zhang, and

@@ -71,19 +71,19 @@
 \newcommand{\VcrlCleanCubeSR}{0.0\%}
 
 \newcommand{\TabMainDavis}{%
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 \caption{\textbf{Main 5-Seed Distracting OGBench-3D (DAVIS-2017) World-Model Benchmark (Frozen DINOv2 ViT-S/14).} Zero proprioception, zero rewards, strictly held-out 30-clip DAVIS test split, cross-video goal mismatch, identical probe SHA-256 and deterministic task initializations ($100$ CEM + $100$ GD PointMaze rollouts/method). Latency is measured on the exact matched Phase-7 MPC planner ($\SpeedupCEMOfficial$ CEM / $\SpeedupGDOfficial$ GD vs.\ $19.85$M Official DINO-WM for v3.1; $\SpeedupGDOfficialVthree$ GD for v3). Full per-environment tables with all $p$-values appear in Appendix~\ref{app:full_tables}.}
 \label{tab:main_davis_5seed}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.0pt}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l r c c c r c c c c@{}}
 \toprule
-\textbf{Method} & \textbf{Params} & \textbf{PM CEM (\%)} & \textbf{PM GD (\%)} & \textbf{PM Geod.\ $\rho$} & \textbf{ms/st} & \textbf{CS Dorm.\ $c_0$} & \textbf{CD Dorm.\ $c_0/c_1$} & \textbf{Scene Mean-5} & \textbf{Mean X-Vid $\downarrow$} \\
+\textbf{Method} & \textbf{Params} & \shortstack{\textbf{PM CEM}\\\textbf{(\%)}} & \shortstack{\textbf{PM GD}\\\textbf{(\%)}} & \shortstack{\textbf{PM}\\\textbf{Geod.\ $\rho$}} & \shortstack{\textbf{CEM}\\\textbf{ms/st}} & \shortstack{\textbf{CS Dorm.}\\\textbf{$c_0$ $R^2$}} & \shortstack{\textbf{CD Dorm.}\\\textbf{$c_0 / c_1$}} & \shortstack{\textbf{Scene}\\\textbf{Mean-5 $R^2$}} & \shortstack{\textbf{Mean}\\\textbf{X-Vid $\downarrow$}} \\
 \midrule
-DINO-WM (1.15M) & 1.16M & $6.0 \pm 4.2$ & $4.0 \pm 2.2$ & $-0.045 \pm 0.000$ & 29.6 & $+0.305 \pm 0.000$ & $-0.22 / -0.22$ & $-0.523 \pm 0.000$ & $1.377$ \\
-Official DINO-WM (19.85M) & 19.85M & $3.0 \pm 2.7$ & $4.0 \pm 2.2$ & $-0.045 \pm 0.000$ & 682.5 & $+0.305 \pm 0.000$ & $-0.22 / -0.22$ & $-0.523 \pm 0.000$ & $1.377$ \\
+DINO-WM (1.15M)$^\dagger$ & 1.16M & $6.0 \pm 4.2$ & $4.0 \pm 2.2$ & $-0.045 \pm 0.000$ & 29.6 & $+0.305 \pm 0.000$ & $-0.22 / -0.22$ & $-0.523 \pm 0.000$ & $1.377$ \\
+Official DINO-WM (19.85M)$^\dagger$ & 19.85M & $3.0 \pm 2.7$ & $4.0 \pm 2.2$ & $-0.045 \pm 0.000$ & 682.5 & $+0.305 \pm 0.000$ & $-0.22 / -0.22$ & $-0.523 \pm 0.000$ & $1.377$ \\
 SIGReg & 1.15M & $5.0 \pm 5.0$ & $3.0 \pm 4.5$ & $-0.013 \pm 0.010$ & 9.6 & $-0.994 \pm 0.678$ & $-2.54 / -3.09$ & $-1.826 \pm 0.724$ & $1.454$ \\
 Slow SVReg & 1.15M & $3.0 \pm 4.5$ & $2.0 \pm 2.7$ & $-0.004 \pm 0.017$ & 9.9 & $-0.614 \pm 0.190$ & $-3.70 / -3.57$ & $-1.638 \pm 0.346$ & $1.472$ \\
 AC-MTM & 1.15M & $24.0 \pm 18.2$ & $24.0 \pm 19.2$ & $0.676 \pm 0.185$ & 10.3 & $+0.360 \pm 0.091$ & $-0.43 / -0.37$ & $-0.269 \pm 0.017$ & $0.405$ \\
@@ -93,20 +93,22 @@ ViT-FCG-JEPA v3 & 1.15M & $71.0 \pm 8.9$ & $64.0 \pm 10.8$ & $0.810 \pm 0.021$ &
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & 1.15M & $\mathbf{71.0 \pm 6.5}$ & $\mathbf{65.0 \pm 14.6}$ & $\mathbf{0.809 \pm 0.018}$ & 9.7 & $\mathbf{+0.868 \pm 0.021}$ & $\mathbf{+0.71 / +0.80}$ & $\mathbf{+0.432 \pm 0.020}$ & $\mathbf{0.192}$ \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize $^\dagger$\texttt{Official DINO-WM (19.85M)} and \texttt{DINO-WM (1.15M)} share identical frozen DINOv2 $2{\times}2$-quadrant PCA-64 static probes ($\pm 0.000$) while differing on MPC and multi-step rollouts.}
 \end{table}
 }
 
 \newcommand{\TabCleanVerify}{%
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
-\caption{\textbf{Clean-First Anti-Handicapping Verification ($T_3$, $N{=}3$) and Native \texttt{fs=5} Official DINO-WM ($T_1$, $N{=}3$).} Baselines are strong and un-handicapped on Clean environments---\texttt{AC-MTM} beats v3.1 on Clean PointMaze ($\PMCleanAcMtmCEM$ vs.\ $\PMCleanOursCEM$), \texttt{SIGReg} reaches $+0.862$ on Clean Cube-Single, and \texttt{DINO-WM} leads Clean Scene ($+0.569$)---yet every baseline collapses when unseen DAVIS-2017 video backgrounds are introduced. $^*T_1$ uses a $4\times$ larger CEM sample budget ($256\times 6 = 1{,}536$ vs.\ $96\times 4 = 384$ trajectories/replan).}
+\caption{\textbf{Clean-First Anti-Handicapping Verification ($T_3$, $N{=}3$) and Native \texttt{fs=5} Official DINO-WM ($T_1$, $N{=}3$).} Baselines are strong and un-handicapped on Clean environments---\texttt{AC-MTM} beats v3.1 on Clean PointMaze ($\PMCleanAcMtmCEM$ vs.\ $\PMCleanOursCEM$), \texttt{SIGReg} reaches $+0.862$ on Clean Cube-Single, and \texttt{DINO-WM} leads Clean Scene ($+0.569$)---yet every baseline collapses when unseen DAVIS-2017 video backgrounds are introduced.}
 \label{tab:clean_verify}
 \setlength{\tabcolsep}{4.0pt}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Method} & \textbf{Clean PM CEM (\%)} & \textbf{Clean PM GD (\%)} & \textbf{Clean CS Dorm.\ $c_0$ $R^2$} & \textbf{Clean Scene Mean-5 $R^2$} & \textbf{DAVIS PM CEM (\%)} \\
+\textbf{Method} & \shortstack{\textbf{Clean PM}\\\textbf{CEM (\%)}} & \shortstack{\textbf{Clean PM}\\\textbf{GD (\%)}} & \shortstack{\textbf{Clean CS}\\\textbf{Dorm.\ $c_0$ $R^2$}} & \shortstack{\textbf{Clean Scene}\\\textbf{Mean-5 $R^2$}} & \shortstack{\textbf{DAVIS PM}\\\textbf{CEM (\%)$^\ddagger$}} \\
 \midrule
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & $68.3 \pm 7.6$ & $55.0 \pm 8.7$ & $+0.902 \pm 0.011$ & $+0.346 \pm 0.246$ & $71.0 \pm 6.5$ \\
 AC-MTM & $78.3 \pm 7.6$ & $78.3 \pm 7.6$ & $+0.175 \pm 0.174$ & $-0.395 \pm 0.059$ & $24.0 \pm 18.2$ \\
@@ -117,6 +119,8 @@ DINO-WM (1.15M) & $50.0 \pm 5.0$ & $46.7 \pm 2.9$ & $+0.704 \pm 0.000$ & $+0.569
 Official DINO-WM (19.85M, native \texttt{fs=5})$^*$ & $55.0 \pm 13.2$ & $50.0 \pm 5.0$ & --- & --- & $1.7 \pm 2.9$ \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize $^*T_1$ uses a $4\times$ larger CEM budget ($256{\times}6=1{,}536$ vs.\ $96{\times}4=384$ rollouts/replan). $^\ddagger$All Clean columns are $N{=}3$; \texttt{DAVIS PM CEM} reports $N{=}5$ for rows 1--6 and $N{=}3$ for \texttt{Official fs=5}.}
 \end{table}
 }
 
@@ -268,16 +272,16 @@ w/o Innovation-Kurtosis Weights & $76.7 \pm 2.9$ & $73.3 \pm 12.6$ & $0.186$ & $
 }
 
 \newcommand{\TabVjepaTwo}{%
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 \caption{\textbf{Backbone Generality on Meta's Frozen \texttt{V-JEPA 2 ViT-L/16} ($1024$D tokens, $N{=}5$ seeds, $T_6$).} Zero hyperparameter changes from DINOv2 ($1.32$M adapter+predictor params). On PointMaze-DAVIS, v3.1 matches its DINOv2 planning accuracy ($\VjepaPMCEM$ CEM / $\VjepaPMGD$ GD, all $p_{\mathrm{rel}} \le 0.010$). On Cube-Single-DAVIS, V-JEPA~2's coarser video patch resolution lowers v3.1's dormant cube $R^2$ ($\VjepaCSDormC \pm 0.326$, borderline vs.\ AC-MTM $p_{\mathrm{rel}}{=}0.057$ and JEPA-Bisim $p_{\mathrm{rel}}{=}0.070$), and $1024$D Stage-1/Parseval ops increase total training wall-clock to $\VjepaCSTimeSec$s (S2B $495$s).}
 \label{tab:t6_vjepa2}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c c c c c c@{}}
 \toprule
-\textbf{Method (V-JEPA 2)} & \textbf{PM CEM (\%)} & \textbf{PM GD (\%)} & \textbf{PM $p_{\mathrm{rel}}/p_w$} & \textbf{CS Dorm.\ $c_0$ $R^2$} & \textbf{CS $p_{\mathrm{rel}}/p_w$} & \textbf{CS X-Vid $\downarrow$} & \textbf{CS BC (\%)} & \textbf{Total Time (PM/CS)} \\
+\shortstack[l]{\textbf{Method}\\\textbf{(V-JEPA 2)}} & \shortstack{\textbf{PM CEM}\\\textbf{(\%)}} & \shortstack{\textbf{PM GD}\\\textbf{(\%)}} & \shortstack{\textbf{PM}\\\textbf{$p_{\mathrm{rel}}/p_w$}} & \shortstack{\textbf{CS Dorm.}\\\textbf{$c_0$ $R^2$}} & \shortstack{\textbf{CS}\\\textbf{$p_{\mathrm{rel}}/p_w$}} & \shortstack{\textbf{CS}\\\textbf{X-Vid $\downarrow$}} & \shortstack{\textbf{CS BC}\\\textbf{(\%)}} & \shortstack{\textbf{Total Time}\\\textbf{(PM / CS)}} \\
 \midrule
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & $\mathbf{71.0 \pm 11.9}$ & $\mathbf{60.0 \pm 11.7}$ & --- & $\mathbf{+0.678 \pm 0.326}$ & --- & $\mathbf{0.384}$ & $5.0$ & 480s / 871s \\
 CF-JEPA & $22.0 \pm 14.4$ & $12.0 \pm 10.4$ & $0.010$ / $0.0004$ & $+0.209 \pm 0.117$ & $0.029$ / $0.029$ & $0.869$ & $2.0$ & 67s / 69s \\
@@ -319,17 +323,17 @@ DINO-WM (1.15M) & $31.12 \pm 3.95$ & $0.054$ & $-0.003 \pm 0.051$ & $+0.042 \pm 
 \centering
 \caption{\textbf{Full 5-Seed \texttt{PointMaze-Medium-DAVIS} Metrics (DINOv2, $N{=}5$ seeds, $100$ CEM + $100$ GD rollouts/method).} Probe SHA-256 \texttt{f9087433\ldots}, clip chance $0.1429$, null max physical drift $0.0$~m.}
 \label{tab:app_pm}
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.8pt}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l r c c c c c c c r c@{}}
 \toprule
-\textbf{Method} & \textbf{Params} & \textbf{CEM (\%)} & \textbf{GD (\%)} & \textbf{XY $R^2$} & \textbf{Geod.\ $\rho$} & \textbf{X-Vid $\downarrow$} & \textbf{Null $\downarrow$} & \textbf{Clip $\downarrow$} & \textbf{ms/st} & \textbf{CEM $p_{\mathrm{rel}}/p_w$} \\
+\textbf{Method} & \textbf{Params} & \shortstack{\textbf{CEM}\\\textbf{(\%)}} & \shortstack{\textbf{GD}\\\textbf{(\%)}} & \shortstack{\textbf{XY}\\\textbf{$R^2$}} & \shortstack{\textbf{Geod.}\\\textbf{$\rho$}} & \shortstack{\textbf{X-Vid}\\\textbf{$\downarrow$}} & \shortstack{\textbf{Null}\\\textbf{$\downarrow$}} & \shortstack{\textbf{Clip}\\\textbf{$\downarrow$}} & \shortstack{\textbf{CEM}\\\textbf{ms/st}} & \shortstack{\textbf{CEM}\\\textbf{$p_{\mathrm{rel}}/p_w$}} \\
 \midrule
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & 1{,}154{,}560 & $71.0 \pm 6.5$ & $65.0 \pm 14.6$ & $+0.999 \pm 0.000$ & $0.809 \pm 0.018$ & $0.161 \pm 0.039$ & $0.051 \pm 0.016$ & $0.230 \pm 0.019$ & 9.68 & --- \\
 ViT-FCG-JEPA v3 & 1{,}154{,}560 & $71.0 \pm 8.9$ & $64.0 \pm 10.8$ & $+0.999 \pm 0.001$ & $0.810 \pm 0.021$ & $0.174 \pm 0.058$ & $0.064 \pm 0.048$ & $0.222 \pm 0.022$ & 9.68 & $1.000$ / $1.000$ \\
-Official DINO-WM (19.85M) & 19{,}848{,}262 & $3.0 \pm 2.7$ & $4.0 \pm 2.2$ & $-0.932 \pm 0.000$ & $-0.045 \pm 0.000$ & $1.419 \pm 0.000$ & $0.605 \pm 0.000$ & $1.000 \pm 0.000$ & 682.51 & $<10^{-4}$ / $<10^{-4}$ \\
-DINO-WM (1.15M) & 1{,}157{,}553 & $6.0 \pm 4.2$ & $4.0 \pm 2.2$ & $-0.932 \pm 0.000$ & $-0.045 \pm 0.000$ & $1.419 \pm 0.000$ & $0.605 \pm 0.000$ & $1.000 \pm 0.000$ & 29.58 & $<10^{-4}$ / $<10^{-4}$ \\
+Official DINO-WM (19.85M)$^\dagger$ & 19{,}848{,}262 & $3.0 \pm 2.7$ & $4.0 \pm 2.2$ & $-0.932 \pm 0.000$ & $-0.045 \pm 0.000$ & $1.419 \pm 0.000$ & $0.605 \pm 0.000$ & $1.000 \pm 0.000$ & 682.51 & $<10^{-4}$ / $<10^{-4}$ \\
+DINO-WM (1.15M)$^\dagger$ & 1{,}157{,}553 & $6.0 \pm 4.2$ & $4.0 \pm 2.2$ & $-0.932 \pm 0.000$ & $-0.045 \pm 0.000$ & $1.419 \pm 0.000$ & $0.605 \pm 0.000$ & $1.000 \pm 0.000$ & 29.58 & $<10^{-4}$ / $<10^{-4}$ \\
 SIGReg & 1{,}154{,}560 & $5.0 \pm 5.0$ & $3.0 \pm 4.5$ & $-0.833 \pm 0.482$ & $-0.013 \pm 0.010$ & $1.457 \pm 0.018$ & $0.339 \pm 0.030$ & $0.995 \pm 0.008$ & 9.62 & $<10^{-4}$ / $<10^{-4}$ \\
 Slow SVReg & 1{,}154{,}560 & $3.0 \pm 4.5$ & $2.0 \pm 2.7$ & $-2.479 \pm 2.726$ & $-0.004 \pm 0.017$ & $1.441 \pm 0.009$ & $0.286 \pm 0.049$ & $0.993 \pm 0.014$ & 9.91 & $<10^{-4}$ / $<10^{-4}$ \\
 AC-MTM & 1{,}154{,}560 & $24.0 \pm 18.2$ & $24.0 \pm 19.2$ & $+0.919 \pm 0.125$ & $0.676 \pm 0.185$ & $0.437 \pm 0.282$ & $0.243 \pm 0.128$ & $0.318 \pm 0.113$ & 10.26 & $0.005$ / $0.003$ \\
@@ -337,6 +341,8 @@ JEPA-Bisim & 1{,}154{,}560 & $2.0 \pm 2.7$ & $1.0 \pm 2.2$ & $+0.247 \pm 0.088$ 
 CF-JEPA & 1{,}153{,}120 & $17.0 \pm 12.6$ & $16.0 \pm 11.9$ & $+0.894 \pm 0.192$ & $0.654 \pm 0.231$ & $0.570 \pm 0.328$ & $0.165 \pm 0.083$ & $0.507 \pm 0.091$ & 9.55 & $0.002$ / $0.0001$ \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize $^\dagger$\texttt{Official DINO-WM (19.85M)} and \texttt{DINO-WM (1.15M)} share identical frozen DINOv2 $2{\times}2$-quadrant PCA-64 static probes ($\pm 0.000$) while differing on MPC and multi-step rollouts.}
 \end{table}
 }
 
@@ -345,17 +351,17 @@ CF-JEPA & 1{,}153{,}120 & $17.0 \pm 12.6$ & $16.0 \pm 11.9$ & $+0.894 \pm 0.192$
 \centering
 \caption{\textbf{Full 5-Seed \texttt{Cube-Single-DAVIS} \& \texttt{Cube-Double-DAVIS} Representation \& Rollout Probes (DINOv2, $N{=}5$ seeds).}}
 \label{tab:app_manip}
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.8pt}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c c c c c c c@{}}
 \toprule
-\textbf{Method} & \textbf{CS Dorm.\ $c_0$} & \textbf{CS $k{=}5$ $c_0$} & \textbf{CS Arm $R^2$} & \textbf{CS X-Vid $\downarrow$} & \textbf{CD Dorm.\ $c_0$} & \textbf{CD Dorm.\ $c_1$} & \textbf{CD $k{=}5$ $c_0/c_1$} & \textbf{CD X-Vid $\downarrow$} & \textbf{CS $c_0$ $p_{\mathrm{rel}}$} \\
+\textbf{Method} & \shortstack{\textbf{CS Dorm.}\\\textbf{$c_0$ $R^2$}} & \shortstack{\textbf{CS $k{=}5$}\\\textbf{$c_0$ $R^2$}} & \shortstack{\textbf{CS Arm}\\\textbf{$R^2$}} & \shortstack{\textbf{CS}\\\textbf{X-Vid $\downarrow$}} & \shortstack{\textbf{CD Dorm.}\\\textbf{$c_0$ $R^2$}} & \shortstack{\textbf{CD Dorm.}\\\textbf{$c_1$ $R^2$}} & \shortstack{\textbf{CD $k{=}5$}\\\textbf{$c_0/c_1$}} & \shortstack{\textbf{CD}\\\textbf{X-Vid $\downarrow$}} & \shortstack{\textbf{CS $c_0$}\\\textbf{$p_{\mathrm{rel}}$}} \\
 \midrule
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & $+0.868 \pm 0.021$ & $+0.756 \pm 0.027$ & $0.831 \pm 0.034$ & $0.217 \pm 0.034$ & $+0.710 \pm 0.050$ & $+0.803 \pm 0.032$ & $+0.56 / +0.64$ & $0.204 \pm 0.017$ & --- \\
 ViT-FCG-JEPA v3 & $+0.865 \pm 0.034$ & $+0.765 \pm 0.058$ & $0.860 \pm 0.028$ & $0.212 \pm 0.028$ & $+0.740 \pm 0.035$ & $+0.805 \pm 0.012$ & $+0.59 / +0.59$ & $0.211 \pm 0.014$ & $0.901$ \\
-Official DINO-WM (19.85M) & $+0.305 \pm 0.000$ & $-0.184 \pm 0.077$ & $0.227 \pm 0.000$ & $1.393 \pm 0.000$ & $-0.220 \pm 0.000$ & $-0.221 \pm 0.000$ & $-0.42 / -0.09$ & $1.389 \pm 0.000$ & $<10^{-4}$ \\
-DINO-WM (1.15M) & $+0.305 \pm 0.000$ & $-0.193 \pm 0.048$ & $0.227 \pm 0.000$ & $1.393 \pm 0.000$ & $-0.220 \pm 0.000$ & $-0.221 \pm 0.000$ & $-0.45 / -0.24$ & $1.389 \pm 0.000$ & $<10^{-4}$ \\
+Official DINO-WM (19.85M)$^\dagger$ & $+0.305 \pm 0.000$ & $-0.184 \pm 0.077$ & $0.227 \pm 0.000$ & $1.393 \pm 0.000$ & $-0.220 \pm 0.000$ & $-0.221 \pm 0.000$ & $-0.42 / -0.09$ & $1.389 \pm 0.000$ & $<10^{-4}$ \\
+DINO-WM (1.15M)$^\dagger$ & $+0.305 \pm 0.000$ & $-0.193 \pm 0.048$ & $0.227 \pm 0.000$ & $1.393 \pm 0.000$ & $-0.220 \pm 0.000$ & $-0.221 \pm 0.000$ & $-0.45 / -0.24$ & $1.389 \pm 0.000$ & $<10^{-4}$ \\
 SIGReg & $-0.994 \pm 0.678$ & $-0.853 \pm 0.357$ & $-0.798 \pm 0.405$ & $1.438 \pm 0.020$ & $-2.537 \pm 2.166$ & $-3.092 \pm 3.459$ & $-2.84 / -2.87$ & $1.470 \pm 0.017$ & $0.003$ \\
 Slow SVReg & $-0.614 \pm 0.190$ & $-0.693 \pm 0.105$ & $-0.528 \pm 0.183$ & $1.497 \pm 0.021$ & $-3.695 \pm 3.247$ & $-3.569 \pm 0.540$ & $-3.38 / -3.65$ & $1.489 \pm 0.030$ & $<10^{-4}$ \\
 AC-MTM & $+0.360 \pm 0.091$ & $+0.695 \pm 0.038$ & $0.965 \pm 0.009$ & $0.470 \pm 0.023$ & $-0.426 \pm 0.120$ & $-0.366 \pm 0.122$ & $-0.16 / -0.16$ & $0.469 \pm 0.027$ & $0.0003$ \\
@@ -363,6 +369,8 @@ JEPA-Bisim & $+0.307 \pm 0.077$ & $+0.638 \pm 0.005$ & $0.962 \pm 0.011$ & $0.70
 CF-JEPA & $+0.244 \pm 0.098$ & $+0.596 \pm 0.031$ & $0.932 \pm 0.015$ & $0.845 \pm 0.039$ & $-0.792 \pm 0.220$ & $-0.756 \pm 0.827$ & $-0.40 / -0.38$ & $0.861 \pm 0.016$ & $0.0002$ \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize $^\dagger$\texttt{Official DINO-WM (19.85M)} and \texttt{DINO-WM (1.15M)} share identical frozen DINOv2 $2{\times}2$-quadrant PCA-64 static probes ($\pm 0.000$) while differing on MPC and multi-step rollouts.}
 \end{table}
 }
 
@@ -376,12 +384,12 @@ CF-JEPA & $+0.244 \pm 0.098$ & $+0.596 \pm 0.031$ & $0.932 \pm 0.015$ & $0.845 \
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c c c c c c c c@{}}
 \toprule
-\textbf{Method} & \textbf{Mean 5-Obj} & \textbf{Cube0} & \textbf{Btn0} & \textbf{Btn1} & \textbf{Drawer} & \textbf{Window} & \textbf{Arm XYZ} & \textbf{Grip} & \textbf{X-Vid $\downarrow$} & \textbf{Clip $\downarrow$} \\
+\textbf{Method} & \shortstack{\textbf{Mean}\\\textbf{5-Obj}} & \textbf{Cube0} & \textbf{Btn0} & \textbf{Btn1} & \textbf{Drawer} & \textbf{Window} & \shortstack{\textbf{Arm}\\\textbf{XYZ}} & \textbf{Grip} & \shortstack{\textbf{X-Vid}\\\textbf{$\downarrow$}} & \shortstack{\textbf{Clip}\\\textbf{$\downarrow$}} \\
 \midrule
 \textbf{ViT-FCG-JEPA v3.1 (Ours)} & $+0.432 \pm 0.020$ & $-0.292$ & $+0.368$ & $+0.673$ & $+0.623$ & $+0.786$ & $0.972$ & $+0.474$ & $0.185$ & $0.182$ \\
 ViT-FCG-JEPA v3 & $+0.480 \pm 0.142$ & $+0.172$ & $+0.099$ & $+0.777$ & $+0.550$ & $+0.800$ & $0.975$ & $+0.583$ & $0.232$ & $0.228$ \\
-Official DINO-WM (19.85M) & $-0.523 \pm 0.000$ & $-1.522$ & $-0.133$ & $-0.938$ & $+0.076$ & $-0.100$ & $0.497$ & $-1.654$ & $1.307$ & $0.991$ \\
-DINO-WM (1.15M) & $-0.523 \pm 0.000$ & $-1.522$ & $-0.133$ & $-0.938$ & $+0.076$ & $-0.100$ & $0.497$ & $-1.654$ & $1.307$ & $0.991$ \\
+Official DINO-WM (19.85M)$^\dagger$ & $-0.523 \pm 0.000$ & $-1.522$ & $-0.133$ & $-0.938$ & $+0.076$ & $-0.100$ & $0.497$ & $-1.654$ & $1.307$ & $0.991$ \\
+DINO-WM (1.15M)$^\dagger$ & $-0.523 \pm 0.000$ & $-1.522$ & $-0.133$ & $-0.938$ & $+0.076$ & $-0.100$ & $0.497$ & $-1.654$ & $1.307$ & $0.991$ \\
 SIGReg & $-1.826 \pm 0.724$ & $-2.793$ & $-0.977$ & $-1.884$ & $-1.116$ & $-2.362$ & $-1.376$ & $-2.487$ & $1.449$ & $0.893$ \\
 Slow SVReg & $-1.638 \pm 0.346$ & $-2.258$ & $-0.882$ & $-2.496$ & $-0.564$ & $-1.988$ & $-1.748$ & $-0.934$ & $1.459$ & $0.899$ \\
 AC-MTM & $-0.269 \pm 0.017$ & $-0.468$ & $-0.262$ & $-0.527$ & $-0.039$ & $-0.050$ & $0.985$ & $+0.621$ & $0.246$ & $0.132$ \\
@@ -389,6 +397,8 @@ JEPA-Bisim & $-0.327 \pm 0.133$ & $-0.586$ & $-0.309$ & $-0.650$ & $-0.011$ & $-
 CF-JEPA & $-0.571 \pm 0.203$ & $-0.744$ & $-0.542$ & $-0.946$ & $-0.282$ & $-0.342$ & $0.972$ & $+0.313$ & $0.758$ & $0.535$ \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize $^\dagger$\texttt{Official DINO-WM (19.85M)} and \texttt{DINO-WM (1.15M)} share identical frozen DINOv2 $2{\times}2$-quadrant PCA-64 static probes ($\pm 0.000$) while differing on MPC and multi-step rollouts.}
 \end{table}
 }
 
@@ -419,6 +429,8 @@ CF-JEPA & $-0.571 \pm 0.203$ & $-0.744$ & $-0.542$ & $-0.946$ & $-0.282$ & $-0.3
  & \textbf{Full S2B (CutMix/$P_\perp$/Sink)} & Dorm.\ $c_0 = \mathbf{0.9319}$ & X-Vid $= \mathbf{0.2144}$, Clip $= \mathbf{0.1650}$ & BG attn $= \mathbf{0.0043}$ ($0$ S1 bufs) \\
 \bottomrule
 \end{tabular}}
+\vspace{1pt}
+{\scriptsize Note: UT1 measures Stage~1 alone (Stage~1.1 VIB reduces static BG RGB $R^2$ from $0.9971 \to 0.6650$ and raises bar-position $R^2$ from $0.8407 \to 0.9921$), while Stage~2B amortization eliminates residual static photo correlation down to $\mathrm{X\text{-}Vid} = 0.214$ and $\mathrm{Clip\,Acc} = 0.165$ (chance $0.083$) in UT4.}
 \end{table}
 }
 

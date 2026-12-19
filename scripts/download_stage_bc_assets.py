@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download Stage B (V-JEPA 2 ViT-L/16) and Stage C (lerobot/droid_100) assets cleanly."""
 
+import argparse
 import os
 import shutil
 import sys
@@ -22,7 +23,10 @@ def dir_size_mb(path: Path) -> float:
 
 
 def main() -> None:
-    target = sys.argv[1] if len(sys.argv) > 1 else "all"
+    parser = argparse.ArgumentParser(description="Download Stage B (V-JEPA 2 ViT-L/16) and Stage C (lerobot/droid_100) assets.")
+    parser.add_argument("target", nargs="?", choices=["all", "vjepa2", "droid"], default="all")
+    args = parser.parse_args()
+    target = args.target
     print(f"Initial free disk on /tmp: {check_free_gb():.2f} GB", flush=True)
 
     if target in ("all", "vjepa2"):

@@ -1,8 +1,8 @@
 """Batch 2A — T0-Full: Full ViT-FCG-JEPA v3.1 Benchmark Promotion (DAVIS 5-Seed + Clean PM 3-Seed + DROID 5-Fold).
 
 Saves:
-- `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase6_vit_fcg_v31_5seed.json`
-- `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase8_droid_v31.json`
+- `results/phase6_vit_fcg_v31_5seed.json`
+- `results/phase8_droid_v31.json`
 - Compact `~4.6 MB` checkpoints in `/tmp/vit_fcg_cache/ckpts_v31/` for Batch 2B reuse!
 
 Strict Anti-Reward-Hacking & Audit Parity:
@@ -551,9 +551,10 @@ def run_droid_v31_5fold(force: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Run N=5 seed ViT-FCG-JEPA v3.1 evaluation on DAVIS-2017 and/or DROID-100.")
     parser.add_argument("--part", choices=["all", "davis", "droid"], default="all")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--offline", action="store_true", help="Force local_files_only=True for HuggingFace backbones.")
     args = parser.parse_args()
 
     if args.part in ("all", "davis"):
@@ -568,7 +569,7 @@ def main() -> None:
         data["phase6_v3_reference_json"] = str(PHASE6_V3_PATH)
         data["ckpt_dir"] = str(CKPT_DIR)
 
-        backbone = FrozenDINOv2(device="cuda", local_files_only=True)
+        backbone = FrozenDINOv2(device="cuda", local_files_only=True if args.offline else None)
         run_pointmaze_v31(data, p5, p6, backbone, force=args.force)
         run_manip_v31(data, p5, p6, backbone, "cube_single_davis", "cube_single", run_bc=True, n_demos=360, demo_seed=2026, force=args.force)
         run_manip_v31(data, p5, p6, backbone, "cube_double_davis", "cube_double", run_bc=True, n_demos=400, demo_seed=2027, force=args.force)

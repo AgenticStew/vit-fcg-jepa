@@ -25,4 +25,5 @@ paper/main.pdf
 *.pth
 *.ckpt
 *.npz
+results/*_repro.json
 .DS_Store

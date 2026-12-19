@@ -13,7 +13,7 @@
 3. Asserts exact `init_err` parity across all 6 methods on every task & seed, logs T5A GT-state ceilings
    (`92% / 86% / 87.5%`), and computes exact paired (df=4) and Welch p-values.
 
-Saves cleanly to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t5b_chunked_bc.json`.
+Saves cleanly to `results/phase9_t5b_chunked_bc.json`.
 """
 
 from __future__ import annotations
@@ -316,7 +316,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    backbone = FrozenDINOv2(device="cuda", local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda")
     ensure_baseline_checkpoints(backbone)
     run_t5b_showdown(backbone, force=args.force)
 

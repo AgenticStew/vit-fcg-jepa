@@ -193,7 +193,7 @@ def run_pointmaze_phase(data: Dict[str, Any], p5: Dict[str, Any], backbone: Froz
         for s in pending_c:
             t0 = time.perf_counter()
             tasks_c = build_verified_task_suite("pointmaze_medium", distractor="none", seed=s, n_tasks=20)
-            m, st = train_vit_fcg_jepa(dsc, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, device="cuda")
+            m, st = train_vit_fcg_jepa(dsc, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, s1_kwargs={"use_knc_guard": False}, device="cuda")
             assert st.get("auxiliaries_deleted") is True
             pr = evaluate_model_probes(m, psc, device="cuda")
             cem = evaluate_closed_loop_mpc(m, backbone, "pointmaze_medium", "none", tasks_c, planner="cem", seed=s, n_workers=10, device="cuda")
@@ -238,7 +238,7 @@ def run_pointmaze_phase(data: Dict[str, Any], p5: Dict[str, Any], backbone: Froz
 
         for s in pending:
             t0 = time.perf_counter()
-            m, st = train_vit_fcg_jepa(ds, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, device="cuda")
+            m, st = train_vit_fcg_jepa(ds, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, s1_kwargs={"use_knc_guard": False}, device="cuda")
             assert st.get("auxiliaries_deleted") is True
             pr = evaluate_model_probes(m, ps, device="cuda")
             assert pr["probe_suite_sha256"] == p5_sha and pr["unseen_test_clip_chance"] == p5_ch and pr["null_max_phys_drift_m"] == 0.0
@@ -301,7 +301,7 @@ def run_manip_env_phase(
 
         for s in pending:
             t0 = time.perf_counter()
-            m, st = train_vit_fcg_jepa(ds, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, device="cuda")
+            m, st = train_vit_fcg_jepa(ds, seed=s, s2a_steps=1100, s2b_steps=1400, geo_dim=52, s1_kwargs={"use_knc_guard": False}, device="cuda")
             assert st.get("auxiliaries_deleted") is True
             pr = evaluate_model_probes(m, ps, device="cuda")
             assert pr["probe_suite_sha256"] == p5_sha and pr["unseen_test_clip_chance"] == p5_ch and pr["null_max_phys_drift_m"] == 0.0
@@ -352,8 +352,8 @@ def run_manip_env_phase(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", choices=["pointmaze", "cube_single", "cube_double", "scene", "all_manip"], required=True)
+    parser = argparse.ArgumentParser(description="Run N=5 seed ViT-FCG-JEPA v3 evaluation across Distracting OGBench-3D.")
+    parser.add_argument("--phase", choices=["pointmaze", "cube_single", "cube_double", "scene", "all_manip", "all"], default="all")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
@@ -388,6 +388,11 @@ def main() -> None:
     elif args.phase == "scene":
         run_manip_env_phase(data, p5, backbone, "scene_davis", "scene", run_bc=False, n_demos=0, demo_seed=0, force=args.force)
     elif args.phase == "all_manip":
+        run_manip_env_phase(data, p5, backbone, "cube_single_davis", "cube_single", run_bc=True, n_demos=360, demo_seed=2026, force=args.force)
+        run_manip_env_phase(data, p5, backbone, "cube_double_davis", "cube_double", run_bc=True, n_demos=400, demo_seed=2027, force=args.force)
+        run_manip_env_phase(data, p5, backbone, "scene_davis", "scene", run_bc=False, n_demos=0, demo_seed=0, force=args.force)
+    elif args.phase == "all":
+        run_pointmaze_phase(data, p5, backbone, force=args.force)
         run_manip_env_phase(data, p5, backbone, "cube_single_davis", "cube_single", run_bc=True, n_demos=360, demo_seed=2026, force=args.force)
         run_manip_env_phase(data, p5, backbone, "cube_double_davis", "cube_double", run_bc=True, n_demos=400, demo_seed=2027, force=args.force)
         run_manip_env_phase(data, p5, backbone, "scene_davis", "scene", run_bc=False, n_demos=0, demo_seed=0, force=args.force)

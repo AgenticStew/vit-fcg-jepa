@@ -2,7 +2,7 @@
 
 ZERO manual number transcription — EVERY single metric, std, p-value, param count,
 true frame count, latency, and SHA-256 parity hash is read programmatically from
-frozen result JSONs in `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/`
+frozen result JSONs in `results/`
 and visual arrays in `/tmp/vit_fcg_cache/viz_assets/`.
 
 Outputs:
@@ -46,7 +46,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 FIG_DIR = PROJECT_ROOT / "paper" / "figures"
 YT_DIR = PROJECT_ROOT / "youtube_production" / "assets"
 VIZ_DIR = Path("/tmp/vit_fcg_cache/viz_assets")
-FFMPEG_BIN = shutil.which("ffmpeg") or "/home/agentic_works/.local/bin/ffmpeg"
+FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 
 GENERATED_JSON_NAMES = {
     "manifest_sha256.json",
@@ -186,21 +186,25 @@ def assert_no_nan(obj: Any, path: str = "root") -> None:
 # =============================================================================
 
 
-def build_manifest_and_master_truth() -> Dict[str, Any]:
-    # 1. Hash ALL frozen experiment JSONs
-    manifest: Dict[str, Any] = {
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "results_dir": str(RESULTS_DIR),
-        "frozen_files": {},
-    }
-    for p in sorted(RESULTS_DIR.glob("*.json")):
-        if p.name in GENERATED_JSON_NAMES:
-            continue
-        manifest["frozen_files"][p.name] = {
-            "bytes": p.stat().st_size,
-            "sha256": sha256_file(p),
+def build_manifest_and_master_truth(update_manifest: bool = False) -> Dict[str, Any]:
+    # 1. Hash ALL frozen experiment JSONs (only write manifest_sha256.json if --update-manifest or missing!)
+    manifest_path = RESULTS_DIR / "manifest_sha256.json"
+    if update_manifest or not manifest_path.exists():
+        manifest: Dict[str, Any] = {
+            "generated_utc": datetime.now(timezone.utc).isoformat(),
+            "results_dir": "results",
+            "frozen_files": {},
         }
-    save_json(RESULTS_DIR / "manifest_sha256.json", manifest)
+        for p in sorted(RESULTS_DIR.glob("*.json")):
+            if p.name in GENERATED_JSON_NAMES or p.name.endswith("_repro.json"):
+                continue
+            manifest["frozen_files"][p.name] = {
+                "bytes": p.stat().st_size,
+                "sha256": sha256_file(p),
+            }
+        save_json(manifest_path, manifest)
+    else:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     # 2. Load frozen sources
     p5 = load_json("phase5_final_5seed.json")
@@ -419,7 +423,7 @@ def build_manifest_and_master_truth() -> Dict[str, Any]:
     # Assemble Master Truth Object
     master: Dict[str, Any] = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "manifest_file": str(RESULTS_DIR / "manifest_sha256.json"),
+        "manifest_file": "results/manifest_sha256.json",
         "efficiency_and_parity": {
             "v31_params_2d": int(v31_pm_sm["total_trainable_params"]),
             "v31_params_5d": int(p6v31["envs"]["cube_single_davis"]["summary"]["vit_fcg_jepa_v31"]["total_trainable_params"]),
@@ -907,24 +911,39 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
     t6pm = M["table8_t6_vjepa2_5seed"]["pointmaze_medium_davis"]["summary"]["methods"]
     tcpm = M["table3_t_compute_384m_baselines"]["envs"]["pointmaze_medium_davis"]["methods"]
 
-    # Plot main 5-seed DINOv2 models
+    # Plot main 5-seed DINOv2 models (clean separation; leader lines for clustered low-SR baselines)
     pts = [
-        ("vit_fcg_jepa_v31", t1pm["vit_fcg_jepa_v31"]["cem_ms_per_step"]["mean"], 100 * t1pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["mean"], 100 * t1pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["std"], "ViT-FCG-JEPA v3.1\n(1.15M, DINOv2)", "o", 130, (12, -20)),
-        ("vit_fcg_jepa_v31", 11.2, 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["mean"], 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["std"], "v3.1 (V-JEPA 2 1024D)", "D", 105, (12, 12)),
-        ("ac_mtm", t1pm["ac_mtm"]["cem_ms_per_step"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["std"], "AC-MTM (1.15M)", "s", 75, (10, 4)),
-        ("cf_jepa", t1pm["cf_jepa"]["cem_ms_per_step"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["std"], "CF-JEPA (1.15M)", "^", 75, (10, -4)),
-        ("jepa_bisim", t1pm["jepa_bisim"]["cem_ms_per_step"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["std"], "JEPA-Bisim", "v", 70, (14, -10)),
-        ("sigreg", t1pm["sigreg"]["cem_ms_per_step"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["std"], "SIGReg / Slow SVReg", "P", 70, (14, 2)),
-        ("dino_wm", t1pm["dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["std"], "DINO-WM (1.15M)", "X", 75, (-8, 12)),
-        ("official_dino_wm", t1pm["official_dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["std"], "Official DINO-WM\n(19.85M, matched)", "s", 115, (-98, 14)),
+        ("vit_fcg_jepa_v31", t1pm["vit_fcg_jepa_v31"]["cem_ms_per_step"]["mean"], 100 * t1pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["mean"], 100 * t1pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["std"], "ViT-FCG-JEPA v3.1\n(1.15M, DINOv2)", "o", 130, (12, -20), None),
+        ("vit_fcg_jepa_v31", 11.2, 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["mean"], 100 * t6pm["vit_fcg_jepa_v31"]["cem_ever_sr"]["std"], "v3.1 (V-JEPA 2 1024D)", "D", 105, (12, 12), None),
+        ("ac_mtm", t1pm["ac_mtm"]["cem_ms_per_step"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["mean"], 100 * t1pm["ac_mtm"]["cem_ever_sr"]["std"], "AC-MTM (1.15M)", "s", 75, (11, 3), None),
+        ("cf_jepa", t1pm["cf_jepa"]["cem_ms_per_step"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["mean"], 100 * t1pm["cf_jepa"]["cem_ever_sr"]["std"], "CF-JEPA (1.15M)", "^", 75, (11, -2), None),
+        ("dino_wm", t1pm["dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["dino_wm"]["cem_ever_sr"]["std"], "DINO-WM (1.15M)", "X", 75, (64.0, 28.5), "data"),
+        ("sigreg", t1pm["sigreg"]["cem_ms_per_step"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["mean"], 100 * t1pm["sigreg"]["cem_ever_sr"]["std"], "SIGReg / Slow SVReg", "P", 70, (48.0, -3.8), "data"),
+        ("jepa_bisim", t1pm["jepa_bisim"]["cem_ms_per_step"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["mean"], 100 * t1pm["jepa_bisim"]["cem_ever_sr"]["std"], "JEPA-Bisim", "v", 70, (14.8, -7.2), "data"),
+        ("official_dino_wm", t1pm["official_dino_wm"]["cem_ms_per_step"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["mean"], 100 * t1pm["official_dino_wm"]["cem_ever_sr"]["std"], "Official DINO-WM\n(19.85M, matched)", "s", 115, (-10, 18), "right"),
     ]
-    for mk, x, y, yerr, txt, marker, sz, offs in pts:
+    for mk, x, y, yerr, txt, marker, sz, offs, coord_mode in pts:
         ec = "#003B5C" if marker == "D" else "white"
         ax.errorbar(x, y, yerr=yerr, fmt="none", ecolor=COL[mk], elinewidth=1.3, capsize=3, alpha=0.8, zorder=2)
         ax.scatter(x, y, s=sz, c=COL[mk], marker=marker, edgecolors=ec, linewidths=1.1, zorder=4)
-        ax.annotate(txt, (x, y), xytext=offs, textcoords="offset points", fontsize=7.8,
-                    fontweight="bold" if mk == "vit_fcg_jepa_v31" else "normal",
-                    color=COL[mk] if mk in ("vit_fcg_jepa_v31", "official_dino_wm") else "#222222")
+        if coord_mode == "data":
+            rad = 0.14 if mk == "dino_wm" else (-0.22 if mk == "sigreg" else 0.16)
+            ax.annotate(
+                txt,
+                xy=(x, y),
+                xytext=offs,
+                textcoords="data",
+                va="center",
+                ha="left",
+                fontsize=7.6,
+                color="#222222",
+                arrowprops=dict(arrowstyle="-", color="#777777", lw=0.85, shrinkA=2, shrinkB=4, connectionstyle=f"arc3,rad={rad}"),
+            )
+        else:
+            ax.annotate(txt, (x, y), xytext=offs, textcoords="offset points", fontsize=7.8,
+                        ha="right" if coord_mode == "right" else "left",
+                        fontweight="bold" if mk == "vit_fcg_jepa_v31" else "normal",
+                        color=COL[mk] if mk in ("vit_fcg_jepa_v31", "official_dino_wm") else "#222222")
 
     # Show Official DINO-WM fs=5 Clean -> DAVIS collapse arrow!
     x_fs = t1fs5["davis"]["cem_ms_per_step"]["mean"]
@@ -951,10 +970,9 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
 
     ax.set_xscale("log")
     ax.set_xlim(6.5, 1100)
-    ax.set_ylim(-10, 96)
+    ax.set_ylim(-11, 96)
     ax.set_xlabel("Closed-Loop CEM Planning Latency (ms / env step, log scale)")
     ax.set_ylabel("PointMaze-Medium-DAVIS CEM Success Rate (%)")
-    ax.set_title("(a) Planning Accuracy vs. Speed & Scale Pareto Frontier")
 
     # (b) Right: Genuine Real-Model Attention Grounding Matrix (3 envs x 4 cols)
     gs_r = gs[0, 1].subgridspec(3, 4, wspace=0.05, hspace=0.12)
@@ -995,74 +1013,80 @@ def make_fig1_hero(M: Dict[str, Any], gal: Any) -> None:
                 ax_i.set_ylabel(rlbl, fontsize=8.2, fontweight="bold", labelpad=4)
             # Bottom badge
             ax_i.text(0.5, 0.04, mets[ci], transform=ax_i.transAxes, ha="center", va="bottom",
-                      fontsize=6.9, fontweight="bold", color="white",
-                      bbox=dict(boxstyle="round,pad=0.18", facecolor=COL["vit_fcg_jepa_v31"] if ci == 1 else "#111111", alpha=0.82, edgecolor="none"))
-    fig.text(0.71, 0.96, "(b) Unsupervised Attention Grounding vs. Read-Only MuJoCo GT Masks (Zero Masks Seen in Training)",
-             ha="center", fontsize=10.0, fontweight="bold")
+                      fontsize=7.4, fontweight="bold", color="white",
+                      bbox=dict(boxstyle="round,pad=0.18", facecolor=COL["vit_fcg_jepa_v31"] if ci == 1 else "#111111", alpha=0.84, edgecolor="none"))
+    # Align panel (a) and (b) headers cleanly on the exact same vertical baseline with generous separation
+    p_left = ax.get_position()
+    fig.text(0.5 * (p_left.x0 + p_left.x1), 0.965, "(a) Planning Accuracy vs. Speed & Scale",
+             ha="center", va="bottom", fontsize=9.8, fontweight="bold")
+    fig.text(0.705, 0.965, "(b) Unsupervised Attention Grounding vs. Read-Only GT Masks (Zero Masks in Training)",
+             ha="center", va="bottom", fontsize=9.8, fontweight="bold")
     save_fig(fig, "fig1_hero_pareto_attention")
 
 
 def make_fig2_architecture() -> None:
-    fig, ax = plt.subplots(figsize=(13.4, 4.7))
+    fig, ax = plt.subplots(figsize=(13.6, 5.0))
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 36)
+    ax.set_ylim(0, 38)
     ax.axis("off")
 
-    def box(x, y, w, h, title, body, fc, ec, title_col="#111111", lw=1.4, fs_t=8.6, fs_b=7.3):
+    def box(x, y, w, h, title, body, fc, ec, title_col="#111111", lw=1.4, fs_t=8.5, fs_b=6.8, ls_b=1.40, title_lines=1):
         p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.35,rounding_size=0.9", facecolor=fc, edgecolor=ec, linewidth=lw)
         ax.add_patch(p)
-        ax.text(x + w / 2, y + h - 1.5, title, ha="center", va="top", fontsize=fs_t, fontweight="bold", color=title_col)
-        ax.text(x + w / 2, y + (h - 2.6) / 2 + 0.2, body, ha="center", va="center", fontsize=fs_b, color="#222222", linespacing=1.28)
+        ax.text(x + w / 2, y + h - 1.15, title, ha="center", va="top", fontsize=fs_t, fontweight="bold", color=title_col, linespacing=1.18)
+        top_reserve = 2.6 if title_lines == 1 else 4.3
+        body_center_y = y + (h - top_reserve) / 2.0 + 0.15
+        ax.text(x + w / 2, body_center_y, body, ha="center", va="center", fontsize=fs_b, color="#222222", linespacing=ls_b)
 
     def arrow(x1, y1, x2, y2, col="#333333", ls="-", lw=1.5):
         ar = FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=12, color=col, linewidth=lw, linestyle=ls)
         ax.add_patch(ar)
 
     # Outer Stage Containers
-    ax.add_patch(FancyBboxPatch((16.5, 1.5), 39.5, 32.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#F4F9FD", edgecolor="#0072B2", linewidth=1.2, linestyle="--"))
-    ax.text(36.25, 33.4, "Stage 1: Closed-Form Causal Discovery (Deleted Pre-Eval)", ha="center", va="top", fontsize=7.9, fontweight="bold", color="#0072B2")
+    ax.add_patch(FancyBboxPatch((16.5, 1.5), 39.5, 34.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#F4F9FD", edgecolor="#0072B2", linewidth=1.2, linestyle="--"))
+    ax.text(36.25, 35.4, "Stage 1: Closed-Form Causal Discovery (Deleted Pre-Eval)", ha="center", va="top", fontsize=8.0, fontweight="bold", color="#0072B2")
 
-    ax.add_patch(FancyBboxPatch((58.0, 1.5), 16.5, 32.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#FFF8F0", edgecolor="#E69F00", linewidth=1.2, linestyle="--"))
-    ax.text(66.25, 33.4, "Stage 2A\n(Training-Only)", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#B87300")
+    ax.add_patch(FancyBboxPatch((58.0, 1.5), 16.5, 34.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#FFF8F0", edgecolor="#E69F00", linewidth=1.2, linestyle="--"))
+    ax.text(66.25, 35.4, "Stage 2A\n(Training-Only)", ha="center", va="top", fontsize=8.3, fontweight="bold", color="#B87300")
 
-    ax.add_patch(FancyBboxPatch((76.5, 1.5), 22.5, 32.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#F1FAF5", edgecolor="#009E73", linewidth=1.6))
-    ax.text(87.75, 33.4, "Stage 2B → Test-Time World Model\n(1.15M Params, Zero Auxiliaries)", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#007052")
+    ax.add_patch(FancyBboxPatch((76.5, 1.5), 22.5, 34.8, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor="#F1FAF5", edgecolor="#009E73", linewidth=1.6))
+    ax.text(87.75, 35.4, "Stage 2B → Test-Time World Model\n(1.15M Params, Zero Auxiliaries)", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#007052")
 
-    # Input Frozen Backbone
-    box(1.0, 10.5, 13.5, 15.0, "Frozen ViT\nBackbone", "RGB $o_t$ + actions $a_t$\n(Zero proprioception)\n\nDINOv2-S/14 (384D)\nor V-JEPA 2-L (1024D)\n$\\rightarrow (256, D)$ tokens\nSpatial Demean $\\mathring{X}_t$", "#EFEFEF", "#555555", lw=1.4)
+    # Input Frozen Backbone (Box 0: Spatial Demean \tilde{X}_t)
+    box(1.0, 10.5, 13.5, 16.5, "Frozen ViT\nBackbone", "RGB $o_t$ + actions $a_t$\n(Zero proprioception)\n\nDINOv2-S/14 (384D)\nor V-JEPA 2-L (1024D)\n$\\rightarrow (256, D)$ tokens\nSpatial Demean $\\tilde{X}_t$", "#EFEFEF", "#555555", lw=1.4, title_lines=2)
 
-    # Stage 1.1
-    box(18.0, 21.0, 17.5, 10.0, "1.1 Split-Half VIB", "Disjoint-ep $E_{\\text{inv}}^{(1,2)}$\nGauge-aligned $c_t^{(0)}\\!\\in\\!\\mathbb{R}^{16}$\nDefeats Occlusion\nIdentifiability Barrier", "#FFFFFF", "#0072B2")
+    # Stage 1.1 (spacious linespacing so E_inv^{(1,2)} and c_t^{(0)} never collide!)
+    box(18.0, 21.8, 17.5, 10.8, "1.1 Split-Half VIB", "Disjoint-ep $E_{\\mathrm{inv}}^{(1)},\\, E_{\\mathrm{inv}}^{(2)}$\nGauge-aligned $c_t^{(0)} \\in \\mathbb{R}^{16}$\nDefeats Occlusion\nIdentifiability Barrier", "#FFFFFF", "#0072B2", ls_b=1.48)
 
     # Stage 1.2
-    box(18.0, 3.0, 17.5, 15.5, "1.2 Residual Causal Pursuit", "Pass-1: Action-RFF Ridge\n$(k\\!\\in\\!\\{1,3,12\\})$ + 16$\\times$ Perm.\nWiener + Fisher Split +\nMoving-Event Site Merge\nPass-2: Residual $R_t^{(1)}$\nPursuit $\\rightarrow V_{\\text{sem}}$, Protos/Sites", "#FFFFFF", "#0072B2")
+    box(18.0, 2.8, 17.5, 16.4, "1.2 Residual Causal Pursuit", "Pass-1: Action-RFF Ridge\n$(k \\in \\{1,3,12\\})$ + 16$\\times$ Perm.\nWiener + Fisher Split +\nMoving-Event Site Merge\nPass-2: Residual $R_t^{(1)}$\nPursuit $\\rightarrow V_{\\mathrm{sem}}$, Protos/Sites", "#FFFFFF", "#0072B2", ls_b=1.38)
 
-    # Stage 1.3
-    box(37.5, 7.5, 17.2, 20.5, "1.3 Unsupervised Partition\n& 2-Cond. $y_{nc}$ Guard", "Embodiment $h_{\\text{emb}}$ vs.\nArm-Residualized $h_{\\text{obj}}$\nTheorem-1 Zero-Tikhonov\nZCA $\\rightarrow [y_{\\text{obj}}, y_{\\text{emb}}]$\n\nUnwhitened 2-Cond. Guard\n($f_{\\text{dyn}}\\!,\\,R^2_{\\text{oof}}\\!,\\,z$) $\\rightarrow y_{nc}$\n(k$_{nc}$=16 DAVIS/DROID,\n0 on Clean static BG)", "#FFFFFF", "#0072B2")
+    # Stage 1.3 (accurate Clean k_nc qualification + 2-condition guard layered atop 16x perm Wiener)
+    box(37.5, 7.2, 17.2, 22.8, "1.3 Unsupervised Partition\n& 2-Cond. $y_{\\mathrm{nc}}$ Guard", "Embodiment $h_{\\mathrm{emb}}$ vs.\nArm-Residualized $h_{\\mathrm{obj}}$\nTheorem-1 Zero-Tikhonov\nZCA $\\rightarrow [y_{\\mathrm{obj}}, y_{\\mathrm{emb}}]$\n\nUnwhitened 2-Cond. Guard\n($f_{\\mathrm{dyn}}>0.05 \\wedge R^2_{\\mathrm{oof}}>0.10$)\n+ 16$\\times$ Perm. Wiener $\\rightarrow y_{\\mathrm{nc}}$\n($k_{\\mathrm{nc}}$=14–19 DAVIS/DROID;\n0 Clean Scene & 2/3 PM)", "#FFFFFF", "#0072B2", fs_b=6.5, ls_b=1.35, title_lines=2)
 
     # Stage 2A
-    box(59.3, 6.5, 13.9, 21.5, "Rank-Matched\nGeodesic Chart", "If $r_{\\text{obj}}>0$:\n$G_{\\text{obj}}(y_{\\text{obj}})\\!\\to\\!z_{\\text{obj}}$\n$G_{\\text{emb}}(y_{\\text{emb}})\\!\\to\\!z_{\\text{emb}}$\n(0-skip nonlinear\nTopoDecoder +\nKurtosis $\\alpha_i$ +\nStasis Overshoot)\n$\\rightarrow z_{\\text{geo}}$", "#FFFFFF", "#E69F00")
+    box(59.3, 7.2, 13.9, 22.8, "Rank-Matched\nGeodesic Chart", "If $r_{\\mathrm{obj}}>0$:\n$G_{\\mathrm{obj}}(y_{\\mathrm{obj}})\\to z_{\\mathrm{obj}}$\n$G_{\\mathrm{emb}}(y_{\\mathrm{emb}})\\to z_{\\mathrm{emb}}$\n(0-skip nonlinear\nTopoDecoder +\nKurtosis $\\alpha_i$ +\nStasis Overshoot)\n$\\rightarrow z_{\\mathrm{geo}}$", "#FFFFFF", "#E69F00", ls_b=1.38, title_lines=2)
 
     # Stage 2B
-    box(78.0, 17.5, 19.5, 12.2, "Visual Amortization", "Factored $V_{\\text{sem}}^\\perp$ Noise\n+ 3-Donor BG CutMix\n+ Parseval $y_{nc}\\!\\perp\\!z_{\\text{geo}}$\n+ Dormant Stasis + Aux ID\n(ALL aux deleted pre-eval!)", "#FFFFFF", "#009E73")
+    box(78.0, 18.6, 19.5, 12.6, "Visual Amortization", "Factored $V_{\\mathrm{sem}}^\\perp$ Noise\n+ 3-Donor BG CutMix\n+ Parseval $y_{\\mathrm{nc}} \\perp z_{\\mathrm{geo}}$\n+ Dormant Stasis + Aux ID\n(ALL aux deleted pre-eval!)", "#FFFFFF", "#009E73", ls_b=1.40)
 
-    # Deployed Test-Time Model
-    box(78.0, 3.0, 19.5, 12.2, "Deployed World Model", "NullSinkPatchAdapter\n(16 queries + 1 null sink)\n$\\rightarrow z_t = [z_{\\text{obj}}, z_{\\text{emb}}, z_{\\text{kin}}]\\!\\in\\!\\mathbb{R}^{64}$\n+ VelocityDualBranch\nPredictor $P_\\psi(z_t,\\Delta z_t,a_t)$\n9.7 ms/step CEM!", "#DDF4E8", "#007052", title_col="#00553D", lw=2.0)
+    # Deployed Test-Time Model (generous height & padding so bottom line never crowds border!)
+    box(78.0, 2.8, 19.5, 13.4, "Deployed World Model", "NullSinkPatchAdapter\n(16 queries + 1 null sink)\n$\\rightarrow z_t = [z_{\\mathrm{obj}}, z_{\\mathrm{emb}}, z_{\\mathrm{kin}}] \\in \\mathbb{R}^{64}$\n+ VelocityDualBranch\nPredictor $P_\\psi(z_t,\\Delta z_t,a_t)$\n9.7 ms/step CEM!", "#DDF4E8", "#007052", title_col="#00553D", lw=2.0, fs_b=6.7, ls_b=1.40)
 
     # Arrows
-    arrow(14.5, 22.5, 18.0, 25.0)
-    arrow(14.5, 14.0, 18.0, 11.5)
-    arrow(26.75, 21.0, 26.75, 18.5, col="#0072B2")
-    arrow(35.5, 24.5, 37.5, 21.5, col="#0072B2")
-    arrow(35.5, 12.0, 37.5, 14.5, col="#0072B2")
-    arrow(54.7, 17.5, 59.3, 17.5, col="#B87300")
-    arrow(73.2, 22.0, 78.0, 23.0, col="#009E73")
+    arrow(14.5, 23.0, 18.0, 26.2)
+    arrow(14.5, 14.5, 18.0, 11.8)
+    arrow(26.75, 21.8, 26.75, 19.2, col="#0072B2")
+    arrow(35.5, 25.5, 37.5, 22.5, col="#0072B2")
+    arrow(35.5, 12.0, 37.5, 14.8, col="#0072B2")
+    arrow(54.7, 18.6, 59.3, 18.6, col="#B87300")
+    arrow(73.2, 23.5, 78.0, 24.5, col="#009E73")
     # Route y_nc / V_sem_perp / B_t cleanly underneath Stage 2A so ZERO lines cross text!
-    ax.plot([54.7, 56.6, 56.6, 75.4, 75.4], [9.5, 9.5, 3.6, 3.6, 19.6], color="#0072B2", ls=":", lw=1.35)
-    arrow(75.4, 19.6, 78.0, 19.6, col="#0072B2", ls=":", lw=1.35)
-    ax.text(66.2, 4.3, "$y_{nc},\\; V_{\\text{sem}}^\\perp,\\; B_t$", ha="center", va="bottom", fontsize=7.6, color="#0072B2", style="italic",
+    ax.plot([54.7, 56.6, 56.6, 75.4, 75.4], [9.8, 9.8, 3.8, 3.8, 20.6], color="#0072B2", ls=":", lw=1.35)
+    arrow(75.4, 20.6, 78.0, 20.6, col="#0072B2", ls=":", lw=1.35)
+    ax.text(66.2, 4.4, "$y_{\\mathrm{nc}},\\; V_{\\mathrm{sem}}^\\perp,\\; B_t$", ha="center", va="bottom", fontsize=7.6, color="#0072B2", style="italic",
             bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFF8F0", edgecolor="none", alpha=0.9))
-    arrow(87.75, 17.5, 87.75, 15.2, col="#007052", lw=2.0)
+    arrow(87.75, 18.6, 87.75, 16.2, col="#007052", lw=2.0)
 
     fig.suptitle("ViT-FCG-JEPA v3.1: Factorized Causal Geodesic Amortization (Zero Privileged State, Zero Test-Time Auxiliaries)", fontsize=10.8, fontweight="bold", y=0.98)
     save_fig(fig, "fig2_architecture")
@@ -1396,11 +1420,11 @@ def make_fig7_ablations_t2(M: Dict[str, Any]) -> None:
     ax.axvline(0.0, color="#111111", lw=1.1)
     for yi, (vc, vg) in enumerate(zip(dcem, dgd)):
         ax.text(vc + (-1.5 if vc < 0 else 1.2), yi - h / 2, f"{vc:+.1f}%", va="center", ha="right" if vc < 0 else "left", fontsize=7.2, fontweight="bold" if vc < -10 else "normal")
-    # OOD inset annotation for Row 7
+    # OOD inset annotation for No S2B Aug/Sink
     f_dr = 100 * ood_ab["ood_droid_rooms"]["full_v31"]["cem_ever_success_rate"]["mean"]
     a_dr = 100 * ood_ab["ood_droid_rooms"]["no_s2b_aug_nullsink"]["cem_ever_success_rate"]["mean"]
-    ax.text(0.02, 0.04, f"OOD DROID Rooms (Row 7):\nFull {f_dr:.1f}% vs No-Aug {a_dr:.1f}% ({a_dr-f_dr:+.1f}%)",
-            transform=ax.transAxes, fontsize=7.3, bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFF8F0", edgecolor="#E69F00"))
+    ax.text(0.02, 0.04, f"OOD DROID Rooms (No S2B Aug/Sink):\nFull {f_dr:.1f}% vs No-Aug {a_dr:.1f}% ({a_dr-f_dr:+.1f}%)",
+            transform=ax.transAxes, fontsize=7.2, bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFF8F0", edgecolor="#E69F00"))
     ax.set_yticks(y); ax.set_yticklabels([lbl for _, lbl in pm_rows], fontsize=8.0)
     ax.invert_yaxis()
     ax.set_xlim(-82, 20)
@@ -1463,7 +1487,8 @@ def make_fig8_droid100(M: Dict[str, Any], gal: Any) -> None:
     rnd_r = d9["null_baselines"]["random_cross_ep_retr_xyz_cm"]["mean"]
     ax1.axhline(pca_r, color="#555555", ls="--", lw=1.1, label=f"Frozen DINOv2 PCA-64 ({pca_r:.2f} cm)")
     ax1.axhline(rnd_r, color="#999999", ls=":", lw=1.1, label=f"Random Retrieval ({rnd_r:.2f} cm)")
-    ax1.text(0, y_ret[0] + e_ret[0] + 0.35, f"{y_ret[0]:.2f} cm\n(#1)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=COL["vit_fcg_jepa_v31"])
+    # Place #1 callout cleanly inside the royal-blue bar (below error bar & completely clear of the 30.98 cm dashed line!)
+    ax1.text(0, 24.0, f"{y_ret[0]:.2f}\ncm\n(#1)", ha="center", va="center", fontsize=7.0, fontweight="bold", color="white", linespacing=1.12)
     ax1.set_xticks(x); ax1.set_xticklabels(xl, fontsize=7.8)
     ax1.set_ylim(22, 38.2)
     ax1.set_ylabel("Cross-Episode 1-NN XYZ Error (cm ↓)")
@@ -1658,14 +1683,24 @@ def main() -> None:
     parser.add_argument(
         "--tables-only",
         action="store_true",
-        help="Rebuild only manifest_sha256.json and master_audited_tables.{json,md} + master_latex_tables.tex (CPU-only, no viz_assets needed).",
+        help="Rebuild only master_audited_tables.{json,md} and master_latex_tables.tex (CPU-only, no viz_assets needed).",
+    )
+    parser.add_argument(
+        "--figures-only",
+        action="store_true",
+        help="Rebuild master tables and all 8 publication figures (skipping YouTube MP4 exports).",
+    )
+    parser.add_argument(
+        "--update-manifest",
+        action="store_true",
+        help="Regenerate results/manifest_sha256.json (disabled by default to protect the frozen SHA-256 manifest).",
     )
     args = parser.parse_args()
 
     setup_pub_style()
-    print("[1/3] Building Frozen SHA-256 Manifest + Master Audited Tables (JSON, MD, LaTeX)...", flush=True)
-    master = build_manifest_and_master_truth()
-    print("  -> manifest_sha256.json, master_audited_tables.json, master_audited_tables.md, master_latex_tables.tex OK!", flush=True)
+    print("[1/3] Building Master Audited Tables (JSON, MD, LaTeX)...", flush=True)
+    master = build_manifest_and_master_truth(update_manifest=args.update_manifest)
+    print("  -> master_audited_tables.json, master_audited_tables.md, master_latex_tables.tex OK!", flush=True)
     if args.tables_only:
         print("TABLES-ONLY REBUILD COMPLETE — ZERO ERRORS, ZERO NaNs!", flush=True)
         return
@@ -1681,6 +1716,9 @@ def main() -> None:
     make_fig7_ablations_t2(master)
     make_fig8_droid100(master, gal)
     print(f"  -> All 8 figures (16 PDF+PNG files) saved cleanly to {FIG_DIR}", flush=True)
+    if args.figures_only:
+        print("FIGURES-ONLY REBUILD COMPLETE — ZERO ERRORS, ZERO NaNs!", flush=True)
+        return
 
     print("[3/3] Exporting YouTube Production Assets (Upscaled PNG Strips + H.264 .mp4 Videos)...", flush=True)
     yt_m = export_youtube_assets(gal)

@@ -5,7 +5,7 @@ ZERO retraining — loads existing checkpoints from `/tmp/vit_fcg_cache/ckpts_v3
 `/tmp/vit_fcg_cache/ckpts_baselines/`!
 
 Saves:
-- `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t4_attn_ood.json`
+- `results/phase9_t4_attn_ood.json`
 - `/tmp/vit_fcg_cache/viz_assets/{attn_gallery.npz, pm_davis_rollouts.npz, manip_davis_rollouts.npz}`
 """
 
@@ -1109,7 +1109,7 @@ def main() -> None:
     data["stage"] = "phase9_t4_gt_attention_and_4regime_ood_transfer"
     data.setdefault("created_utc", datetime.now(timezone.utc).isoformat())
 
-    backbone = FrozenDINOv2(device="cuda", local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda")
     _ensure_droid_ood_npy(n_clips=30, frames_per_clip=90)
 
     t4a_res, viz_gallery = run_t4a(backbone)

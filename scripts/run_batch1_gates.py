@@ -5,7 +5,7 @@
 - T_DROID_DIAG-A: Quantitative root-cause decomposition on DROID Fold 0 (global cross-room Ridge vs within-room
        per-episode Ridge across `v3.1`, `v3.1_2800pred_obj0`, `v3.1_2800pred_default`, `cf_jepa`, `jepa_bisim`).
 
-Saves all raw numbers to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/batch1_t0_t5a_droiddiag.json`.
+Saves all raw numbers to `results/batch1_t0_t5a_droiddiag.json`.
 """
 
 from __future__ import annotations
@@ -253,7 +253,7 @@ def run_t0_clean_and_val_gates() -> Dict[str, Any]:
     print("\n" + "=" * 78, flush=True)
     print("T0: Pre-Registered v3.1 Gates (Clean + 12-clip VAL DAVIS — ZERO TEST PEEKING!)", flush=True)
     print("=" * 78, flush=True)
-    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16, local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda", dtype=torch.bfloat16)
     out: Dict[str, Any] = {}
 
     # 1. PointMaze-Medium-Clean (seed 0)
@@ -420,6 +420,9 @@ def run_t0_droid_and_diag_a() -> Dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description="Run Batch-1 gates (T5A GT ceilings, T0 Clean/Val/DROID gates, Fold-0 DROID diag).")
+    parser.parse_args()
     t0 = time.perf_counter()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     if OUT_PATH.exists():

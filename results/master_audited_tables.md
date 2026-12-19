@@ -1,7 +1,7 @@
 # ViT-FCG-JEPA v3.1 — Master Audited Experimental Tables (Single Source of Truth)
 
-- **Generated (UTC):** `2026-12-18T21:23:17.018691+00:00`
-- **SHA-256 Manifest:** `/home/agentic_works/video-studio/projects/vit-fcg-jepa-release/results/manifest_sha256.json`
+- **Generated (UTC):** `2026-12-19T08:48:10.684402+00:00`
+- **SHA-256 Manifest:** `results/manifest_sha256.json`
 - **Test-Time Params:** `v3.1 = 1,154,560` (2D) / `1,154,944` (5D) vs `Official DINO-WM = 19,848,262` (`17.19×` smaller, `0` test-time auxiliaries).
 - **True Training Compute:** `v3.1 = 2,443,520` true encoder frames (`S1.1 VIB 875,520 + S2B 1,568,000`) vs Phase-5 compact baselines `1,433,600` frames & `T_COMPUTE` baselines `3,840,000` frames (`1.57×` MORE frames / `3×` wall-clock).
 - **Matched Planning Latency (Phase 7):** **`70.5×`** faster CEM & **`17.77×`** faster GD vs `19.85M` Official DINO-WM (`3.06×` faster CEM vs `1.15M` DINO-WM). *T1 native frameskip=5 Official DINO-WM uses a 4x larger CEM sample budget than Phase-7 matched MPC; cite Phase-7 exact matched 70.5x CEM / 17.77x GD for v3.1 (18.1x GD for v3).*

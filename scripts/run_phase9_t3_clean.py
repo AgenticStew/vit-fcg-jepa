@@ -7,7 +7,7 @@ at full Phase-5 compute (`2800` steps / `2400` for `dino_wm`) when DAVIS distrac
   2. `cube_single_clean`      (dormant `cube0`, `arm_xyz`, `arm_grip`, `k=1,5,10` rollouts)
   3. `scene_clean`            (collected deterministically in memory: 80 eps x 180 steps, all 5 dormant objects + arm/grip + rollouts!)
 
-Saves atomically to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t3_clean_baselines.json`.
+Saves atomically to `results/phase9_t3_clean_baselines.json`.
 """
 
 from __future__ import annotations
@@ -201,7 +201,7 @@ def run_pm_clean(data: Dict[str, Any], force: bool = False) -> None:
         return
 
     print(f"\n{'='*92}\nT3 Clean Sanity Suite: {ds_name} (6 methods x 3 seeds, full Phase-5 compute)\n{'='*92}", flush=True)
-    bb = FrozenDINOv2(device="cuda", local_files_only=True)
+    bb = FrozenDINOv2(device="cuda")
     ds = load_offline_dataset(str(DATASET_DIR / f"{ds_name}.pt"), backbone=bb, device="cuda", verbose=True)
     assert ds.get("distractor") == "none"
     ps = collect_unseen_probe_suite("pointmaze_medium", distractor="none", backbone=bb, seed=900)
@@ -236,7 +236,7 @@ def run_manip_clean(data: Dict[str, Any], force: bool = False) -> None:
     os.environ["MESA_D3D12_DEFAULT_ADAPTER_NAME"] = "NVIDIA"
     os.environ["MUJOCO_GL"] = "egl"
 
-    bb = FrozenDINOv2(device="cuda", local_files_only=True)
+    bb = FrozenDINOv2(device="cuda")
     for ds_name, env_name, extractor in [
         ("cube_single_clean", "cube_single", _extract_cs),
         ("scene_clean", "scene", _extract_sc),

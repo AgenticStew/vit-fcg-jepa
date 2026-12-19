@@ -95,18 +95,18 @@ def _run_script(script_name: str, extra_args: List[str] | None = None, dry_run: 
 def run_stage(stage: str, dry_run: bool = False) -> None:
     stage_map = {
         "a": [
-            ("run_phase5_final_5seed.py", []),
-            ("run_phase6_v3_5seed.py", []),
+            ("run_phase5_final_5seed.py", ["--phase", "all"]),
+            ("run_phase6_v3_5seed.py", ["--phase", "all"]),
             ("run_phase6_v31_5seed.py", ["--part", "davis"]),
         ],
         "b": [
-            ("download_stage_bc_assets.py", []),
-            ("run_phase7_stage_b.py", []),
+            ("download_stage_bc_assets.py", ["vjepa2"]),
+            ("run_phase7_stage_b.py", ["--phase", "all"]),
             ("run_phase9_t1_dinowm_fs5.py", []),
             ("run_phase9_t6_vjepa2_5seed.py", []),
         ],
         "c": [
-            ("download_stage_bc_assets.py", []),
+            ("download_stage_bc_assets.py", ["droid"]),
             ("run_phase8_droid_real.py", []),
             ("run_phase6_v31_5seed.py", ["--part", "droid"]),
         ],
@@ -137,7 +137,12 @@ def main() -> None:
     parser.add_argument(
         "--rebuild-tables",
         action="store_true",
-        help="Programmatically rebuild master_audited_tables.{json,md} and master_latex_tables.tex from frozen JSONs.",
+        help="Programmatically rebuild master_audited_tables.{json,md} and master_latex_tables.tex from frozen JSONs (without overwriting manifest_sha256.json unless --update-manifest is passed).",
+    )
+    parser.add_argument(
+        "--update-manifest",
+        action="store_true",
+        help="When combined with --rebuild-tables, regenerate results/manifest_sha256.json.",
     )
     parser.add_argument(
         "--print-tables",
@@ -170,7 +175,10 @@ def main() -> None:
         if not verify_checksums():
             sys.exit(1)
     if args.rebuild_tables:
-        _run_script("build_master_audited_assets.py", ["--tables-only"], dry_run=args.dry_run)
+        rebuild_args = ["--tables-only"]
+        if args.update_manifest:
+            rebuild_args.append("--update-manifest")
+        _run_script("build_master_audited_assets.py", rebuild_args, dry_run=args.dry_run)
     if args.print_tables:
         print_tables()
     if args.preflight:

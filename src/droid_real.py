@@ -35,7 +35,7 @@ from src.baselines_3d import CFJEPA3DWorldModel, DinoWM3DModel
 from src.eval_mpc_3d import UnifiedPlannerModelView
 
 DROID_ROOT = Path("/tmp/vit_fcg_cache/droid_100")
-FFMPEG_BIN = shutil.which("ffmpeg") or "/home/agentic_works/.local/bin/ffmpeg"
+FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 VIDEO_REL_PATH = "videos/observation.images.exterior_image_1_left/chunk-000/file-000.mp4"
 PARQUET_REL_PATH = "data/chunk-000/file-000.parquet"
 EPISODES_META_REL_PATH = "meta/episodes/chunk-000/file-000.parquet"
@@ -149,7 +149,7 @@ def load_droid_100_in_ram(
 
     # Stream-decode AV1 via libdav1d and encode directly with FrozenDINOv2 (zero raw RGB video stored in RAM!)
     dev = torch.device(device if torch.cuda.is_available() else "cpu")
-    backbone = FrozenDINOv2(device=dev, dtype=torch.bfloat16, local_files_only=True)
+    backbone = FrozenDINOv2(device=dev, dtype=torch.bfloat16)
     tokens_cpu = torch.empty((n_rows, 256, 384), dtype=torch.bfloat16)
 
     frame_bytes = RAW_H * RAW_W * 3

@@ -12,7 +12,7 @@ Design:
   - Computes exact N=5 (`df=4`) paired & Welch p-values comparing `vit_fcg_jepa_v31` vs every baseline!
   - Keeps 1024D features strictly in RAM one env at a time (`del` + `gc.collect()` between envs; ZERO disk dumps!).
 
-Saves atomically to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t6_vjepa2_5seed.json`.
+Saves atomically to `results/phase9_t6_vjepa2_5seed.json`.
 """
 
 from __future__ import annotations
@@ -209,7 +209,7 @@ def run_pm_part(data: Dict[str, Any], p5: Dict[str, Any], p7: Dict[str, Any], fo
         return
 
     print(f"\n{'='*92}\nT6 FrozenVJEPA2 (1024D) 5-Seed Expansion: {ds_name} ({len(pending)} runs pending)\n{'='*92}", flush=True)
-    bb = FrozenVJEPA2(device="cuda", local_files_only=True)
+    bb = FrozenVJEPA2(device="cuda")
     ds = load_offline_dataset(str(DATASET_DIR / f"{ds_name}.pt"), backbone=bb, device="cuda", verbose=True)
     assert ds.get("distractor") == "train"
     ps = collect_unseen_probe_suite("pointmaze_medium", distractor="test", backbone=bb, seed=900)
@@ -276,7 +276,7 @@ def run_cs_part(data: Dict[str, Any], p5: Dict[str, Any], p7: Dict[str, Any], fo
         return
 
     print(f"\n{'='*92}\nT6 FrozenVJEPA2 (1024D) 5-Seed Expansion: {ds_name} ({len(pending)} runs pending)\n{'='*92}", flush=True)
-    bb = FrozenVJEPA2(device="cuda", local_files_only=True)
+    bb = FrozenVJEPA2(device="cuda")
     ds = load_offline_dataset(str(DATASET_DIR / f"{ds_name}.pt"), backbone=bb, device="cuda", verbose=True)
     assert ds.get("distractor") == "train"
     ps = collect_unseen_probe_suite("cube_single", distractor="test", backbone=bb, seed=900)

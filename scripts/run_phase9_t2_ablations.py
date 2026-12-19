@@ -17,7 +17,7 @@ on `pointmaze_medium_davis` and `scene_davis` (exact Phase-5 SHA-256 & init_err 
   Row 9  (Stage 2B):  no_kinematic_comp— geo_dim=64, use_aux_inv=False (res_dim=0 on both envs!)
   Row 10 (Stage 2A/B): no_kurtosis_all — s2a_kwargs={"use_kurtosis": False}, use_s2b_kurtosis=False
 
-Saves atomically to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t2_v31_ablations.json`.
+Saves atomically to `results/phase9_t2_v31_ablations.json`.
 """
 
 from __future__ import annotations
@@ -218,7 +218,7 @@ def run_pm_part(data: Dict[str, Any], p5: Dict[str, Any], p6: Dict[str, Any], fo
         return
 
     print(f"\n{'='*92}\nT2 Isolated v3.1 Ablations: {ds_name} ({len(rows_for_pm)} ablation rows x 3 seeds)\n{'='*92}", flush=True)
-    bb = FrozenDINOv2(device="cuda", local_files_only=True)
+    bb = FrozenDINOv2(device="cuda")
     ds = load_offline_dataset(str(DATASET_DIR / f"{ds_name}.pt"), backbone=bb, device="cuda", verbose=True)
     ps = collect_unseen_probe_suite("pointmaze_medium", distractor="test", backbone=bb, seed=900)
     assert ps["probe_suite_sha256"] == p5_sha
@@ -347,7 +347,7 @@ def run_scene_part(data: Dict[str, Any], p5: Dict[str, Any], p6: Dict[str, Any],
         return
 
     print(f"\n{'='*92}\nT2 Isolated v3.1 Ablations: {ds_name} ({len(rows_for_sc)} ablation rows x 3 seeds)\n{'='*92}", flush=True)
-    bb = FrozenDINOv2(device="cuda", local_files_only=True)
+    bb = FrozenDINOv2(device="cuda")
     ds = load_offline_dataset(str(DATASET_DIR / f"{ds_name}.pt"), backbone=bb, device="cuda", verbose=True)
     ps = collect_unseen_probe_suite("scene", distractor="test", backbone=bb, seed=900)
     assert ps["probe_suite_sha256"] == p5_sha

@@ -29,7 +29,7 @@ Pre-trained Vision Transformer world models (`DINO-WM`, `SIGReg` / `LeWorldModel
   <img src="paper/figures/fig2_architecture.png" alt="ViT-FCG-JEPA v3.1 Three-Stage Factorized Architecture" width="98%" />
 </p>
 
-- **Stage 1 (Closed-Form Causal Discovery, Deleted Pre-Eval):** Per-patch centering + reduced-rank token ZCA + shot-cut gating $w_t^{\mathrm{cut}}$ (1.0) $\to$ split-half gauge-aligned VIB inverse-dynamics encoder $c_t^{(0)} \in \mathbb{R}^{16}$ breaking the occlusion identifiability barrier (1.1) $\to$ Pass-1 action-RFF Ridge ($k \in \{1,3,12\}$) + $16\times$ episode-permutation Empirical Wiener + hard-negative prototype sharpening, Fisher splitting, moving-event site merging, and Pass-2 residual causal pursuit (1.2) $\to$ unsupervised embodiment/object partition, strict zero-Tikhonov Theorem-1 ZCA, and an unwhitened 2-condition $y_{\mathrm{nc}}$ guard keeping $k_{\mathrm{nc}} = 16$ on DAVIS/DROID and $0$ on clean static backgrounds (1.3).
+- **Stage 1 (Closed-Form Causal Discovery, Deleted Pre-Eval):** Per-patch centering + reduced-rank token ZCA + shot-cut gating $w_t^{\mathrm{cut}}$ (1.0) $\to$ split-half gauge-aligned VIB inverse-dynamics encoder $c_t^{(0)} \in \mathbb{R}^{16}$ breaking the occlusion identifiability barrier (1.1) $\to$ Pass-1 action-RFF Ridge ($k \in \{1,3,12\}$) + $16\times$ episode-permutation Empirical Wiener + hard-negative prototype sharpening, Fisher splitting, moving-event site merging, and Pass-2 residual causal pursuit (1.2) $\to$ unsupervised embodiment/object partition, strict zero-Tikhonov Theorem-1 ZCA, and an unwhitened 2-condition $y_{\mathrm{nc}}$ guard layered atop $16\times$ permutation Wiener (restoring $k_{\mathrm{nc}} = 14\text{--}19$ on DAVIS/DROID while staying $0$ on Clean Scene, Clean Cube-Single, and $2/3$ Clean PointMaze seeds) (1.3).
 - **Stage 2A (Pure Vector-Space Geodesic Chart, Deleted Pre-Eval):** Rank-matched object/embodiment charts $(G_{\mathrm{obj}}, G_{\mathrm{emb}})$ with `0.0`-skip nonlinear topological decoders, one-sided `CAP-Reg`, innovation-kurtosis weights $\alpha_i$, and `VelocityDualBranchPredictor` with $k \in \{1,3\}$ Stasis Overshoot.
 - **Stage 2B $\to$ Deployed World Model (`1.15M` Params, `0` Stage-1 Buffers):** Visual amortization into a shared `NullSinkPatchAdapter` (16 queries + 1 learned null-sink token $(k_{\mathrm{null}}, v_{\mathrm{null}})$) + `VelocityDualBranchPredictor`, trained with factored $O(d_c r_{\mathrm{sem}})$ Theorem-3 $P_\perp$ noise, 3-donor background CutMix, $z_{\mathrm{geo}}$-orthogonalized Parseval $y_{\mathrm{nc}}$ rejection, dormant-object stasis, and auxiliary inverse dynamics (all deleted before evaluation).
 
@@ -87,14 +87,20 @@ Pre-trained Vision Transformer world models (`DINO-WM`, `SIGReg` / `LeWorldModel
 
 ## Quickstart & 1-Command Reproduction
 
-Tested on **NVIDIA RTX 5090**, CUDA 12.8, Python 3.11/3.12, PyTorch 2.7.1. All table audits, SHA-256 verification, and integrity unit tests run in `< 3s` on CPU with zero downloads:
+Tested on **NVIDIA RTX 5090**, CUDA 12.8, Python 3.11/3.12, PyTorch 2.7.1. All SHA-256 verifications (`< 1s`), table rebuilds, and the 7-check integrity test suite run on CPU with zero downloads.
+
+### Prerequisites (for Full GPU Reproduction Only)
+- **Headless MuJoCo EGL:** `export MUJOCO_GL=egl` (set automatically by training scripts; requires EGL/OpenGL GPU drivers).
+- **DAVIS-2017 Dataset:** Download [`DAVIS-2017-trainval-480p.zip`](https://data.vision.ee.ethz.ch/csergi/share/davis/DAVIS-2017-trainval-480p.zip) and unzip to `/tmp/vit_fcg_cache/DAVIS` (or pass `--davis-root` / set `DAVIS_ROOT`).
+- **AV1 Decoding (`DROID-100` Stage C):** Ensure `ffmpeg` with `libdav1d` is on `PATH` (used by `src/droid_real.py` to stream-decode `lerobot/droid_100`).
+- **HuggingFace Backbones:** `DINOv2` and `V-JEPA 2` load from local cache first and automatically download on fresh installs (pass `--offline` or set `HF_HUB_OFFLINE=1` for strictly offline environments).
 
 ```bash
 git clone https://github.com/AgenticStew/vit-fcg-jepa.git
 cd vit-fcg-jepa
 pip install -r requirements.txt
 
-# 1. Instant CPU verification of all 25 frozen JSON SHA-256 checksums & model invariants
+# 1. Instant CPU verification of all 25 frozen JSON SHA-256 checksums & 7 integrity tests
 python reproduce.py --verify-checksums
 python tests/test_release_integrity.py
 
@@ -102,9 +108,9 @@ python tests/test_release_integrity.py
 python reproduce.py --rebuild-tables
 python reproduce.py --print-tables
 
-# 3. GPU reproduction (requires MuJoCo EGL + DAVIS-2017 / DROID-100 downloads)
-python reproduce.py --preflight          # 4 pre-flight math unit tests
-python reproduce.py --stage a            # Stage A: 5-seed DINOv2 DAVIS shootout
+# 3. GPU reproduction (requires MuJoCo EGL + DAVIS-2017 / DROID-100 assets)
+python reproduce.py --preflight          # 4 pre-flight math unit tests (writes git-ignored *_repro.json)
+python reproduce.py --stage a            # Stage A: 5-seed DINOv2 DAVIS shootout (v3, v3.1, baselines)
 python reproduce.py --stage b            # Stage B: Official 19.85M DINO-WM & V-JEPA 2
 python reproduce.py --stage c            # Stage C: Real-world DROID-100 5-fold CV
 python reproduce.py --stage stress       # T1, T2, T3, T4, T5B, T6, T_COMPUTE
@@ -116,6 +122,9 @@ python reproduce.py --stage stress       # T1, T2, T3, T4, T5B, T6, T_COMPUTE
 
 ```text
 vit-fcg-jepa/
+├── LICENSE                       # MIT License (2026 Stewart Rose-Innes)
+├── CITATION.cff                  # Machine-readable citation metadata
+├── requirements.txt              # Verified Python/PyTorch/MuJoCo dependencies
 ├── reproduce.py                  # 1-command CLI (--verify-checksums, --rebuild-tables, --preflight, --stage)
 ├── paper/
 │   ├── vit_fcg_jepa_paper.pdf    # Compiled camera-ready preprint PDF
@@ -128,7 +137,7 @@ vit-fcg-jepa/
 ├── scripts/                      # All audited Stage A/B/C and Stress-Test (T1–T6, T_COMPUTE) runners
 ├── results/                      # 25 frozen SHA-256-audited JSON logs + master_audited_tables.{json,md}
 └── tests/
-    └── test_release_integrity.py # 5-check CPU integrity suite (SHA-256, imports, params, P_perp, zero NaNs)
+    └── test_release_integrity.py # 7-check CPU integrity suite (SHA-256, imports, params, P_perp, zero NaNs, paths, CLI)
 ```
 
 ---
@@ -140,10 +149,10 @@ We explicitly document every limitation and negative result in Section 7 of [`pa
 1. **Matched Planning Latency Disclosure:** Exact matched speedups vs `19.85M` Official DINO-WM are **`70.5×` CEM** and **`17.77×` GD** (`18.1×` for `v3`) on Phase-7 matched MPC (`96×4 = 384` CEM trajectories/replan). `T1` native `frameskip=5` Official DINO-WM uses a **`4×` larger CEM sample budget** (`256×6 = 1,536` trajectories/replan) and should never be cited as a matched-budget speedup without noting that budget difference.
 2. **`v3` vs `v3.1` Trade-offs:** `v3.1`'s unwhitened 2-condition guard restores `k_nc = 16` across DAVIS & DROID (where `v3` collapsed to `0`) and improves Scene `button0`/`drawer`, Scene seed stability (`±0.020` vs `±0.142`), and DROID retrieval (`28.07 cm` vs `29.48 cm`), while trading `PointMaze` CEM-final (`52% → 41%`), `T2` 3-seed GD (`75% → 70%`), and `Scene` `cube0` dormant $R^2$ (`+0.172 → -0.292`).
 3. **Closed-Loop Manipulation Gap & `V_CRL` Negative Result:** Frozen-encoder BC still trails `T5A` GT-state ceilings (`92% / 86% / 87.5%`), Cube-Double vs `JEPA-Bisim` has paired $p=0.174$ (Welch $p=0.056$), and Gate-3 pure latent `V_CRL` visual-goal MPC failed (`0.0%` on Clean Cube-Single, `5.0%` on Clean Scene) because single-frame visual goals cannot encode multi-stage grasp-and-place subgoals without demonstrations.
-4. **Zero-Shot OOD Boundaries (`T4B`):** Moving geometric discs in `ood_procedural_shapes` visually mimic the PointMaze sphere agent (dropping CEM to `20.0%`), and Cube-Single OOD `arm_xyz` shifts (`0.33–0.69` vs `0.84–0.94` for arm-only baselines) even as dormant cube $R^2$ remains `+0.744–+0.930`.
+4. **Zero-Shot OOD Boundaries (`T4B`):** Moving geometric discs in `ood_procedural_shapes` visually mimic the PointMaze sphere agent (dropping CEM to `20.0%`), and Cube-Single OOD `arm_xyz` shifts (`0.33` to `0.69` vs `0.84` to `0.94` for arm-only baselines) even as dormant cube $R^2$ remains `+0.744` to `+0.930`.
 5. **Ablation Nuances (`T2`):** `no_kurtosis_all` is neutral-to-slightly-higher on PointMaze (`76.7%` vs `70.0%`) and `no_parseval_ync` trades slight ID score for worse cross-video leakage (`0.163 → 0.202`).
 6. **`V-JEPA 2` Spatial Limit & Overhead (`T6`):** On `Cube-Single`, V-JEPA 2's coarser video patch representation yields borderline dormant cube $p$-values vs `AC-MTM` ($p_{\mathrm{rel}}=0.057$) and `JEPA-Bisim` ($p_{\mathrm{rel}}=0.070$), and $1024$D Stage-1/Parseval ops increase total Cube-Single training wall-clock to `870.5s`.
-7. **Real-World `DROID-100` Open-Loop Rollouts:** `lerobot/droid_100` spans 100 episodes across **47 distinct language tasks** (NOT 47 distinct rooms) with uncalibrated camera extrinsics. Unmodified `v3.1` wins cross-episode pose retrieval (`28.07 cm`) but loses open-loop $k=5/10$ $\Delta\mathrm{XYZ}$ $R^2$ (`-0.442 / -0.373`) to `CF-JEPA` (`+0.183 / +0.199`) and `JEPA-Bisim` (`+0.066 / +0.086`). Fold-0 global diagnostic (`T_DROID_DIAG-A`) isolates the root cause: Stage 1.2's object partition assigns `obj_dim=14` to background parallax under shifting viewpoints; disabling `obj_dim=0` recovers $k=10$ $\Delta\mathrm{XYZ}$ from `-0.412` to `-0.079` (matching `JEPA-Bisim -0.083`).
+7. **Real-World `DROID-100` Open-Loop Rollouts:** `lerobot/droid_100` spans 100 episodes across **47 distinct language tasks** (NOT 47 distinct rooms) with uncalibrated camera extrinsics. Unmodified `v3.1` wins cross-episode pose retrieval (`28.07 cm`) but loses open-loop $k=5/10$ $\Delta\mathrm{XYZ}$ $R^2$ (`-0.442 / -0.373`) to `CF-JEPA` (`+0.183 / +0.199`) and `JEPA-Bisim` (`+0.066 / +0.086`). Fold-0 global diagnostic (`T_DROID_DIAG-A`) isolates the root cause: Stage 1.2's object partition assigns `obj_dim=14` to background parallax under shifting viewpoints; setting `obj_dim=0` recovers $k=10$ $\Delta\mathrm{XYZ}$ from `-0.412` to `-0.079` (matching `JEPA-Bisim -0.083`).
 
 ---
 

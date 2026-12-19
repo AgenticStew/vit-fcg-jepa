@@ -13,7 +13,7 @@ Faithful to `gaoyuezhou/dino_wm` (`arXiv:2411.04983`):
 - Evaluates `N = 3` seeds (`0, 1, 2`) on BOTH `pointmaze_medium_clean` (verifying strong Clean SR
   with zero handicapping!) AND `pointmaze_medium_davis` (exact Phase-5 SHA-256 & `init_err` parity!).
 
-Saves cleanly to `/home/agentic_works/video-studio/projects/vit-fcg-jepa/results/phase9_t1_official_dinowm_fs5.json`.
+Saves cleanly to `results/phase9_t1_official_dinowm_fs5.json`.
 """
 
 from __future__ import annotations
@@ -666,7 +666,7 @@ def main() -> None:
     data["num_hist"] = NUM_HIST
     data["seeds"] = list(SEEDS)
 
-    backbone = FrozenDINOv2(device="cuda", local_files_only=True)
+    backbone = FrozenDINOv2(device="cuda")
 
     # --- 1. Clean PointMaze (`seeds 0..2`, or `seed 0` if --clean-gate-only) ---
     clean_seeds = [0] if args.clean_gate_only else list(SEEDS)

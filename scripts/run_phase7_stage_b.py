@@ -540,8 +540,12 @@ def run_b2_manip(data: Dict[str, Any], p5: Dict[str, Any], force: bool = False) 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", choices=["b2_clean", "b1_clean", "b1_manip", "b2_pointmaze", "b2_manip", "b1_pointmaze"], required=True)
+    parser = argparse.ArgumentParser(description="Run Stage B Official 19.85M DINO-WM & V-JEPA 2 experiments.")
+    parser.add_argument(
+        "--phase",
+        choices=["b2_clean", "b1_clean", "b1_manip", "b2_pointmaze", "b2_manip", "b1_pointmaze", "all"],
+        default="all",
+    )
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
@@ -567,6 +571,13 @@ def main() -> None:
         run_b2_manip(data, p5, force=args.force)
     elif args.phase == "b1_pointmaze":
         run_b1_pointmaze(data, p5, p6, force=args.force)
+    elif args.phase == "all":
+        run_b1_clean(data, force=args.force)
+        run_b1_pointmaze(data, p5, p6, force=args.force)
+        run_b1_manip(data, p5, p6, force=args.force)
+        run_b2_clean(data, force=args.force)
+        run_b2_pointmaze(data, p5, force=args.force)
+        run_b2_manip(data, p5, force=args.force)
 
     _save_json(OUT_PATH, data)
     print(f"\nSaved Phase 7 Stage-B results cleanly to {OUT_PATH}", flush=True)
