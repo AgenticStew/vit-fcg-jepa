@@ -2,11 +2,13 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-0D9488.svg)](paper/vit_fcg_jepa_paper.pdf)
 [![LaTeX Source](https://img.shields.io/badge/arXiv-LaTeX%20Source-2563EB.svg)](paper/main.tex)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25438233.svg)](https://doi.org/10.5281/zenodo.25438233)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E8A54B.svg)](LICENSE)
 [![Test-Time Params](https://img.shields.io/badge/Test--Time%20Params-1.15M%20(17.2x%20smaller)-10B981.svg)](#architecture-overview)
 [![Prior 2D Work](https://img.shields.io/badge/Prior%202D%20FCG--JEPA-10.5281%2Fzenodo.25182498-6366F1.svg)](https://doi.org/10.5281/zenodo.25182498)
 
 **Author:** Stewart Rose-Innes ([`stewroseinnes@gmail.com`](mailto:stewroseinnes@gmail.com))  
+**Zenodo Archive DOI:** [`10.5281/zenodo.25438233`](https://doi.org/10.5281/zenodo.25438233)  
 **Foundational 2D Prior Work:** [`FCG-JEPA`](https://github.com/AgenticStew/fcg-jepa) (DOI: [`10.5281/zenodo.25182498`](https://doi.org/10.5281/zenodo.25182498))
 
 ---
@@ -168,6 +170,8 @@ Autonomous AI research and coding agents assisted with literature synthesis, mat
   author={Rose-Innes, Stewart},
   year={2026},
   month={December},
+  doi={10.5281/zenodo.25438233},
+  howpublished={Zenodo DOI: 10.5281/zenodo.25438233},
   url={https://github.com/AgenticStew/vit-fcg-jepa}
 }
 ```

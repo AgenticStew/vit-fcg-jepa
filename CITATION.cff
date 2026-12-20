@@ -8,6 +8,7 @@ authors:
     email: "stewroseinnes@gmail.com"
 date-released: "2026-12-18"
 version: "3.1.0"
+doi: "10.5281/zenodo.25438233"
 license: MIT
 repository-code: "https://github.com/AgenticStew/vit-fcg-jepa"
 keywords:
